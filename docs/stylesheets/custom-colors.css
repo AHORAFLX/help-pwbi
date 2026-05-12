@@ -52,3 +52,7 @@ Advanced Colors*/
   --md-admonition-fg-color: var(--md-typeset-color); /* Text color for admonitions */
 }
 /*#endregion*/
+
+.md-content__inner > ul:has(.i18n-link) {
+  display: none;
+}
