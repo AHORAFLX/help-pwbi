@@ -1,128 +1,79 @@
-A continuación se documentan las visualizaciones presentes en la página **V.GENERADOR INFORMES**, su propósito, uso y la lógica de las medidas asociadas cuando procede.
-
----
-
 ## Visual: Selector de cliente y empresa
-- **Tipo:** selector (slicer) combinado
-- **Qué muestra:** Permite filtrar el informe por *cliente* y por *empresa* asociada. Incluye atributos geográficos y de segmentación del cliente (país, comunidad autónoma, provincia, código postal, dirección), tipo de cliente, estado de bloqueo y planta/almacén asociados.
-- **Funcionalidad:** 
-  - Actúa como filtro principal para todas las visualizaciones de la página, restringiendo los datos mostrados al cliente(s) y/o empresa(s) seleccionados.
-  - Permite realizar análisis a nivel de cliente o consolidado por empresa.
-  - Al seleccionar un cliente también afecta a los detalles por pedido, representante y artículos relacionados.
+- **Tipo:** *selector (filtro avanzado)*
+- **Qué muestra:** Listado y campos identificativos de clientes y empresas (nombre de cliente/empresa, dirección, provincia, comunidad autónoma, código postal, país, tipo de cliente, estado de bloqueo, representante asignado, planta y almacén asociados).
+- **Funcionalidad:** Permite filtrar todo el informe por cliente o por empresa. Se usa para acotar el análisis a uno o varios clientes/empresas concretos; al seleccionar un elemento, el resto de visualizaciones se actualizan por contexto de cliente/empresa seleccionado.
 
-### Cálculo o lógica de la medida
-- **Qué expresa:** No es una medida numérica; es un filtro de contexto que propaga la selección a las medidas del resto del informe.
-- **Lógica:** 
-  1. Al seleccionar uno o varios clientes/empresas, se filtran las tablas de ventas, artículos y plantas por la clave de cliente y/o empresa.
-  2. Las medidas agregadas (p. ej. facturación total) se recalculan en el contexto de ese filtro.
+### Notas de uso
+- Soporta selección múltiple para comparar clientes o agrupar la información por empresa.
+- Incluye metadatos del cliente (tipo, representante, estado) para aplicar filtros compuestos desde este visual.
 
 ---
 
 ## Visual: Evolución mensual de facturación
-- **Tipo:** gráfico (serie temporal: columnas/linea por mes)
-- **Qué muestra:** Importe total facturado desglosado por mes del calendario, con los meses ordenados cronológicamente.
-- **Funcionalidad:** 
-  - Permite identificar estacionalidad y tendencias mensuales de facturación.
-  - Sirve para comparar meses dentro del mismo año o entre años si se cruzan con filtros temporales adicionales (año, trimestre).
-  - Es útil para detectar picos, caídas y para validar el impacto de promociones o eventos comerciales.
+- **Tipo:** *gráfico (serie temporal por mes)*
+- **Qué muestra:** Importe total facturado agregado por mes a lo largo del periodo disponible.
+- **Funcionalidad:** Analizar tendencias temporales, identificar estacionalidad y comparar meses. Permite interactuar (hover para ver importe por mes) y usar la selección de meses como filtro para el resto de visualizaciones.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importe total facturado para el periodo seleccionado.
-- **Lógica:** 
-  1. Suma de los importes facturados en las líneas de venta dentro del rango temporal y contexto de filtros activos.
-  2. Agrupación por mes del calendario para presentar la serie temporal.
-  3. Si existen filtros de cliente/empresa/planta/artículo se aplican antes de sumar.
+- **Qué expresa:** Total de facturación en el periodo y granularidad mensual.
+- **Lógica:**
+  1. Agregación: suma del importe facturado a nivel de venta.
+  2. Contexto temporal: desagregación por el nombre del mes según el calendario.
+  3. Aplicación de filtros: respeta filtros de página (cliente, planta, artículo, etc.) para mostrar la serie correspondiente al subconjunto seleccionado.
 
 ---
 
-## Visual: Facturación por planta (resumen)
-- **Tipo:** gráfico (barras o columnas)
-- **Qué muestra:** Importe total facturado por planta (centro productivo o centro logístico), mostrando la contribución de cada planta al total.
-- **Funcionalidad:** 
-  - Permite comparar la facturación entre plantas para conocer cuotas relativas y detectar plantas con mayor o menor actividad.
-  - Sirve para priorizar análisis operativos y comerciales por centro.
-  - Actúa como entrada para profundizar en una planta concreta (clic/selección para filtrar otras visualizaciones).
+## Visual: Facturación por planta (ranking)
+- **Tipo:** *gráfico (barras de ranking)*
+- **Qué muestra:** Importe total facturado por cada planta, ordenado para comparar la contribución de cada centro productivo/logístico.
+- **Funcionalidad:** Identificar las plantas con mayor y menor facturación. Seleccionar una barra filtra el informe al contexto de esa planta para análisis detallado.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de facturación atribuida a cada planta dentro del contexto del informe.
-- **Lógica:** 
-  1. Filtrado de ventas por planta.
-  2. Agregación de importes facturados por planta.
-  3. Ordenación por importe o por nombre de planta según configuración visual.
+- **Qué expresa:** Contribución de cada planta a la facturación total.
+- **Lógica:**
+  1. Suma del importe facturado por planta.
+  2. Orden descendente para visualizar el ranking.
+  3. Respeta los filtros de contexto (fecha, cliente, familia de artículo, etc.).
 
 ---
 
-## Visual: Facturación por planta (detalle con múltiples filtros)
-- **Tipo:** gráfico/tablas (detalle por planta con filtros aplicados)
-- **Qué muestra:** Importe total facturado por planta con un conjunto extenso de filtros activos (atributos adicionales aplicados: hasta 28 filtros en el contexto).
-- **Funcionalidad:** 
-  - Ofrece un análisis más fino por planta aplicando múltiples dimensiones (por ejemplo: familia de artículos, representante, estado de pedido, almacén, marca, tipo de cliente).
-  - Se utiliza para análisis ad hoc cuando se requiere intersectar muchas variables para explicar variaciones de facturación.
+## Visual: Facturación por planta con segmentación avanzada
+- **Tipo:** *gráfico (por planta con segmentaciones / filtros avanzados)*
+- **Qué muestra:** Importe total facturado por planta con posibilidad de segmentar y filtrar por numerosas dimensiones (familias de artículo, marca, representante, estado de pedido, margen, etc.).
+- **Funcionalidad:** Permite análisis multilayer por planta: por ejemplo, comparar la facturación de una planta por familia de producto o por representante. Sirve para aislar comportamientos por combinación de filtros complejos.
+
+### Notas de uso
+- Este visual incorpora muchos criterios de filtrado para explorar cortes finos de la facturación por planta.
+- Útil para detectar variaciones por producto/marca dentro de la misma planta.
+
+---
+
+## Visual: Detalle de facturación por planta (tabla detallada)
+- **Tipo:** *tabla / visualización tabular detallada*
+- **Qué muestra:** Listado detallado de registros de facturación agrupados o filtrados por planta, con atributos extendidos (artículo y sus niveles de familia, marca, representante, estado del pedido, margen en el momento, etc.).
+- **Funcionalidad:** Obtener el detalle transaccional o por línea para análisis, depuración o exportación. Permite aplicar una elevada cantidad de filtros para aislar las filas de interés.
+
+### Notas de uso
+- Diseñada para exportar datos o para inspección granular de la facturación por planta.
+- Soporta ordenación por columnas y filtrar por múltiples dimensiones simultáneamente.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Facturación por planta filtrada por múltiples dimensiones.
-- **Lógica:** 
-  1. Aplicación simultánea de los filtros seleccionados (cliente, familia de artículo, representante, estado de pedido, etc.).
-  2. Agregación del importe facturado resultante por planta.
-  3. Visualización ordenada según la granularidad requerida (puede incluir subtotales).
+- **Qué expresa:** Valores desagregados de facturación por las diferentes dimensiones mostradas.
+- **Lógica:**
+  1. Agregación o detalle según el nivel de visualización (suma por combinación de dimensiones o línea a línea).
+  2. Aplicación de los filtros seleccionados en el informe.
+  3. Muestra columnas informativas para identificar el contexto de cada registro (producto, familia, representante, estado).
 
 ---
 
-## Visual: Facturación por planta (vista con filtros ampliados)
-- **Tipo:** gráfico o visualización avanzada (versión ampliada con más filtros)
-- **Qué muestra:** Igual que las visualizaciones anteriores de facturación por planta, pero con un número aún mayor de filtros aplicados (hasta 38), aportando una vista extremadamente segmentada.
-- **Funcionalidad:** 
-  - Destinada a usuarios que realizan análisis muy específicos, donde es necesario cruzar muchas dimensiones (p. ej. combinar tipo de cliente, bloqueado, familias de producto a varios niveles, almacén, planta y representante).
-  - Útil para auditorías internas y comprobación de anomalías en subconjuntos de datos muy pequeños.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Facturación bajo un contexto de filtros muy granular.
-- **Lógica:** 
-  1. Combinación de todas las selecciones activas en el panel de filtros.
-  2. Cálculo agregado de los importes facturados para las filas que cumplen todas las condiciones.
-  3. Presentación por planta con posibilidad de ordenar por importe o por otra métrica de interés.
+## Visual: Selector de filas dinámicas (Filas Dinámicas)
+- **Tipo:** *selector / control de configuración de matriz*
+- **Qué muestra:** Opciones de dimensiones disponibles para usar como filas en una matriz o tabla dinámica del informe.
+- **Funcionalidad:** Cambiar dinámicamente la dimensión que actúa como fila en la matriz de análisis sin necesidad de editar el informe. Facilita explorar la facturación por diferentes cortes (cliente, artículo, planta, representante, etc.).
 
 ---
 
-## Visual: Filas dinámicas (matriz/pivote configurable)
-- **Tipo:** visual (matriz dinámica / tabla pivote)
-- **Qué muestra:** Permite seleccionar dinámicamente qué dimensiones aparecen como filas en una matriz (por ejemplo: cliente, producto, familia, representante, planta).
-- **Funcionalidad:** 
-  - Ofrece flexibilidad para reconfigurar el eje de filas según la pregunta de negocio.
-  - Facilita la exploración multidimensional sin necesidad de cambiar la página o crear nuevas visualizaciones.
-  - Puede combinarse con las columnas dinámicas para crear vistas tipo pivot personalizadas.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** No es una medida única; es un contenedor para la agregación de medidas en función de las filas seleccionadas.
-- **Lógica:** 
-  1. El usuario elige una o varias dimensiones que se muestran como filas.
-  2. Las medidas agregadas (facturación, unidades, margen) se calculan en el contexto de esas filas y del resto de filtros activos.
-  3. La matriz muestra subtotales y totales según la configuración.
-
----
-
-## Visual: Columnas dinámicas (pivot configurable por columnas)
-- **Tipo:** visual (matriz dinámica / pivot de columnas)
-- **Qué muestra:** Permite seleccionar dinámicamente qué dimensiones aparecen como columnas en una matriz (por ejemplo: año, mes, familia de producto, representante).
-- **Funcionalidad:** 
-  - Complementa las filas dinámicas para construir tablas pivote personalizadas.
-  - Permite comparar la misma métrica (facturación, margen) a través de distintas dimensiones en el eje de columnas.
-  - Facilita la generación de tablas listas para exportar o para análisis comparativo entre periodos o categorías.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Actúa como estructura de presentación para las medidas agregadas en columnas.
-- **Lógica:** 
-  1. El usuario selecciona las dimensiones de columna.
-  2. Las métricas del informe se re-agregan por la intersección entre filas dinámicas y columnas dinámicas.
-  3. Soporta totales y subtotales según la configuración de la matriz.
-
----
-
-### Medida usada recurrentemente: Importe total facturado
-- **Qué expresa:** Valor monetario total de facturación generado por las ventas en el periodo y contexto seleccionados.
-- **Lógica:** 
-  1. Suma de los importes de las líneas de venta que representan facturación efectiva.
-  2. Respeta el contexto de tiempo (año, trimestre, mes) y de los filtros aplicados (cliente, planta, artículo, representante, estado del pedido, etc.).
-  3. Se utiliza como métrica principal en gráficos temporales, por planta y en matrices dinámicas.
-
----
+## Visual: Selector de columnas dinámicas (Columnas Dinámicas)
+- **Tipo:** *selector / control de configuración de matriz*
+- **Qué muestra:** Opciones de dimensiones disponibles para usar como columnas en una matriz o tabla dinámica del informe.
+- **Funcionalidad:** Permite pivotar la vista del informe cambiando qué dimensión aparece como columna (por ejemplo, periodo, familia de producto, estado del pedido). Facilita comparativas cruzadas sin modificar la estructura del informe.

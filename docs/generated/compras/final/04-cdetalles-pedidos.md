@@ -1,89 +1,99 @@
-## Visual: Empleado (selector de empleado)
+Documentación funcional y descriptiva de las visualizaciones presentes en la página de detalles de pedidos. Cada visual actúa como filtro o muestra información granular de pedidos de compra y sus líneas. Utilice los selectores para acotar el listado detallado y haga consultas por fechas, proveedor, artículo, almacén, empleado o estado.
+
+---
+
+## Visual: Selector de empleado
 - **Tipo:** selector (slicer)  
 - **Qué muestra:** Lista de empleados responsables asociados a pedidos.  
-- **Funcionalidad:** Filtra el resto de la página para mostrar sólo los pedidos y líneas gestionadas por el empleado seleccionado. Permite aislar la actividad por responsable para análisis de rendimiento o revisiones operativas.
+- **Funcionalidad:** Permite filtrar el resto de visualizaciones por el empleado seleccionada/o. Útil para ver únicamente los pedidos gestionados por un trabajador concreto.
 
 ---
 
-## Visual: Empresa (selector de empresa)
+## Visual: Selector de empresa
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Lista de empresas/entidades comerciales asociadas a los pedidos.  
-- **Funcionalidad:** Restringe el informe a una o varias empresas, permitiendo comparar indicadores y revisar detalle de pedidos por entidad.
+- **Qué muestra:** Lista de empresas (clientes o unidades de negocio) relacionadas con los pedidos.  
+- **Funcionalidad:** Filtra el detalle de pedidos para mostrar solo los registros correspondientes a la empresa seleccionada. Se utiliza para segmentar el análisis por entidad legal o unidad comercial.
 
 ---
 
-## Visual: Artículo (selector de artículo)
+## Visual: Selector de artículo
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Catálogo de artículos/productos incluidos en los pedidos.  
-- **Funcionalidad:** Filtra la vista detallada para mostrar únicamente las líneas de pedido que contienen el artículo seleccionado. Útil para análisis de rotación por SKU y control de incidencias por producto.
+- **Qué muestra:** Catálogo de artículos incluidos en las líneas de pedido.  
+- **Funcionalidad:** Permite aislar las líneas de pedido que contienen un artículo concreto, facilitando análisis por producto, comparación de cantidades y control de coste por referencia.
 
 ---
 
-## Visual: Estado del pedido (cabecera) (selector de estado de cabecera)
+## Visual: Selector de estado del pedido
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Estados posibles de la cabecera del pedido (por ejemplo: pendiente, confirmado, cerrado).  
-- **Funcionalidad:** Permite segmentar los pedidos según su estado a nivel de cabecera para controlar pendientes, seguimientos y cierres administrativos.
+- **Qué muestra:** Estados de cabecera de pedido (por ejemplo: creado, confirmado, cerrado).  
+- **Funcionalidad:** Filtra los pedidos según su estado global. Se emplea para distinguir entre pedidos abiertos, en proceso o finalizados y para priorizar acciones operativas.
 
 ---
 
-## Visual: Estado de línea (selector de estado de línea)
+## Visual: Selector de estado de línea
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Estados aplicables a cada línea del pedido (por ejemplo: pendiente, servido, anulado).  
-- **Funcionalidad:** Filtra a nivel de línea para analizar discrepancias por línea (por ejemplo, líneas no servidas dentro de pedidos cerrados).
+- **Qué muestra:** Estados a nivel de línea de pedido (por ejemplo: pendiente, albaranado, facturado).  
+- **Funcionalidad:** Permite analizar el progreso de las líneas dentro de un pedido, identificar líneas pendientes de recepción o facturación y medir cumplimientos parciales.
 
 ---
 
-## Visual: Proveedor (selector de proveedor)
+## Visual: Selector de proveedor
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Lista de proveedores vinculados a los pedidos.  
-- **Funcionalidad:** Limita la información a los pedidos y líneas de un proveedor concreto, facilitando análisis de rendimiento, acuerdos comerciales y seguimiento de albaranes/facturas por proveedor.
+- **Qué muestra:** Lista de proveedores vinculados a las órdenes de compra.  
+- **Funcionalidad:** Filtra el listado para ver únicamente las compras realizadas a un proveedor concreto. Útil para evaluar rendimiento, plazos y volúmenes por proveedor.
 
 ---
 
-## Visual: Almacén (selector de almacén)
+## Visual: Selector de almacén
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Almacenes o ubicaciones logísticas donde se registran las líneas de pedido.  
-- **Funcionalidad:** Filtra pedidos según almacén de destino/gestión para análisis de stock, recepción y logística.
+- **Qué muestra:** Almacenes de destino o origen asociados a las líneas de pedido.  
+- **Funcionalidad:** Permite segmentar el detalle por ubicación logística, analizar recepciones por almacén y verificar discrepancias por ubicación.
 
 ---
 
-## Visual: Mes (selector por nombre de mes)
+## Visual: Selector de mes
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Nombres de mes del calendario fiscal/operativo.  
-- **Funcionalidad:** Filtra la información por mes para análisis temporal de pedidos y entradas. Compatible con comparativos mensuales y revisiones de actividad periódica.
+- **Qué muestra:** Nombre del mes asociado a la fecha del pedido o documento.  
+- **Funcionalidad:** Filtra temporalmente por mes para comparar volúmenes, importes y actividad mensual.
 
 ---
 
-## Visual: Año (selector por año)
+## Visual: Selector de año
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Años disponibles en el calendario del modelo.  
-- **Funcionalidad:** Restringe el conjunto de datos a un año concreto para análisis anual y para activar cálculos temporales (p. ej. YTD).
+- **Qué muestra:** Año asociado a las fechas de los pedidos/documentos.  
+- **Funcionalidad:** Permite limitar el análisis al año seleccionado, facilitando comparativas anuales y agrupaciones por ejercicio.
 
 ---
 
-## Visual: YTD (selector año a la fecha)
+## Visual: Selector año acumulado (YTD)
 - **Tipo:** selector (slicer)  
-- **Qué muestra:** Indicador/selector que identifica el ámbito "Year-To-Date" (año hasta la fecha).  
-- **Funcionalidad:** Aplica un filtro temporal para limitar los datos al periodo acumulado desde el inicio del año hasta la fecha seleccionada. Facilita comparativas acumuladas y seguimiento de objetivos anuales.
+- **Qué muestra:** Indicador de rango acumulado desde inicio de año hasta la fecha (Year-To-Date).  
+- **Funcionalidad:** Activa/desactiva la vista acumulada del ejercicio en curso; aplica como filtro temporal que incluye todas las fechas desde 1 de enero hasta la fecha seleccionada del año.
 
 ---
 
-## Visual: Tabla Detallada de Pedidos y Líneas (detalle por empresa, pedido y línea)
+## Visual: Tabla detallada de pedidos y líneas
 - **Tipo:** gráfico (tabla detallada)  
-- **Qué muestra:** Desglose de pedidos y sus líneas con columnas de empresa, número de pedido, estado de la cabecera, fechas (pedido, albarán, actualización de albarán, factura), proveedor, número y descripción de línea, estado de línea, artículo, almacén, cantidad, precio unitario, descuento, importe de línea, y referencias a albaranes y facturas. Incluye agregaciones de importes y contadores (líneas, albaranes, facturas).  
-- **Funcionalidad:** Es el visual principal para revisar el detalle operativo de compras. Permite:
-  - Examinar cada línea de pedido y sus metadatos (fechas, estados, proveedor, almacén).
-  - Ver importes y cantidades agregadas por combinación de empresa/pedido/línea.
-  - Navegar para identificar discrepancias entre pedido, albarán y factura.
-  - Aplicar los selectores de empresa, proveedor, artículo, empleado, almacén, estado y periodo para acotar el análisis.
+- **Qué muestra:** Listado granular de pedidos y sus líneas con columnas clave como empresa, identificador de pedido, número de pedido, estado del pedido, precio unitario, cantidad, descuento, importe de línea, fechas relevantes (pedido, documento, albarán, actualización de albarán), proveedor, descripción de línea, estado de línea, artículo, almacén, referencias de albarán y factura, serie de factura y flags operativos.  
+- **Funcionalidad:** Es la visual principal para consulta operativa y auditoría de pedidos. Permite:
+  - Revisar cada línea de pedido con sus importes y estados.
+  - Ordenar y agrupar por cualquier columna visible.
+  - Exportar el detalle para conciliaciones o análisis externos.
+  - Aplicar los selectores de la página para acotar el conjunto (empleado, empresa, proveedor, artículo, almacén, estado, mes, año, YTD).
+  - Identificar rápidamente qué líneas están pendientes de albarán o factura mediante las columnas de estado y fechas.
 
-### Cálculo o lógica de las agregaciones
-- **Qué expresa:** Totales y recuentos asociados a las líneas de pedido (importe de línea total, cantidades suministradas, descuentos aplicados, y recuentos de albaranes/facturas/lineas).  
-- **Lógica:**  
-  1. La tabla agrupa por identificadores jerárquicos (empresa → pedido → línea) para mostrar el detalle por línea.  
-  2. Las columnas numéricas presentan agregaciones por fila/agrupación: suma de cantidad, suma de importe de línea y suma de descuento.  
-  3. Las referencias a albaranes y facturas se muestran como valores asociados y en algunos casos como contadores si hay varias entradas por línea (agregación mediante suma o conteo según campo).  
-  4. Las fechas reflejan distintos hitos del ciclo de compra: fecha de pedido, fecha de albarán, fecha de actualización del albarán y fecha de factura.  
-  5. Los filtros de la página (empresa, proveedor, artículo, empleado, almacén, estados y periodo) afectan la granularidad y los totales mostrados en la tabla.
+### Cálculo o lógica de las agregaciones en la tabla
+- **Qué expresa:** Las columnas de importe, cantidad y descuento muestran valores agregados por la combinación de dimensión que compone cada fila (por ejemplo, suma por línea o por pedido si la visual agrupa registros). Las columnas contadoras muestran el número de líneas, albaranes o facturas asociados.  
+- **Lógica:**
+  1. **Importe de línea**: suma del importe neto de cada línea, considerando precio unitario, cantidad y descuento aplicado a esa línea.
+  2. **Cantidad**: suma de unidades pedidas por la línea o por el agrupado visual seleccionado.
+  3. **Descuento**: suma de los descuentos aplicados a la(s) línea(s) mostrada(s).
+  4. **Contadores (líneas / albaranes / facturas)**: recuento de identificadores únicos asociados al pedido o a la línea según el nivel de detalle de la fila.
+  5. **Fechas**: se muestran tal cual están registradas (fecha de pedido, fecha del documento, fecha de albarán, fecha de actualización del albarán); se usan para ordenar, filtrar y calcular cumplimientos temporales si se activa análisis externo.
 
 ---
+
+## Notas operativas
+- Los selectores actúan como filtros directos sobre la tabla detallada; combinar varios selectores reduce el conjunto resultante de forma interdependiente.  
+- No hay medidas calculadas adicionales definidas en la página; las agregaciones visibles son sumatorios y recuentos a nivel de visualización.  
+- Para análisis de evolución temporal o comparativas entre periodos, utilice el selector de año y el selector de mes conjuntamente con el selector YTD cuando proceda.

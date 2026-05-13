@@ -24,6 +24,26 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+# Global para rastreo de consumo (tokens)
+USAGE_STATS = {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "models": set()
+}
+
+def print_usage_summary():
+    """Imprime un resumen del consumo de tokens y modelos usados."""
+    if USAGE_STATS["total_tokens"] > 0:
+        print("\n" + "="*40)
+        print("RESUMEN DE CONSUMO LLM (TOTAL ACUMULADO)")
+        print("="*40)
+        print(f"Modelo(s) usado(s): {', '.join(sorted(USAGE_STATS['models']))}")
+        print(f"Tokens de entrada (prompt):   {USAGE_STATS['prompt_tokens']}")
+        print(f"Tokens de salida (completion): {USAGE_STATS['completion_tokens']}")
+        print(f"Total tokens gastados:         {USAGE_STATS['total_tokens']}")
+        print("="*40 + "\n")
+
 # =============================
 # Utilidades
 # =============================
@@ -935,6 +955,7 @@ def _call_llm_chat(base_url: Optional[str],
                    temperature: float,
                    max_tokens: int,
                    timeout: int) -> str:
+    USAGE_STATS["models"].add(model)
     use_responses = model.lower().startswith("gpt-5")
     input_text = (f"[SYSTEM]\n{system_prompt}\n\n" if system_prompt else "") + f"[USER]\n{user_prompt}"
     try:
@@ -949,6 +970,12 @@ def _call_llm_chat(base_url: Optional[str],
                     max_completion_tokens=int(max_tokens),
                     timeout=timeout,
                 )
+                # Intento extraer usage si existe
+                if hasattr(resp, "usage") and resp.usage:
+                    USAGE_STATS["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0)
+                    USAGE_STATS["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0)
+                    USAGE_STATS["total_tokens"] += getattr(resp.usage, "total_tokens", 0)
+
                 text = (getattr(resp, "output_text", None) or "").strip()
                 if not text:
                     try:
@@ -963,6 +990,11 @@ def _call_llm_chat(base_url: Optional[str],
                     max_output_tokens=int(max_tokens),
                     timeout=timeout,
                 )
+                if hasattr(resp, "usage") and resp.usage:
+                    USAGE_STATS["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0)
+                    USAGE_STATS["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0)
+                    USAGE_STATS["total_tokens"] += getattr(resp.usage, "total_tokens", 0)
+
                 text = (getattr(resp, "output_text", None) or "").strip()
                 if not text:
                     try:
@@ -983,6 +1015,11 @@ def _call_llm_chat(base_url: Optional[str],
                 max_tokens=int(max_tokens),
                 timeout=timeout,
             )
+            if resp.usage:
+                USAGE_STATS["prompt_tokens"] += resp.usage.prompt_tokens
+                USAGE_STATS["completion_tokens"] += resp.usage.completion_tokens
+                USAGE_STATS["total_tokens"] += resp.usage.total_tokens
+
             return (resp.choices[0].message.content or "").strip()
     except Exception:
         pass
@@ -1012,6 +1049,12 @@ def _call_llm_chat(base_url: Optional[str],
                 r2 = requests.post(endpoint, headers=headers, data=_json.dumps(payload2), timeout=timeout)
                 r2.raise_for_status()
                 data = r2.json()
+
+                usage = data.get("usage", {})
+                USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
+                USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
+                USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
+
                 text = (data.get("output_text") or "").strip()
                 if not text:
                     try:
@@ -1022,6 +1065,12 @@ def _call_llm_chat(base_url: Optional[str],
             err_text = (body or "")[:2000]
             raise RuntimeError(f"Responses 400: {e1}\n{err_text}") from e1
         data = r.json()
+
+        usage = data.get("usage", {})
+        USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
+        USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
+        USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
+
         text = (data.get("output_text") or "").strip()
         if not text:
             try:
@@ -1039,6 +1088,12 @@ def _call_llm_chat(base_url: Optional[str],
         r = requests.post(endpoint, headers=headers, data=_json.dumps(payload), timeout=timeout)
         r.raise_for_status()
         data = r.json()
+
+        usage = data.get("usage", {})
+        USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
+        USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
+        USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
+
         return (data["choices"][0]["message"]["content"] or "").strip()
 
 # =============================
@@ -1665,7 +1720,7 @@ def update_mkdocs_nav(mkdocs_yml_path: Path,
         label = slug_to_page.get(md.name)
         if not label:
             # Fallback: convertir el stem del archivo a título legible
-            stem = re.sub(r'^\d+-[v]?', '', md.stem)  # quitar prefijo numérico y 'v'
+            stem = re.sub(r"^\d+-(?:[cv]-)?", "", md.stem)  # quitar prefijo numérico y 'v-'/'c-'
             stem = stem.replace('-', ' ').replace('_', ' ')
             # Restaurar acentos básicos no es posible fácilmente; usar título capitalizado
             label = stem.title()
@@ -1719,7 +1774,7 @@ def update_mkdocs_nav(mkdocs_yml_path: Path,
 # Orquestador
 # =============================
 
-def main(cfg_override: Optional[Dict[str, Any]] = None) -> None:
+def main(cfg_override: Optional[Dict[str, Any]] = None, show_usage: bool = True) -> None:
     here = Path(__file__).resolve().parent
     if cfg_override is not None:
         cfg = cfg_override
@@ -1876,6 +1931,10 @@ def main(cfg_override: Optional[Dict[str, Any]] = None) -> None:
             )
         except Exception as e:
             print(f"ADVERTENCIA: error al actualizar mkdocs.yml nav: {e}")
+
+    # --- Resumen final de consumo ---
+    if show_usage:
+        print_usage_summary()
 
 if __name__ == "__main__":
     main()

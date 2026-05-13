@@ -1,142 +1,141 @@
----
-
 ## Visual: Rentabilidad por cliente
-- **Tipo:** gráfico (distribución/tabla por cliente)
-- **Qué muestra:** *Porcentaje o valor monetario de rentabilidad* agregado por cliente, calculado a partir de los resultados de los proyectos asociados a cada cliente.
-- **Funcionalidad:** permite comparar la rentabilidad de los proyectos agrupada por cliente para identificar clientes más o menos rentables. Está afectado por la selección de cliente y por los filtros de contexto del informe (1 filtro aplicado en este visual).
+- **Tipo:** gráfico (comparativo) y selector implícito
+- **Qué muestra:** Rentabilidad agregada por cliente, permitiendo comparar la rentabilidad relativa entre clientes.
+- **Funcionalidad:** Permite identificar qué clientes aportan mayor margen sobre los proyectos asociados. Este visual también actúa como filtro para el resto de la página cuando se selecciona un cliente (tiene filtros configurados).
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** rentabilidad media o agregada atribuible a los proyectos facturados a cada cliente.
-- **Lógica:** 
-  1. Sumar los ingresos de los proyectos asociados al cliente.  
-  2. Sumar los costes/gastos atribuidos a esos proyectos.  
-  3. Calcular la rentabilidad como diferencia entre ingresos y costes, y expresarla como porcentaje sobre los ingresos: Rentabilidad = (Ingresos - Gastos) / Ingresos.  
-  4. Agregar según el método elegido (media ponderada por ingresos o rentabilidad agregada global).
+- **Qué expresa:** Porcentaje de rentabilidad asociado a los proyectos de cada cliente.
+- **Lógica:**
+  1. Suma de ingresos atribuibles a los proyectos del cliente.
+  2. Suma de costes/gastos directos atribuibles a esos proyectos.
+  3. Cálculo de beneficio = ingresos − gastos.
+  4. Rentabilidad = beneficio ÷ ingresos (expresado como porcentaje).
 
 ---
 
-## Visual: Ingresado en el periodo actual
+## Visual: Ingresos actuales (KPI)
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** importe total ingresado en el periodo seleccionado (periodo actual según el selector de fecha del informe).
-- **Funcionalidad:** ofrece un valor de alto nivel para medir liquidez o facturación efectiva en el periodo en curso. Responde a los filtros de proyecto/cliente (1 filtro aplicado).
+- **Qué muestra:** Total de ingresos contabilizados en el periodo actual configurado en el informe.
+- **Funcionalidad:** Sirve como indicador principal para evaluar el nivel de facturación vigente. Al estar configurado con filtros, permite ver el importe de ingresos actual acorde a las selecciones hechas en la página.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** efectivo o facturación reconocida en el periodo activo en la selección de fecha.
-- **Lógica:** 
-  1. Filtrar los registros de cobros/facturas por el periodo activo (mes/año seleccionado).  
-  2. Sumar los importes marcados como ingresados.  
-  3. Devolver la suma como KPI único.
+- **Qué expresa:** Importe acumulado de ingresos en el periodo actual.
+- **Lógica:**
+  1. Filtrar movimientos por periodo actual (según calendario activo).
+  2. Sumar los importes de ingresos de los proyectos dentro de ese periodo.
+  3. Mostrar el resultado como valor numérico agregado.
 
 ---
 
-## Visual: Rentabilidad por identificador de proyecto
-- **Tipo:** tabla / gráfico (lista por Id de proyecto)
-- **Qué muestra:** rentabilidad asociada a cada proyecto individual (identificado por su Id).
-- **Funcionalidad:** permite analizar la rentabilidad a nivel de proyecto para priorizar acciones sobre proyectos con baja rentabilidad. El visual está condicionado por la selección de proyecto/cliente (1 filtro aplicado).
+## Visual: Lista de proyectos con rentabilidad
+- **Tipo:** tabla o lista detallada
+- **Qué muestra:** Identificador de proyecto junto con su rentabilidad asociada, permitiendo ordenar y seleccionar proyectos.
+- **Funcionalidad:** Permite analizar la rentabilidad a nivel proyecto y seleccionar proyectos específicos para filtrar el resto de visualizaciones. Está configurado con filtros para interacción cruzada.
 
-### Cálculo o lógica de la medida
-- **Qué expresa:** rentabilidad del proyecto individual.
-- **Lógica:** 
-  1. Para cada proyecto, sumar ingresos y sumar costes.  
-  2. Calcular rentabilidad = (Ingresos - Costes) / Ingresos.  
-  3. Presentar el resultado por fila de proyecto.
+### Cálculo o lógica de la medida (rentabilidad por proyecto)
+- **Qué expresa:** Porcentaje de rentabilidad de cada proyecto individual.
+- **Lógica:**
+  1. Para cada proyecto, sumar ingresos atribuibles.
+  2. Para cada proyecto, sumar gastos y costes directos atribuidos.
+  3. Calcular beneficio = ingresos − gastos.
+  4. Calcular rentabilidad = beneficio ÷ ingresos (por proyecto).
 
 ---
 
-## Visual: Selector de mes
-- **Tipo:** selector (slicer)
-- **Qué muestra:** lista de meses por nombre para seleccionar el periodo mensual.
-- **Funcionalidad:** controla el periodo temporal de las visualizaciones del informe cuando se necesita filtrar por mes. No tiene filtros adicionales aplicados en este elemento.
+## Visual: Selector de mes (Nombre del mes)
+- **Tipo:** selector (slicer) o eje temporal
+- **Qué muestra:** Lista de meses (por nombre) para filtrar las visualizaciones por periodo mensual.
+- **Funcionalidad:** Permite al usuario seleccionar uno o varios meses para refrescar las métricas y series temporales de la página. No tiene filtros aplicados por defecto en su configuración.
 
 ---
 
 ## Visual: Selector de empleado
 - **Tipo:** selector (slicer)
-- **Qué muestra:** lista de empleados para filtrar los datos por responsable o asignado.
-- **Funcionalidad:** permite segmentar la información por empleado (p. ej., ver proyectos, ingresos o gastos asociados a un empleado concreto). No tiene filtros adicionales aplicados en este elemento.
+- **Qué muestra:** Listado de empleados disponibles para filtrar datos por responsable o recurso.
+- **Funcionalidad:** Filtra los datos de proyectos por empleado asignado, útil para analizar rentabilidad o ingresos por responsable. No tiene filtros aplicados por defecto en su configuración.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** lista de años para establecer el contexto temporal anual del análisis.
-- **Funcionalidad:** filtra todas las métricas temporales (ingresos, gastos, rentabilidad) al año seleccionado. No tiene filtros adicionales aplicados en este elemento.
+- **Tipo:** selector (slicer) o eje temporal
+- **Qué muestra:** Años del calendario para filtrar las visualizaciones por ejercicio.
+- **Funcionalidad:** Permite cambiar el contexto temporal a nivel de año para comparar ejercicios. No tiene filtros aplicados por defecto en su configuración.
 
 ---
 
-## Visual: Selector de cliente
-- **Tipo:** selector (slicer)
-- **Qué muestra:** lista de clientes disponibles para segmentar el informe por cliente.
-- **Funcionalidad:** al seleccionar un cliente, todas las visualizaciones se actualizan para mostrar sólo los proyectos y métricas relacionadas con ese cliente. No tiene filtros adicionales aplicados en este elemento.
+## Visual: Selector de cliente (lista independiente)
+- **Tipo:** selector (slicer) / tabla
+- **Qué muestra:** Listado de clientes para seleccionar y filtrar el informe.
+- **Funcionalidad:** Permite limitar el análisis a un cliente específico. En esta instancia el selector no tiene filtros aplicados por defecto.
 
 ---
 
-## Visual: Ingresado en periodo anterior
+## Visual: Ingresos periodo anterior (KPI)
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** importe total ingresado en el periodo inmediatamente anterior al periodo activo (p. ej., mes o año anterior según el contexto de fecha).
-- **Funcionalidad:** sirve para comparar la evolución de ingresos frente al periodo previo y calcular variaciones. Responde a la selección de contexto temporal y de proyecto/cliente (1 filtro aplicado).
+- **Qué muestra:** Total de ingresos del periodo anterior (por ejemplo, año o mes anterior según contexto del calendario).
+- **Funcionalidad:** Sirve como referencia comparativa para medir variaciones respecto al periodo actual. Está configurado para interactuar con otros visuales mediante filtros.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** ingreso efectivo en el periodo comparativo anterior.
-- **Lógica:** 
-  1. Determinar el periodo anterior al activo (mismo nivel granular: mes anterior si el filtro es mes; año anterior si el filtro es año).  
-  2. Filtrar los registros de cobros/facturas a ese periodo.  
-  3. Sumar los importes ingresados y devolver la suma.
+- **Qué expresa:** Importe acumulado de ingresos en el periodo inmediatamente anterior al activo.
+- **Lógica:**
+  1. Determinar el periodo anterior en base al calendario activo (mes anterior, año anterior, etc.).
+  2. Sumar los ingresos de proyectos en ese periodo.
+  3. Presentar el total como referencia comparativa.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** lista de empresas (entidades legales) para segmentar proyectos por empresa.
-- **Funcionalidad:** permite analizar métricas por empresa filial o entidad responsable de los proyectos. No tiene filtros adicionales aplicados en este elemento.
+- **Qué muestra:** Listado de empresas del grupo o cartera para filtrar datos por entidad.
+- **Funcionalidad:** Filtra el conjunto de datos por empresa, útil en organizaciones multi-empresa. No tiene filtros aplicados por defecto en su configuración.
 
 ---
 
 ## Visual: Selector de tipo de proyecto
 - **Tipo:** selector (slicer)
-- **Qué muestra:** categorías de tipo de proyecto (por ejemplo, consultoría, desarrollo, mantenimiento).
-- **Funcionalidad:** filtra las visualizaciones para comparar desempeño según la tipología de proyecto. No tiene filtros adicionales aplicados en este elemento.
+- **Qué muestra:** Categorías o tipos de proyecto (por ejemplo, consultoría, desarrollo, mantenimiento).
+- **Funcionalidad:** Permite segmentar el análisis por tipología de proyecto para comparar rendimientos por tipo. No tiene filtros aplicados por defecto en su configuración.
 
 ---
 
-## Visual: Rentabilidad por proyecto (vista alternativa)
-- **Tipo:** gráfico (dispersión o barras por Id de proyecto)
-- **Qué muestra:** representación visual de rentabilidad por proyecto con posibilidad de ordenar o resaltar proyectos por rendimiento.
-- **Funcionalidad:** ofrece una vista alternativa al listado para identificar outliers o proyectos con rentabilidades extremas. Está afectado por la selección de proyecto/cliente (1 filtro aplicado).
+## Visual: Evolución de ingresos (mes/año)
+- **Tipo:** gráfico de líneas o columnas (serie temporal)
+- **Qué muestra:** Serie temporal de ingresos por mes y año, con granularidad mensual y posibilidad de comparar ejercicios.
+- **Funcionalidad:** Visualiza la tendencia de ingresos en el tiempo; integra el conjunto de datos de los últimos periodos y permite filtrar por año/mes. Está configurado con filtros que incluyen los campos de mes, año y la medida "Ingresos últimos 3 periodos".
 
----
-
-## Visual: Evolución de ingresos por mes y año
-- **Tipo:** gráfico (serie temporal / línea o columnas)
-- **Qué muestra:** evolución mensual de los ingresos, desglosada por año. Representa la tendencia de ingresos en el tiempo.
-- **Funcionalidad:** permite analizar patrones estacionales, comparar años y detectar tendencias. Está filtrado por los tres elementos de contexto indicados (mes, año y la medida de ingresos usada).
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** volumen de ingresos agrupado por mes dentro de cada año.
-- **Lógica:** 
-  1. Agrupar registros por año y nombre de mes según la escala temporal seleccionada.  
-  2. Sumar los importes de ingresos para cada agrupación.  
-  3. Representar la serie resultante en el eje temporal.
+### Cálculo o lógica de la medida (Ingresos últimos 3 periodos)
+- **Qué expresa:** Suma o serie de ingresos acumulados en los últimos tres periodos relevantes (meses o trimestres, según contexto).
+- **Lógica:**
+  1. Identificar los tres periodos anteriores al periodo activo.
+  2. Agregar ingresos por cada uno de esos periodos.
+  3. Devolver una serie o total acumulado para comparar la evolución reciente.
 
 ---
 
 ## Visual: Descripción del proyecto
-- **Tipo:** tabla / lista
-- **Qué muestra:** descripciones o nombre largo de cada proyecto para identificación detallada.
-- **Funcionalidad:** proporciona contexto cualitativo sobre los proyectos (alcance, objetivo) y sirve como ayuda de navegación y selección para analizar métricas asociadas. No tiene filtros adicionales aplicados en este elemento.
+- **Tipo:** tarjeta / campo textual en tabla
+- **Qué muestra:** Descripción o resumen del proyecto seleccionado.
+- **Funcionalidad:** Proporciona contexto cualitativo sobre el proyecto activo (objetivo, alcance o notas). No tiene filtros aplicados por defecto; su contenido depende de la selección de proyecto.
 
 ---
 
-## Visual: Evolución de gastos por mes y año
-- **Tipo:** gráfico (serie temporal / línea o columnas)
-- **Qué muestra:** evolución mensual de los gastos asociados a proyectos, desglosada por año.
-- **Funcionalidad:** permite analizar la tendencia de costes a lo largo del tiempo y comparar con la evolución de ingresos para evaluar margen y rentabilidad. Está filtrado por los tres elementos de contexto indicados (mes, año y la medida de gastos usada).
+## Visual: Evolución de gastos (mes/año)
+- **Tipo:** gráfico de líneas o columnas (serie temporal)
+- **Qué muestra:** Serie temporal de gastos por mes y año, permitiendo analizar la evolución de costes asociados a proyectos.
+- **Funcionalidad:** Permite comparar la tendencia de gastos con la de ingresos y detectar variaciones estacionales o aumentos de coste. Está configurado con filtros que incluyen mes, año y la medida "Gastos últimos 3 periodos".
 
-### Cálculo o lógica de la medida
-- **Qué expresa:** volumen de gastos agrupado por mes dentro de cada año.
-- **Lógica:** 
-  1. Agrupar registros de costes por año y nombre de mes según la escala temporal seleccionada.  
-  2. Sumar los importes de gastos para cada agrupación.  
-  3. Representar la serie resultante en el eje temporal.
+### Cálculo o lógica de la medida (Gastos últimos 3 periodos)
+- **Qué expresa:** Suma o serie de gastos incurridos en los últimos tres periodos relevantes.
+- **Lógica:**
+  1. Identificar los tres periodos anteriores al periodo activo.
+  2. Agregar los gastos asociados a proyectos para cada periodo.
+  3. Presentar la serie para comparativa temporal o el total acumulado.
+
+---
+
+## Visual: Rentabilidad por proyecto (lista alternativa)
+- **Tipo:** gráfico/tarjetas o tabla (duplicado funcional)
+- **Qué muestra:** Otra vista de la rentabilidad por proyecto basada en el identificador de proyecto.
+- **Funcionalidad:** Ofrece una alternativa para listar o visualizar la rentabilidad por proyecto y también actúa como filtro para el resto de la página cuando se seleccionan proyectos. Esta instancia es funcionalmente equivalente a la tabla de proyectos con rentabilidad.
 
 ---

@@ -69,7 +69,7 @@ def _nav_entries_for_report(
     for md in md_files:
         label = slug_to_page.get(md.name)
         if not label:
-            stem = re.sub(r"^\d+-[cv]?", "", md.stem)
+            stem = re.sub(r"^\d+-(?:[cv]-)?", "", md.stem)
             label = stem.replace("-", " ").replace("_", " ").title()
         lines.append(f"    - {label}: {base}/{md.name}")
     return lines
@@ -190,7 +190,7 @@ def main() -> None:
         cfg["out"] = str(_HERE / "docs" / "generated" / report_slug)
 
         try:
-            pbib2txt.main(cfg_override=cfg)
+            pbib2txt.main(cfg_override=cfg, show_usage=False)
         except Exception as exc:
             import traceback
             print(f"\nERROR procesando '{report_name}': {exc}")
@@ -208,7 +208,7 @@ def main() -> None:
                 if md.name.lower() == "index.md":
                     continue
                 # El stem ya es el slug — usamos título capitalizado como fallback
-                stem = re.sub(r"^\d+-[cv]?", "", md.stem)
+                stem = re.sub(r"^\d+-(?:[cv]-)?", "", md.stem)
                 slug_to_page[md.name] = stem.replace("-", " ").replace("_", " ").title()
 
         all_reports.append((report_name, report_slug, out_final, slug_to_page))
@@ -225,6 +225,9 @@ def main() -> None:
         print(f"  ERRORES en: {', '.join(errors)}")
     print(f"{'='*60}")
     print("  Ejecuta:  python -m mkdocs serve  para visualizar.")
+
+    # ── Resumen de consumo total ─────────────────────────────────────────────
+    pbib2txt.print_usage_summary()
 
 
 if __name__ == "__main__":

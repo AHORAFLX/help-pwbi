@@ -1,128 +1,131 @@
-## Visual: Distribución por tipo de oportunidad
-- **Tipo:** gráfico (distribución / barras)  
-- **Qué muestra:** Desglose del número de oportunidades agrupadas por tipo de oportunidad.  
-- **Funcionalidad:** Permite identificar qué tipos de oportunidades predominan en el pipeline y actúa como filtro contextual para el resto de visualizaciones al seleccionar uno o varios tipos.
+## Visual: Tipo de oportunidad (filtro categórico)
+- **Tipo:** selector (slicer) / gráfico categórico
+- **Qué muestra:** Lista de tipos de oportunidad comercial disponibles en el CRM, usada para segmentar el resto del informe.
+- **Funcionalidad:** Permite filtrar todas las visualizaciones de la página por *tipo de oportunidad* (por ejemplo: nuevo negocio, renovación, upsell). Es el control principal para comparar indicadores por categoría de oportunidad.
 
 ---
 
-## Visual: Evolución temporal del importe probable (año/mes)
-- **Tipo:** gráfico temporal (eje Año / Mes)  
-- **Qué muestra:** Serie temporal del importe probable asociado a oportunidades en *estado 4*, desglosada por año y mes.  
-- **Funcionalidad:** Analizar la tendencia mensual y anual del importe probable de las oportunidades en el estado seleccionado; útil para detectar estacionalidad y puntos de inflexión en la generación de valor esperado.  
+## Visual: Evolución temporal de oportunidades (año/mes) — Importe probable por periodo
+- **Tipo:** gráfico (líneas/columnas por periodo)
+- **Qué muestra:** Serie temporal del importe probable de las oportunidades agrupado por *año* y *mes* de la fecha de oportunidad.
+- **Funcionalidad:** Sirve para analizar la tendencia temporal del importe probable asociado a las oportunidades, detectar estacionalidad y comparar periodos año a año. Incluye la jerarquía año→mes para navegación temporal.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma del importe probable atribuible a oportunidades clasificadas en el estado 4.  
-- **Lógica:**  
-  1. Filtrar el conjunto de oportunidades por *estado = 4*.  
-  2. Sumar el campo importe probable sobre las oportunidades filtradas.  
-  3. Agrupar la suma por jerarquía de fecha (Año → Mes) para mostrar la serie temporal.
+- **Qué expresa:** Suma del *importe probable* atribuido a oportunidades en el periodo seleccionado.
+- **Lógica:**
+  1. Filtra oportunidades por la jerarquía de fecha (año y mes).
+  2. Agrega el importe probable de cada oportunidad en el periodo.
+  3. Presenta el resultado por mes dentro del año seleccionado; permite comparar meses de distintos años si se activa esa vista.
 
 ---
 
-## Visual: Selector por nombre de mes
-- **Tipo:** selector (slicer) / eje de tiempo nominal  
-- **Qué muestra:** Lista de meses por nombre para seleccionar el periodo mensual de interés.  
-- **Funcionalidad:** Permite filtrar todas las visualizaciones por mes natural (por ejemplo, "marzo"), facilitando comparativas mes a mes y el enfoque en periodos concretos.
+## Visual: Selector de mes (nombre de mes)
+- **Tipo:** selector (slicer) / eje ordinal
+- **Qué muestra:** Lista de nombres de los meses en orden cronológico (enero–diciembre).
+- **Funcionalidad:** Permite filtrar la página por mes calendario concreto o establecer el orden del eje de tiempo en las visualizaciones temporales.
 
 ---
 
-## Visual: Total de clientes
-- **Tipo:** KPI / tarjeta numérica  
-- **Qué muestra:** Número total de clientes en el modelo o en el contexto de filtros aplicados.  
-- **Funcionalidad:** Indicador de volumen de clientes disponible; sirve como referencia global al analizar penetración comercial o cobertura.  
+## Visual: Total de clientes (KPI)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Número total de clientes en la base de datos.
+- **Funcionalidad:** Indicador rápido del volumen de clientes global; sirve como referencia para tasas de conversión y para normalizar métricas por cliente.
+
+---
+
+## Visual: Número de plantas por tipo de oportunidad
+- **Tipo:** gráfico (barras agrupadas)
+- **Qué muestra:** Conteo de plantas asociadas a oportunidades, desglosado por tipo de oportunidad.
+- **Funcionalidad:** Permite identificar qué tipos de oportunidad implican mayor presencia física (más plantas asociadas), útil para dimensionar recursos operativos y territoriales.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Recuento de clientes distintos presentes en el modelo de datos.  
-- **Lógica:**  
-  1. Contar identificadores únicos de cliente.  
-  2. Aplicar los filtros de contexto (empresa, provincia, periodo) para obtener el total en el ámbito seleccionado.
+- **Qué expresa:** Cuenta de identificadores de planta excluyendo valores nulos.
+- **Lógica:**
+  1. Para cada oportunidad, se contabiliza si existe una planta asociada.
+  2. Se realiza la suma de plantas por tipo de oportunidad, ignorando registros sin planta (nulos).
+  3. Resultado: número efectivo de plantas vinculadas por tipo.
 
 ---
 
-## Visual: Plantas por tipo de oportunidad
-- **Tipo:** gráfico (barras / columnas)  
-- **Qué muestra:** Conteo de plantas asociadas a oportunidades, desglosado por tipo de oportunidad.  
-- **Funcionalidad:** Permite evaluar la distribución de infraestructura (plantas) vinculada a cada tipo de oportunidad, útil para análisis de cobertura operativa y priorización por tipo.  
+## Visual: Lista de clientes (selector)
+- **Tipo:** selector (slicer) / lista
+- **Qué muestra:** Relación de clientes disponibles para filtrar el informe.
+- **Funcionalidad:** Permite segmentar datos por cliente concreto, para ver su actividad de oportunidades, ofertas y probable facturación.
+
+---
+
+## Visual: Selector de año
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Años disponibles en el calendario del modelo de datos.
+- **Funcionalidad:** Filtra todas las visualizaciones a los datos del año seleccionado, facilitando comparativas anuales y análisis por ejercicio.
+
+---
+
+## Visual: Indicador YTD (Year to Date)
+- **Tipo:** KPI / indicador binario
+- **Qué muestra:** Estado o acumulado *año a la fecha* según el calendario del informe.
+- **Funcionalidad:** Diferencia entre valores acumulados hasta la fecha actual dentro del año y valores totales anuales; se usa para comparar desempeño parcial frente al objetivo anual.
+
+---
+
+## Visual: Importe probable (estado comercial específico) — KPI
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Suma del importe probable asociado a oportunidades que se encuentran en un estado comercial concreto (denominado aquí "estado 4").
+- **Funcionalidad:** Mide la cartera potencial en el estado comercial clave (por ejemplo: propuesta enviada o fase avanzada). Se usa para priorizar seguimiento y para estimación de pipeline.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Número de plantas asociadas a oportunidades (excluye valores nulos).  
-- **Lógica:**  
-  1. Seleccionar registros de oportunidades con identificación de planta no nula.  
-  2. Contar las plantas únicas o no nulas según el contexto requerido.  
-  3. Agrupar por tipo de oportunidad.
+- **Qué expresa:** Agregado monetario del importe probable filtrado por el estado comercial de interés.
+- **Lógica:**
+  1. Filtra oportunidades por el estado comercial definido (estado 4).
+  2. Suma el importe probable de las oportunidades que cumplen ese criterio.
+  3. Presenta el total como cifra única para facilitar la evaluación del pipeline en esa fase.
 
 ---
 
-## Visual: Lista de clientes
-- **Tipo:** tabla / slicer (lista)  
-- **Qué muestra:** Relación de clientes (nombres) presentes en el conjunto de datos.  
-- **Funcionalidad:** Permite seleccionar clientes concretos para filtrar el informe y consultar detalle asociado a cada cliente (oportunidades, ofertas, importes).
+## Visual: Lista de empresas (selector)
+- **Tipo:** selector (slicer) / lista
+- **Qué muestra:** Empresas vinculadas a las oportunidades y clientes.
+- **Funcionalidad:** Permite filtrar el informe por empresa emisora o cliente corporativo, útil para análisis por cuenta o grupo empresarial.
 
 ---
 
-## Visual: Selector por año
-- **Tipo:** selector (slicer) / eje temporal anual  
-- **Qué muestra:** Años disponibles en el calendario para filtrar las visualizaciones por ejercicio.  
-- **Funcionalidad:** Cambiar el ámbito temporal del informe a uno o varios años concretos para análisis anual o comparativo entre ejercicios.
+## Visual: Mapa o tabla por provincia y cliente
+- **Tipo:** gráfico (mapa o tabla matriz)
+- **Qué muestra:** Desglose de clientes por provincia, listando clientes dentro de cada provincia.
+- **Funcionalidad:** Facilita el análisis geográfico de la cartera de clientes y la identificación de densidad y concentración regional. Sirve para priorizar acciones comerciales por zona.
 
 ---
 
-## Visual: Indicador YTD (Year To Date)
-- **Tipo:** KPI / indicador temporal  
-- **Qué muestra:** Valor o marcador que indica que la vista está limitada a Year-To-Date (acumulado desde inicio de año hasta la fecha actual o hasta la fecha de corte).  
-- **Funcionalidad:** Aplicar o visualizar el contexto acumulado del año en curso; útil para comparar rendimiento parcial del año frente a objetivos o periodos anteriores.  
+## Visual: Indicador YTD (segundo control)
+- **Tipo:** selector (slicer) / control booleano
+- **Qué muestra:** Alternativa para activar/desactivar la vista *YTD* en el resto de visualizaciones.
+- **Funcionalidad:** Activa el cálculo y visualización *año a la fecha* en los gráficos y KPI que soportan este modo; permite comparar acumulados parciales frente a totales de periodo.
+
+---
+
+## Visual: Conteo de ofertas totales (KPI)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Número total de ofertas registradas en el módulo de ofertas y oportunidades.
+- **Funcionalidad:** Indica la actividad comercial en términos de propuestas emitidas; se utiliza para seguimiento de volumen de propuestas y conversión.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Acumulado desde el inicio del año hasta la fecha seleccionada.  
-- **Lógica:**  
-  1. Determinar el inicio del año para la fecha de contexto.  
-  2. Acumular la métrica objetivo (importe, recuento, etc.) desde esa fecha hasta la fecha final del periodo filtrado.  
-  3. Respetar filtros de contexto (cliente, empresa, estado).
+- **Qué expresa:** Conteo de registros de oferta no nulos.
+- **Lógica:**
+  1. Cuenta las ofertas registradas (excluye identificadores nulos).
+  2. Presenta el resultado como total acumulado en el contexto de filtros aplicados (cliente, año, tipo de oportunidad).
 
 ---
 
-## Visual: Importe probable total (estado 4)
-- **Tipo:** KPI / tarjeta monetaria  
-- **Qué muestra:** Suma total del importe probable de las oportunidades que están en *estado 4*.  
-- **Funcionalidad:** Indicador principal del valor esperado en el pipeline para las oportunidades en ese estado; sirve para monitorizar el volumen económico potencial sobre el que actuar.  
+## Visual: Evolución temporal de ofertas (año/mes) — número de ofertas por periodo
+- **Tipo:** gráfico (líneas/columnas por periodo)
+- **Qué muestra:** Serie temporal del número de ofertas emitidas, agrupada por año y mes de la fecha de oferta.
+- **Funcionalidad:** Permite analizar la cadencia de emisión de ofertas a lo largo del tiempo, detectar picos de actividad comercial y comparar periodos para medir estacionalidad o campañas comerciales.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Valor monetario acumulado del importe probable para oportunidades en estado 4.  
-- **Lógica:**  
-  1. Filtrar oportunidades por estado = 4.  
-  2. Sumar el importe probable de esas oportunidades.  
-  3. Aplicar contexto de filtros (fecha, cliente, empresa) para obtener el importe en el ámbito seleccionado.
+- **Qué expresa:** Número de ofertas por mes dentro de cada año.
+- **Lógica:**
+  1. Agrupa ofertas por la jerarquía de fecha (año y mes).
+  2. Cuenta las ofertas por periodo.
+  3. Muestra la serie temporal para análisis de tendencia.
 
 ---
-
-## Visual: Selector por empresa
-- **Tipo:** selector (slicer) / tabla (empresas)  
-- **Qué muestra:** Lista de empresas disponibles en el modelo para filtrar el informe.  
-- **Funcionalidad:** Permite segmentar el análisis por empresa, útil en entornos multi‑empresa para comparar desempeño y pipeline por compañía.
-
----
-
-## Visual: Clientes por provincia (y detalle por cliente)
-- **Tipo:** mapa o tabla geográfica / matriz  
-- **Qué muestra:** Distribución de clientes por provincia, con desglose por cliente dentro de cada provincia.  
-- **Funcionalidad:** Visualizar la cobertura geográfica de la base de clientes; localizar concentraciones regionales y permitir filtrado por provincia para analizar oportunidades y ofertas locales.
-
----
-
-## Visual: Número de ofertas registradas
-- **Tipo:** KPI / tarjeta numérica  
-- **Qué muestra:** Recuento de ofertas registradas en el sistema (excluyendo valores nulos).  
-- **Funcionalidad:** Indicador de actividad comercial en términos de propuestas u ofertas emitidas; sirve para medir el ritmo de generación de oportunidades convertidas en ofertas.  
-### Cálculo o lógica de la medida
-- **Qué expresa:** Número total de ofertas contabilizadas.  
-- **Lógica:**  
-  1. Contar registros de ofertas con identificador válido (no nulo).  
-  2. Aplicar filtros de contexto (fecha, cliente, estado) si procede.
-
----
-
-## Visual: Evolución temporal de ofertas (año/mes)
-- **Tipo:** gráfico temporal (eje Año / Mes)  
-- **Qué muestra:** Serie temporal del número de ofertas creadas, desglosada por año y mes.  
-- **Funcionalidad:** Permite analizar la tendencia en la generación de ofertas a lo largo del tiempo, identificar picos de actividad comercial y evaluar estacionalidad.  
-### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de ofertas por periodo agrupado (Año → Mes).  
-- **Lógica:**  
-  1. Contar ofertas por fecha de oferta válida.  
-  2. Agrupar el conteo por jerarquía de fecha (Año → Mes).  
-  3. Aplicar filtros de contexto para obtener la serie en el ámbito seleccionado.

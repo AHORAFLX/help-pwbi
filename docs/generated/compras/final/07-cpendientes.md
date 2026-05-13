@@ -1,180 +1,167 @@
-Descripción general: Página dedicada al seguimiento de pedidos y líneas pendientes o retrasadas. Permite filtrar por entidad (empresa, proveedor, almacén, empleado), por periodo (año, mes, YTD) y por estado de cabecera o línea, y ofrece indicadores globales junto con tablas y gráficos de desglose por proveedor, artículo y mes.
+### Visual: Proveedores y pedidos (lista resumida por proveedor)
+- **Tipo:** Tabla / visual
+- **Qué muestra:** Relación entre proveedor y pedidos asociados con indicadores de cantidad y estado por pedido. Incluye recuentos y sumatorios que permiten ver, por proveedor, cuántos pedidos y qué volumen de unidades hay implicadas en la zona de pendientes.
+- **Funcionalidad:** Filtrar por proveedor para identificar rápidamente qué proveedores tienen más pedidos abiertos o con líneas pendientes; sirve como punto de entrada para seleccionar un pedido y consultar su detalle en la tabla de líneas.
 
 ---
 
-## Visual: Selector de proveedor y pedido
-- **Tipo:** selector (lista / filtro combinado)
-- **Qué muestra:** Lista de proveedores y, asociado a cada proveedor, los identificadores de pedido disponibles.
-- **Funcionalidad:** Permite filtrar todo el informe por proveedor y/o por un pedido concreto para centrar el análisis en un proveedor o pedido específico.
+### Visual: Selector de vista (Tabla Selector)
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Opciones de visualización o modo de análisis (por ejemplo: "Por pedidos", "Por líneas", "Retrasados sólo", "Pendientes sólo").  
+- **Funcionalidad:** Cambiar la perspectiva del informe. Al seleccionar una opción, las visualizaciones principales adaptan sus métricas y filtros para mostrar la vista escogida (agregados por pedido, por línea, sólo retrasos, etc.).
 
 ---
 
-## Visual: Selector de opción (vista)
-- **Tipo:** selector (slicer / tabla de selección)
-- **Qué muestra:** Opciones de visualización o modo de análisis (por ejemplo: ver sólo pendientes / ver sólo retrasados / ver ambos).
-- **Funcionalidad:** Cambia la vista o el conjunto de indicadores de la página según la opción elegida; actúa como interruptor entre diferentes cortes analíticos.
-
----
-
-## Visual: Líneas pendientes (indicador)
+### Visual: Indicador — Líneas pendientes
 - **Tipo:** KPI
-- **Qué muestra:** Número total de líneas de pedido que están pendientes de recibir (no completadas).
-- **Funcionalidad:** Indicador principal para conocer el volumen actual de líneas pendientes y detectar la carga de trabajo abierta.
+- **Qué muestra:** Número total de líneas de compra pendientes de recepción.
+- **Funcionalidad:** Indicador de alto nivel para medir la carga de trabajo pendiente en compras; se utiliza como referencia rápida para priorizar gestión de recepción o seguimiento a proveedores.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de líneas de pedido con unidades aún por recibir.
+- **Qué expresa:** Cuenta de líneas de pedido cuya cantidad recibida es menor que la cantidad pedida y que no están cerradas.
 - **Lógica:**
-  1. Contabilizar líneas donde la cantidad recibida es menor que la cantidad pedida.
-  2. Excluir líneas canceladas o con estado que indique finalización.
-  3. Agregar por el contexto de filtros aplicados (proveedor, artículo, periodo, etc.).
+  1. Filtrar líneas cuyo estado de línea no sea "cerrada" o "anulada".
+  2. Comparar cantidad pedida vs cantidad recibida; considerar pendientes las líneas con déficit.
+  3. Agregar el recuento de dichas líneas.
 
 ---
 
-## Visual: Pedidos retrasados (indicador)
+### Visual: Indicador — Pedidos retrasados
 - **Tipo:** KPI
-- **Qué muestra:** Número de pedidos cuyo plazo de entrega ha sido superado y siguen sin completarse.
-- **Funcionalidad:** Señala la cantidad de pedidos en retraso para priorizar acciones de seguimiento y reclamación.
+- **Qué muestra:** Número de pedidos cuya fecha prevista de entrega está vencida respecto a hoy y que siguen abiertos.
+- **Funcionalidad:** Señalar el volumen de pedidos que requieren acción urgente por retraso en entrega o por incumplimiento de fecha comprometida.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de pedidos con fecha prevista de entrega anterior a la fecha actual y con líneas pendientes.
+- **Qué expresa:** Recuento de pedidos con fecha prevista anterior a la fecha actual y con estado abierto o en curso.
 - **Lógica:**
-  1. Identificar pedidos con fecha prevista < fecha actual.
-  2. Filtrar aquellos que mantienen líneas no recibidas.
-  3. Agregar según el contexto de filtros (proveedor, almacén, año, etc.).
+  1. Filtrar pedidos por estado que implique seguimiento (no completados).
+  2. Comparar la fecha prevista de entrega con la fecha actual.
+  3. Contabilizar pedidos cuya fecha prevista sea anterior a hoy.
 
 ---
 
-## Visual: Selector de empresa
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas disponibles en el modelo.
-- **Funcionalidad:** Permite filtrar el informe por empresa para ver pendientes y retrasos por compañía.
+### Visual: Selector — Empresa
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de empresas (centros/entidades) disponibles en el modelo.
+- **Funcionalidad:** Limitar el análisis a una o varias empresas para segmentar indicadores y tablas por entidad legal o centro operativo.
 
 ---
 
-## Visual: Selector de empleado
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Empleados responsables (p. ej. compradores) relacionados con los pedidos.
-- **Funcionalidad:** Filtra el análisis por responsable para evaluar rendimiento o carga por empleado.
+### Visual: Selector — Empleado responsable
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de empleados responsables de pedidos o gestión de compras.
+- **Funcionalidad:** Filtrar el informe por responsable para evaluar la carga de trabajo o desempeño en gestión de pedidos pendientes y retrasados.
 
 ---
 
-## Visual: Selector de proveedor (individual)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de proveedores para filtrar la página.
-- **Funcionalidad:** Alternativa rápida para centrar todos los elementos del informe en un proveedor concreto.
+### Visual: Selector — Proveedor (filtro global)
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de proveedores disponibles.
+- **Funcionalidad:** Filtrar todas las visualizaciones del informe para centrarse en un proveedor concreto y analizar sus pedidos, líneas pendientes y retrasos.
 
 ---
 
-## Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Años disponibles en el calendario.
-- **Funcionalidad:** Limita el análisis al año seleccionado para comparar periodos o aislar datos anuales.
+### Visual: Selector — Año
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Años disponibles en el calendario del modelo.
+- **Funcionalidad:** Acotar el análisis a uno o varios años para comparar comportamiento anual de pedidos pendientes y retrasados.
 
 ---
 
-## Visual: Selector de artículo
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Artículos/productos incluidos en los pedidos.
-- **Funcionalidad:** Permite analizar pendientes y retrasos por referencia de artículo.
+### Visual: Selector — Artículo
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de artículos/materiales.
+- **Funcionalidad:** Filtrar las métricas y tablas para analizar pendientes y retrasos por artículo, permitiendo detectar problemas por referencia.
 
 ---
 
-## Visual: Selector de mes (nombre de mes)
-- **Tipo:** selector / eje temporal
-- **Qué muestra:** Meses por nombre (enero, febrero, …).
-- **Funcionalidad:** Filtrado por mes o uso como eje de tiempo en gráficos de tendencia mensual.
+### Visual: Selector — Mes (NombreMes)
+- **Tipo:** Selector / eje temporal
+- **Qué muestra:** Meses por nombre (enero, febrero, …) para segmentación temporal.
+- **Funcionalidad:** Restringir el análisis a meses concretos o usarlo como eje en gráficos temporales para ver la evolución de pedidos pendientes.
 
 ---
 
-## Visual: Pedidos pendientes (indicador)
+### Visual: Indicador — Pedidos pendientes
 - **Tipo:** KPI
-- **Qué muestra:** Número total de pedidos con líneas pendientes.
-- **Funcionalidad:** Complementa el KPI de líneas pendientes mostrando el impacto a nivel de pedido (cuántos pedidos están aún abiertos).
+- **Qué muestra:** Número total de pedidos con al menos una línea pendiente.
+- **Funcionalidad:** Métrica de control que muestra cuántos pedidos requieren seguimiento o cierre por recepción incompleta.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de cabeceras de pedido que mantienen al menos una línea pendiente.
+- **Qué expresa:** Recuento de cabeceras de pedido que contienen una o más líneas con unidades pendientes.
 - **Lógica:**
-  1. Identificar cabeceras con líneas cuyo estado no sea finalizado.
-  2. Contar cabeceras únicas afectadas.
-  3. Respetar el contexto de filtros aplicados.
+  1. Identificar líneas con cantidad pendiente.
+  2. Agrupar por cabecera de pedido y marcar pedidos que tengan al menos una línea pendiente.
+  3. Contar las cabeceras resultantes.
 
 ---
 
-## Visual: Pendientes por mes (gráfico temporal)
-- **Tipo:** gráfico (columna o línea temporal)
-- **Qué muestra:** Evolución mensual del número de pedidos pendientes.
-- **Funcionalidad:** Permite visualizar tendencias mensuales, picos de acumulación y estacionalidad en pendientes.
+### Visual: Evolución mensual de pedidos pendientes
+- **Tipo:** Gráfico (columna o línea)
+- **Qué muestra:** Tendencia mensual de pedidos pendientes en el periodo seleccionado (eje X: mes; eje Y: número de pedidos pendientes).
+- **Funcionalidad:** Analizar estacionalidad o picos de pedidos pendientes por mes; detectar meses con problemas recurrentes y evaluar impacto temporal de acciones tomadas.
 
 ---
 
-## Visual: Selector de almacén
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Almacenes o ubicaciones de recepción.
-- **Funcionalidad:** Filtra los pendientes y retrasos por centro logístico para análisis por ubicación.
+### Visual: Selector — Almacén
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de almacenes o ubicaciones de stock.
+- **Funcionalidad:** Permitir segmentar pendientes y retrasos por ubicación física para identificar problemas logísticos por almacén.
 
 ---
 
-## Visual: Toggle YTD (año a la fecha)
-- **Tipo:** selector (slicer / toggle)
-- **Qué muestra:** Opción para activar el cálculo Año a la Fecha (YTD).
-- **Funcionalidad:** Cambia el cómputo de medidas entre valores acumulados YTD y valores periódicos (mes, año).
+### Visual: Selector — YTD (Año hasta la fecha)
+- **Tipo:** Selector / indicador temporal
+- **Qué muestra:** Opción para activar filtro año hasta la fecha o visualizar métricas acumuladas YTD.
+- **Funcionalidad:** Activar la perspectiva acumulada del año en curso para comparar el volumen de pendientes respecto al periodo acumulado; útil en cuadros de mando operativos.
 
 ---
 
-## Visual: Tabla detalle de líneas de pedido
-- **Tipo:** tabla (detalle)
-- **Qué muestra:** Desglose por línea de pedido con:
-  - Identificador de pedido (nº de pedido / número de cabecera).
-  - Identificador de línea y/o conteo de líneas por pedido.
-  - Descripción de la línea (referencia de artículo o descripción).
-  - Días de retraso de la línea.
-  - Importe de la línea.
-  - Estado de la cabecera del pedido.
-  - Proveedor.
-  - Cantidad pedida.
-  - Indicadores de línea pendiente y línea retrasada.
-- **Funcionalidad:** Tabla principal para investigar casos individuales: permite ordenar, filtrar y localizar líneas concretas con retraso o pendientes, analizar importes y días de retraso para priorizar acciones.
+### Visual: Tabla detallada de líneas de pedido
+- **Tipo:** Tabla (detalle)
+- **Qué muestra:** Listado de líneas de pedido con campos críticos: identificador de pedido, identificador de línea, descripción de la línea, días de retraso, importe de la línea, estado de la cabecera, proveedor, cantidad pedida, y indicadores de si la línea está pendiente o retrasada.
+- **Funcionalidad:** Vista operativa para seguimiento y resolución de incidencias: permite ordenar, filtrar y exportar el detalle para gestionar recepciones, reclamaciones a proveedor o ajustes contables. Es la tabla principal para investigar el porqué de valores agregados.
 
-### Cálculo o lógica aplicada en la tabla
-- **Qué expresa:** Información transaccional de cada línea con agregaciones numéricas cuando procede.
+---
+
+### Visual: Pendientes por proveedor (distribución)
+- **Tipo:** Gráfico (barra)
+- **Qué muestra:** Comparativa por proveedor del número de pedidos o líneas pendientes.
+- **Funcionalidad:** Identificar proveedores que concentran la mayor parte de la carga pendiente y priorizar acciones de seguimiento o renegociación de plazos.
+
+### Cálculo o lógica de la medida (asociada)
+- **Qué expresa:** Agrupación de la cuenta de pedidos o líneas pendientes por proveedor.
 - **Lógica:**
-  1. Mostrar cada línea de pedido que cumpla el contexto de filtros.
-  2. Calcular días de retraso como diferencia entre fecha prevista y fecha actual si no entregada.
-  3. Mostrar importe por línea (cantidad × precio unitario) y sumar en columnas totales cuando se agrupa.
-  4. Indicar flags de pendiente/retrasada según cantidad pendiente y días de retraso.
+  1. Filtrar líneas/pedidos pendientes.
+  2. Agrupar por proveedor.
+  3. Sumar el número de pedidos o líneas pendientes por proveedor.
 
 ---
 
-## Visual: Pendientes por proveedor (gráfico)
-- **Tipo:** gráfico (barras / columnas)
-- **Qué muestra:** Comparativa del número de pedidos pendientes por proveedor.
-- **Funcionalidad:** Identifica proveedores con mayor volumen de pedidos abiertos y ayuda a priorizar conversaciones comerciales o logísticas.
+### Visual: Selector — Estado de cabecera de pedido
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Estados posibles de la cabecera del pedido (por ejemplo: abierto, en curso, recibido, cerrado).
+- **Funcionalidad:** Filtrar el informe por estado de pedido para focalizar en pedidos abiertos, en seguimiento o recibidos.
 
 ---
 
-## Visual: Selector de estado de cabecera
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados posibles de la cabecera del pedido (p. ej. abierto, cerrado, cancelado).
-- **Funcionalidad:** Filtra pedidos por su estado de cabecera para excluir cancelados o centrarse en abiertos.
+### Visual: Selector — Estado de línea de pedido
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Estados posibles de la línea de pedido (por ejemplo: pendiente, parcial, recibida, anulada).
+- **Funcionalidad:** Filtrar a nivel de línea para analizar sólo líneas pendientes, parciales o con incidencias.
 
 ---
 
-## Visual: Selector de estado de línea
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados posibles de la línea de pedido (p. ej. pendiente, parcial, recibido, cancelado).
-- **Funcionalidad:** Permite filtrar el informe según el estado operativo de las líneas para análisis detallado.
-
----
-
-## Visual: Líneas retrasadas (indicador)
+### Visual: Indicador — Líneas retrasadas
 - **Tipo:** KPI
-- **Qué muestra:** Número total de líneas que están retrasadas respecto a su fecha prevista.
-- **Funcionalidad:** Indicador rápido del volumen de incidencias por retraso que requieren acción inmediata.
+- **Qué muestra:** Número total de líneas de pedido con fecha prevista superada y aún pendientes.
+- **Funcionalidad:** Medida de riesgo operativo que identifica el volumen de líneas que están fuera de plazo y requieren intervención urgente.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de líneas con retraso (fecha prevista pasada y unidades pendientes).
+- **Qué expresa:** Cuenta de líneas que, estando pendientes, han superado su fecha prevista de entrega.
 - **Lógica:**
-  1. Seleccionar líneas con fecha prevista < fecha actual.
-  2. Filtrar aquellas con cantidad pendiente > 0.
-  3. Excluir líneas con estado que indique cierre o cancelación.
-  4. Respetar contexto de filtros (proveedor, mes, almacén, etc.).
+  1. Filtrar líneas con cantidad pendiente.
+  2. Comparar la fecha prevista de entrega de la línea con la fecha actual.
+  3. Contabilizar las líneas cuya fecha prevista sea anterior a hoy y que no estén cerradas.
+
+---

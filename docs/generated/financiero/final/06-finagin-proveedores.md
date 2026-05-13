@@ -1,350 +1,375 @@
----
-
 ## Visual: Deudas a largo plazo
-- **Tipo:** KPI
-- **Qué muestra:** Importe total de las deudas con vencimiento a largo plazo.
-- **Funcionalidad:** Permite evaluar la exposición financiera a largo plazo y comparar con otros pasivos para analizar la estructura de financiación.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe total de las deudas clasificadas como a largo plazo.
+- **Funcionalidad:** Permite monitorizar la carga financiera a más de un año y compararla con otros agregados del balance.
 
 ---
 
-## Visual: Existencias (stock)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor contable de las existencias o inventario.
-- **Funcionalidad:** Indicador del capital inmovilizado en inventario; se usa para analizar rotación y necesidades de aprovisionamiento.
+## Visual: Existencias
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Valor de las existencias del inventario en el periodo seleccionado.
+- **Funcionalidad:** Indicador de stock que ayuda a evaluar necesidades de aprovisionamiento y su impacto en el activo circulante.
 
 ---
 
-## Visual: Identificador del balance (balance de situación)
-- **Tipo:** selector / KPI contextual
-- **Qué muestra:** Selección o visualización por identificador del balance de situación.
-- **Funcionalidad:** Permite filtrar o mostrar elementos del balance concreto (por ejemplo distintas versiones o niveles de consolidación).
+## Visual: Balance — Identificador de balance
+- **Tipo:** Selector / filtro
+- **Qué muestra:** Permite seleccionar la configuración o versión del balance a analizar.
+- **Funcionalidad:** Cambia el contexto de las métricas del resto de la página según la versión de balance escogida.
 
 ---
 
-## Visual: Disponible (liquidez inmediata)
-- **Tipo:** KPI
-- **Qué muestra:** Liquidez disponible (fondos líquidos o equivalentes).
-- **Funcionalidad:** Mide la posición de tesorería inmediata para cubrir pagos a corto plazo.
+## Visual: Disponible (Tesorería disponible)
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Liquidez inmediata o efectivo disponible.
+- **Funcionalidad:** Indicador de la capacidad de la empresa para hacer frente a pagos inmediatos.
 
 ---
 
-## Visual: Subcuenta financiera (detalle contable)
-- **Tipo:** selector / tabla resumida
-- **Qué muestra:** Desglose por subcuentas financieras para analizar saldos por cuenta.
-- **Funcionalidad:** Permite filtrar y profundizar en las cuentas contables que afectan a la posición financiera.
+## Visual: Subcuenta financiera combinada
+- **Tipo:** Selector / tabla resumida
+- **Qué muestra:** Desglose por subcuenta de la información financiera combinada.
+- **Funcionalidad:** Permite filtrar y segmentar otros visuales por subcuenta para análisis contable detallado.
 
 ---
 
 ## Visual: Ingresos financieros
-- **Tipo:** KPI
-- **Qué muestra:** Total de ingresos financieros (por intereses, inversiones financieras, etc.).
-- **Funcionalidad:** Evalúa la contribución de las actividades financieras al resultado.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Rendimientos procedentes de inversiones financieras o ingresos no operativos.
+- **Funcionalidad:** Control del impacto de los ingresos financieros en el resultado neto.
 
 ---
 
 ## Visual: Resultado antes de impuestos
-- **Tipo:** KPI
-- **Qué muestra:** Resultado empresarial antes de aplicar impuestos.
-- **Funcionalidad:** Indicador clave de rentabilidad operativo-financiera antes de la carga fiscal.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Beneficio o pérdida antes de aplicar impuestos.
+- **Funcionalidad:** Indicador clave de rentabilidad previo a efectos fiscales.
 
 ---
 
 ## Visual: Total activo
-- **Tipo:** KPI
+- **Tipo:** KPI / tarjeta numérica
 - **Qué muestra:** Suma del activo total del balance.
-- **Funcionalidad:** Indicador de tamaño del balance y base para ratios de estructura financiera.
+- **Funcionalidad:** Permite evaluar la dimensión del balance y sirve de base para ratios de solvencia.
 
 ---
 
 ## Visual: Variación de provisiones
-- **Tipo:** KPI
-- **Qué muestra:** Cambio en las provisiones durante el periodo.
-- **Funcionalidad:** Ayuda a detectar incrementos o liberaciones de provisiones que impactan el resultado.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Incremento o disminución de las provisiones durante el periodo.
+- **Funcionalidad:** Permite detectar cambios en expectativas de pérdidas o contingencias.
 
 ---
 
 ## Visual: Incobrables proveedores
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe considerado incobrable relacionado con proveedores (posibles deudas incurridas o saldos ajustados).
-- **Funcionalidad:** Señala riesgos de crédito y necesidades de provisiones por incobrables.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe provisionado como incobrable en cartera de proveedores (si aplica).
+- **Funcionalidad:** Ayuda a medir riesgo crediticio y necesidad de provisiones adicionales.
 
 ---
 
 ## Visual: Resultado de operaciones continuadas
-- **Tipo:** KPI
-- **Qué muestra:** Resultado atribuible a las operaciones que se consideran continuadas.
-- **Funcionalidad:** Permite separar el resultado recurrente del resultado por operaciones discontinuadas o extraordinarias.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Resultado atribuible a las actividades continuadas de la empresa.
+- **Funcionalidad:** Se utiliza para aislar la rentabilidad recurrente de operaciones no interrumpidas.
 
 ---
 
-## Visual: Pendiente vencido respecto del total (financiero combinado)
-- **Tipo:** KPI / porcentaje
-- **Qué muestra:** Porcentaje del importe pendiente que está vencido respecto al total pendiente.
-- **Funcionalidad:** Indicador de morosidad relativa; útil para priorizar gestión de cobros/pagos.
+## Visual: Pendiente vencido respecto del total (financiero)
+- **Tipo:** Gráfico / indicador porcentual
+- **Qué muestra:** Proporción del importe pendiente que está vencido frente al total pendiente.
+- **Funcionalidad:** Permite controlar la morosidad relativa y priorizar acciones de cobro/pago.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Porcentaje de importe vencido sobre el importe pendiente total.
+- **Lógica:** 
+  1. Sumar importe pendiente vencido.
+  2. Sumar importe pendiente total.
+  3. Ratio = (vencido / total) * 100.
 
 ---
 
 ## Visual: Otros gastos de explotación
-- **Tipo:** KPI
-- **Qué muestra:** Total de otros gastos operativos no clasificados en partidas principales.
-- **Funcionalidad:** Control de costes operativos no recurrentes o auxiliares que afectan a la rentabilidad.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de gastos de explotación clasificados como "otros".
+- **Funcionalidad:** Evaluación del peso de gastos no recurrentes o no operativos dentro de la explotación.
 
 ---
 
-## Visual: Cartera de proveedores — detalle por estado y vencimiento
-- **Tipo:** tabla / matriz (detalle con jerarquía temporal)
-- **Qué muestra:** Listado de efectos y facturas de proveedores con estado de vencimiento, clasificación de vencidos, proveedor, fechas (jerarquía: año/trimestre/mes/día), tipo de efecto, estado de documento, número de factura y totales por importe (importe total, importe a cuenta, importe pendiente).
-- **Funcionalidad:** Herramienta principal para el análisis de la cartera de proveedores y gestión de pagos: permite filtrar por periodo, identificar vencimientos, importe pendiente por factura y segmentar por proveedor y estado.
-  
+## Visual: Cartera por estado de vencimiento y clasificación
+- **Tipo:** Tabla / matriz con jerarquía temporal y columnas métricas
+- **Qué muestra:** Desglose por proveedor, estado de vencimiento, clasificación de vencimiento, tipo de efecto, estado de la factura, número e identificador de factura y fechas (jerarquía año/trimestre/mes/día). Incluye columnas con importes: total, a cuenta y pendiente.
+- **Funcionalidad:** Herramienta principal de análisis de cartera de proveedores que permite:
+  - Segmentar por periodo y comprobar evolución temporal.
+  - Filtrar por estado y clasificación de vencimiento.
+  - Identificar facturas con importes pendientes y su detalle por proveedor.
+
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Sumas de importes en la cartera de proveedores y desglose por estado/vencimiento.
-- **Lógica:**
-  1. Suma del importe total por factura para mostrar el volumen bruto.
-  2. Suma del importe a cuenta para reflejar pagos parciales aplicados.
-  3. Suma del importe pendiente para indicar saldo abierto por factura.
-  4. Filtrado por jerarquía de fecha para análisis temporal (año/trimestre/mes/día).
-  5. Agrupación por proveedor, estado y clasificación de vencimiento para priorizar acciones.
+- **Qué expresa:** Agregados de la cartera que describen posición y vencimiento de las obligaciones con proveedores.
+- **Lógica:** 
+  1. Agrupación por proveedor y atributos de factura.
+  2. Cálculo de sumatorios: Importe total de la factura, importe pagado a cuenta, importe pendiente.
+  3. Aplicación de filtros temporales mediante jerarquía año/trimestre/mes/día.
 
 ---
 
 ## Visual: Activo no corriente
-- **Tipo:** KPI
-- **Qué muestra:** Valor agregado del activo no corriente (inmovilizado).
-- **Funcionalidad:** Mide la inversión a largo plazo en activos fijos.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Valor agregado del activo no corriente.
+- **Funcionalidad:** Indicador del inmovilizado y bienes con vida útil prolongada en el balance.
 
 ---
 
 ## Visual: Resultado de explotación
-- **Tipo:** KPI
+- **Tipo:** KPI / tarjeta numérica
 - **Qué muestra:** Resultado operativo antes de resultados financieros e impuestos.
-- **Funcionalidad:** Indicador de la rentabilidad operativa del negocio.
+- **Funcionalidad:** Medida de la rentabilidad del negocio principal.
 
 ---
 
 ## Visual: Deudas a corto plazo
-- **Tipo:** KPI
-- **Qué muestra:** Importe total de las deudas con vencimiento a corto plazo (pasivo corriente).
-- **Funcionalidad:** Útil para valorar necesidades de liquidez y obligaciones inmediatas.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de las deudas que vencen en el corto plazo.
+- **Funcionalidad:** Control del pasivo corriente para gestión de liquidez.
 
 ---
 
 ## Visual: Ventas
-- **Tipo:** KPI
-- **Qué muestra:** Importe total de ventas en el periodo.
-- **Funcionalidad:** Métrica base para análisis de ingresos y para cruzar con gastos y márgenes.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe total de ventas en el periodo seleccionado.
+- **Funcionalidad:** Indicador base de ingresos operativos para análisis de evolución y márgenes.
 
 ---
 
 ## Visual: Ingresos de explotación
-- **Tipo:** KPI
-- **Qué muestra:** Total de ingresos procedentes de la actividad principal de la empresa.
-- **Funcionalidad:** Permite comparar la actividad comercial con costes operativos.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Ingresos procedentes directamente de la actividad principal.
+- **Funcionalidad:** Contextualiza la contribución operativa al resultado antes de gastos financieros e impuestos.
 
 ---
 
 ## Visual: Centro de coste (descripción)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de centros de coste para filtrar el informe.
-- **Funcionalidad:** Permite segmentar indicadores por centro de coste para análisis de rentabilidad y control presupuestario.
+- **Tipo:** Selector / slicer
+- **Qué muestra:** Lista de centros de coste disponibles para filtrar el informe.
+- **Funcionalidad:** Filtra métricas y visuales por centro de coste para análisis por área o departamento.
 
 ---
 
 ## Visual: Tesorería
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Posición de tesorería global (flujo de caja disponible).
-- **Funcionalidad:** Indicador principal de liquidez que ayuda a planificar pagos a proveedores y otras obligaciones.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Posición de tesorería consolidada.
+- **Funcionalidad:** Seguimiento de disponibilidad líquida y planificación de pagos.
 
 ---
 
-## Visual: Pendiente vencido por proveedor (suma)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total agregado de importe pendiente vencido por proveedores.
-- **Funcionalidad:** Útil para cuantificar la exposición por impagos y priorizar acreedores con más antigüedad.
+## Visual: Pendiente vencido por proveedor
+- **Tipo:** KPI / métrica por proveedor (gráfico o tabla)
+- **Qué muestra:** Importe pendiente vencido para cada proveedor.
+- **Funcionalidad:** Prioriza proveedores con mayor morosidad o riesgo de incumplimiento.
 
 ---
 
 ## Visual: Activo corriente
-- **Tipo:** KPI
-- **Qué muestra:** Suma del activo corriente (circulante).
-- **Funcionalidad:** Base para calcular ratios de liquidez y ciclo operativo.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Valor agregado del activo corriente.
+- **Funcionalidad:** Indicador de recursos líquidos y realizables a corto plazo.
 
 ---
 
 ## Visual: Empleado (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de empleados para filtrar datos del informe.
-- **Funcionalidad:** Permite segmentar información financiera o de cartera asociada a responsables o gestores.
+- **Tipo:** Selector / slicer
+- **Qué muestra:** Lista de empleados para filtrar datos por responsable.
+- **Funcionalidad:** Permite segmentar la información por gestor o responsable de cuenta.
 
 ---
 
 ## Visual: Amortizaciones
-- **Tipo:** KPI
-- **Qué muestra:** Carga por amortizaciones del periodo.
-- **Funcionalidad:** Refleja la porción de coste distribuida por activos amortizables que impacta el resultado.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de las amortizaciones registradas en el periodo.
+- **Funcionalidad:** Mide la pérdida de valor contable de los activos y su impacto en el resultado.
 
 ---
 
-## Visual: Proveedores (resumen)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total o conteo de proveedores o saldo agregado asociado a proveedores.
-- **Funcionalidad:** Vista rápida del peso de los proveedores en el balance y en la cartera.
+## Visual: Proveedores (saldo)
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Total agregado de obligaciones con proveedores.
+- **Funcionalidad:** Indicador de pasivo comercial y base para análisis de vencimientos.
 
 ---
 
 ## Visual: Resultado financiero
-- **Tipo:** KPI
-- **Qué muestra:** Resultado neto de operaciones financieras (ingresos menos gastos financieros).
-- **Funcionalidad:** Permite valorar el efecto de la financiación y mercados financieros sobre el resultado.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Resultado neto de ingresos y gastos financieros.
+- **Funcionalidad:** Indica el impacto de la gestión financiera y endeudamiento sobre el resultado.
 
 ---
 
-## Visual: Pendiente respecto al total (porcentaje)
-- **Tipo:** KPI / porcentaje
-- **Qué muestra:** Porción del pendiente de la cartera respecto al total de la cartera.
-- **Funcionalidad:** Indicador de concentración del riesgo en la cartera de proveedores.
+## Visual: Pendiente respecto al total (ratio)
+- **Tipo:** Gráfico / indicador porcentual
+- **Qué muestra:** Proporción del importe pendiente de una categoría respecto al total pendiente.
+- **Funcionalidad:** Permite comparar la importancia relativa de diferentes componentes de la cartera.
 
----
-
-## Visual: Proveedor vs pendiente (por proveedor)
-- **Tipo:** gráfico (barra / columnas)
-- **Qué muestra:** Importes pendientes por proveedor, con desgloses por pendiente total, pendiente no vencido y pendiente vencido.
-- **Funcionalidad:** Permite comparar proveedores por saldo abierto y priorizar negociación o pagos según antigüedad y volumen.
-  
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Distribución del saldo pendiente por proveedor y su estado de vencimiento.
-- **Lógica:**
-  1. Agrupación por proveedor.
-  2. Cálculo de sumas para: importe pendiente total, importe pendiente no vencido y importe pendiente vencido.
-  3. Visualización en eje de proveedores para facilitar comparación.
+- **Qué expresa:** Ratio de una parte del pendiente sobre el total.
+- **Lógica:** 
+  1. Calcular importe de la categoría relevante.
+  2. Calcular importe pendiente total.
+  3. Ratio = (categoría / total) * 100.
 
 ---
 
-## Visual: Cuenta de resultados (selección por id de balance)
-- **Tipo:** selector / tabla resumida
-- **Qué muestra:** Permite seleccionar o visualizar una cuenta de resultados específica del balance.
-- **Funcionalidad:** Facilita navegación entre distintos informes de cuenta de resultados o niveles de detalle.
+## Visual: Proveedor — Pendiente por proveedor (tabla/gráfico)
+- **Tipo:** Tabla o gráfico de barras por proveedor
+- **Qué muestra:** Importe pendiente total, pendiente no vencido y pendiente vencido por proveedor.
+- **Funcionalidad:** Identificación y priorización de proveedores por volumen de saldo pendiente.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Distribución del importe pendiente por proveedor y por estado de vencimiento.
+- **Lógica:** 
+  1. Sumar importes pendientes por proveedor.
+  2. Separar por categoría: No vencido / Vencido.
+  3. Presentar columnas comparativas para cada proveedor.
+
+---
+
+## Visual: Cuenta de resultados — IdBalance (selector)
+- **Tipo:** Selector / filtro
+- **Qué muestra:** Permite seleccionar la versión o estructura de cuenta de resultados a mostrar.
+- **Funcionalidad:** Cambia el contexto de las métricas de resultados en el informe.
 
 ---
 
 ## Visual: Empresa (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empresas disponibles en el modelo para filtrar el informe.
-- **Funcionalidad:** Permite analizar datos por entidad legal o unidad consolidada.
+- **Tipo:** Selector / slicer
+- **Qué muestra:** Lista de empresas o sociedades disponibles en el modelo.
+- **Funcionalidad:** Filtra todos los visuales para ver datos por entidad legal.
 
 ---
 
 ## Visual: Cliente (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de clientes para filtrar el informe.
-- **Funcionalidad:** Útil para segmentar análisis financiero por contrapartida comercial.
+- **Tipo:** Selector / slicer
+- **Qué muestra:** Lista de clientes para segmentación.
+- **Funcionalidad:** Filtra ventas y otras métricas relacionadas por cliente.
 
 ---
 
 ## Visual: Pasivo no corriente
-- **Tipo:** KPI
-- **Qué muestra:** Total de pasivo no corriente (deudas y obligaciones a largo plazo).
-- **Funcionalidad:** Evalúa la carga financiera estructural a largo plazo.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Suma del pasivo a largo plazo.
+- **Funcionalidad:** Medida de obligaciones financieras con vencimiento superior al año.
 
 ---
 
 ## Visual: Gastos financieros
-- **Tipo:** KPI
-- **Qué muestra:** Total de gastos financieros del periodo.
-- **Funcionalidad:** Permite valorar coste de financiación y su impacto en la rentabilidad.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de gastos por intereses y costes financieros.
+- **Funcionalidad:** Evaluación del coste financiero que reduce la rentabilidad.
 
 ---
 
-## Visual: Importe pendiente total (suma)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Suma global del importe pendiente en cartera de proveedores.
-- **Funcionalidad:** Indicador cuantitativo del saldo vivo a pagar a proveedores.
+## Visual: Importe pendiente total (indicador)
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Suma total del importe pendiente de pago a proveedores.
+- **Funcionalidad:** Indicador global de la exposición de tesorería por pagar.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Total adeudado pendiente de pago.
+- **Lógica:** Suma de los importes pendientes en la cartera de proveedores.
 
 ---
 
 ## Visual: Total patrimonio neto y pasivo
-- **Tipo:** KPI
-- **Qué muestra:** Suma del patrimonio neto más pasivo (total pasivo y PN).
-- **Funcionalidad:** Comprobación del equilibrio del balance (activo = pasivo + PN) y evaluación de estructura financiera.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Suma del pasivo y del patrimonio neto, equivalente al total del pasivo+PN.
+- **Funcionalidad:** Verificación de equilibrio del balance y base para ratios de estructura financiera.
 
 ---
 
 ## Visual: Gastos de personal
-- **Tipo:** KPI
-- **Qué muestra:** Total de gastos de personal en el periodo.
-- **Funcionalidad:** Control de coste laboral y su impacto en la cuenta de resultados.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe total de gastos de personal en el periodo.
+- **Funcionalidad:** Monitorización del coste laboral como componente significativo de gastos operativos.
 
 ---
 
-## Visual: No vencido del total (financiero combinado)
-- **Tipo:** KPI / porcentaje
-- **Qué muestra:** Proporción del importe pendiente que todavía no ha vencido respecto al total.
-- **Funcionalidad:** Complementa la visión de morosidad al mostrar la parte aún dentro de plazo.
+## Visual: Porcentaje no vencido del total (financiero)
+- **Tipo:** Gráfico / indicador porcentual
+- **Qué muestra:** Proporción del importe pendiente que todavía no ha vencido respecto al total pendiente.
+- **Funcionalidad:** Complementa el indicador de vencidos para entender distribución temporal del riesgo de pago.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Porcentaje de importe no vencido sobre el importe pendiente total.
+- **Lógica:** 
+  1. Sumar importe pendiente no vencido.
+  2. Sumar importe pendiente total.
+  3. Ratio = (no vencido / total) * 100.
 
 ---
 
 ## Visual: Pasivo corriente
-- **Tipo:** KPI
-- **Qué muestra:** Total de obligaciones con vencimiento a corto plazo.
-- **Funcionalidad:** Mide pasivos inmediatos que deben ser cubiertos con activo corriente o tesorería.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Suma del pasivo con vencimiento en el corto plazo.
+- **Funcionalidad:** Indicador clave para la gestión de tesorería y pagos a corto plazo.
 
 ---
 
 ## Visual: Impuestos y beneficios
-- **Tipo:** KPI
-- **Qué muestra:** Importe neto de impuestos o beneficios fiscales del periodo.
-- **Funcionalidad:** Refleja la carga fiscal que afecta al resultado neto.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de impuestos y beneficios fiscales recogidos en la cuenta de resultados.
+- **Funcionalidad:** Permite aislar el impacto fiscal sobre el resultado neto.
 
 ---
 
-## Visual: Ejercicio (año fiscal) — selector
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de ejercicios fiscales disponibles para filtrar (años).
-- **Funcionalidad:** Permite comparar periodos y analizar tendencia anual.
+## Visual: Ejercicio (selector)
+- **Tipo:** Selector / slicer temporal
+- **Qué muestra:** Selector del ejercicio fiscal (año) a analizar.
+- **Funcionalidad:** Fija el periodo fiscal que afecta a todos los visuales del informe.
 
 ---
 
-## Visual: Clientes (resumen)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total o conteo asociado a clientes en el contexto financiero.
-- **Funcionalidad:** Vista rápida de impacto comercial sobre la posición financiera.
+## Visual: Clientes (indicador)
+- **Tipo:** KPI / tarjeta numérica o selector
+- **Qué muestra:** Volumen o lista de clientes en el contexto analítico.
+- **Funcionalidad:** Permite segmentar o visualizar métricas relacionadas con la cartera de clientes.
 
 ---
 
 ## Visual: Compras
-- **Tipo:** KPI
-- **Qué muestra:** Total de compras contabilizadas en el periodo.
-- **Funcionalidad:** Métrica para analizar volumen de aprovisionamientos y su efecto en coste de ventas y circulante.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Total de compras registradas en el periodo.
+- **Funcionalidad:** Complementa la visión de proveedores y gasto operativo.
 
 ---
 
 ## Visual: Otros resultados
-- **Tipo:** KPI
-- **Qué muestra:** Total de resultados no clasificados en las partidas principales (otros ingresos/gastos).
-- **Funcionalidad:** Permite aislar impacto de elementos extraordinarios o no recurrentes.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe de resultados clasificados fuera de explotación e intereses.
+- **Funcionalidad:** Permite identificar impacto de partidas extraordinarias o no recurrentes.
 
 ---
 
 ## Visual: Patrimonio neto
-- **Tipo:** KPI
-- **Qué muestra:** Valor del patrimonio neto al cierre del periodo.
-- **Funcionalidad:** Indicador de solvencia y valor neto de la empresa.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Total del patrimonio neto de la entidad.
+- **Funcionalidad:** Indicador de solvencia y capacidad de absorción de pérdidas.
 
 ---
 
 ## Visual: Resultado del ejercicio
-- **Tipo:** KPI
-- **Qué muestra:** Resultado neto final del periodo (beneficio o pérdida).
-- **Funcionalidad:** Medida clave de desempeño del ejercicio contable.
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Resultado neto del periodo tras impuestos.
+- **Funcionalidad:** Medida final de la rentabilidad del periodo fiscal seleccionado.
 
 ---
 
-## Visual: Pendiente no vencido (por proveedor)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total pendiente que aún no ha vencido por proveedores.
-- **Funcionalidad:** Indica la parte de la cartera que no requiere acción inmediata pero que formará parte de la gestión futura.
+## Visual: Pendiente no vencido (cartera proveedores)
+- **Tipo:** KPI / tarjeta numérica
+- **Qué muestra:** Importe pendiente que aún no ha alcanzado su fecha de vencimiento.
+- **Funcionalidad:** Permite segmentar la cartera entre riesgo inmediato (vencido) y compromisos futuros.
 
 ---
 
-### Notas técnicas
-- No hay medidas DAX disponibles en el contexto proporcionado. Las visualizaciones que muestran totales o porcentajes utilizan agregaciones de importes (suma de importes totales, importes a cuenta e importes pendientes) y jerarquías de fecha para permitir desglose temporal.
-- Los selectores (empresas, ejercicios, centros de coste, empleados, clientes) actúan como filtros globales sobre las visualizaciones de la página para segmentar los KPIs y tablas descritas.
+## Visual: Pendiente total por proveedor (suma)
+- **Tipo:** KPI / tarjeta numérica / totalizador
+- **Qué muestra:** Suma total del importe pendiente de toda la cartera de proveedores (valor agregado).
+- **Funcionalidad:**

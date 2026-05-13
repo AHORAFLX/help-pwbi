@@ -1,101 +1,74 @@
-### Descripción general
-Esta página muestra el detalle operativo y económico de cada proyecto, permite filtrar por dimensión temporal (año/mes), por cliente, empresa o empleado, y presenta tanto un listado detallado como indicadores agregados por estado y tendencia mensual de ingresos y gastos. Su objetivo es facilitar el análisis de rentabilidad y seguimiento operativo de proyectos a nivel individual y agregado.
-
----
+## PROY. DETALLE PROYECTOS
 
 ## Visual: Tipo de proyecto
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Lista de los tipos de proyecto disponibles (categoría que clasifica cada proyecto).
-- **Funcionalidad:** Permite filtrar el resto de visualizaciones de la página por la categoría del proyecto para analizar únicamente los proyectos de un determinado tipo.
-
----
+- **Tipo:** selector / segmentador
+- **Qué muestra:** Lista de los *tipos de proyecto* existentes (clasificación funcional de los proyectos).
+- **Funcionalidad:** Permite filtrar el resto de la página por el tipo de proyecto seleccionado para analizar sólo los proyectos de esa categoría o comparar categorías entre sí.
 
 ## Visual: Empresa
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Nombre de la empresa vinculada a los proyectos.
-- **Funcionalidad:** Filtra los proyectos mostrados en la página para centrarse en los proyectos asociados a una empresa concreta.
-
----
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Nombre de la *empresa* asociada a los proyectos.
+- **Funcionalidad:** Filtra la vista de detalle de proyectos por empresa, facilitando análisis por cliente corporativo o por entidad interna que gestiona los proyectos.
 
 ## Visual: Descripción del proyecto
-- **Tipo:** texto / campo descriptivo en listado
-- **Qué muestra:** Texto descriptivo o título del proyecto que resume en una línea el alcance o denominación del mismo.
-- **Funcionalidad:** Permite identificar rápidamente cada proyecto dentro del listado detallado; actúa como campo informativo en la tabla de detalle.
-
----
+- **Tipo:** tarjeta / campo de texto en tabla
+- **Qué muestra:** Texto con la *descripción del proyecto*, resumen o denominación extendida.
+- **Funcionalidad:** Proporciona contexto narrativo del proyecto seleccionado en la página; se usa como referencia para identificar rápidamente el alcance o el objetivo del proyecto cuando se selecciona en la tabla de detalle.
 
 ## Visual: Cliente
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Nombre del cliente asociado al proyecto.
-- **Funcionalidad:** Filtra la vista para mostrar únicamente proyectos vinculados al cliente seleccionado, útil para análisis por cartera de clientes.
-
----
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Nombre del *cliente* final asociado al proyecto.
+- **Funcionalidad:** Filtra los proyectos por cliente para centrarse en la cartera, la facturación y la rentabilidad por cliente.
 
 ## Visual: Ingresos y gastos por mes
-- **Tipo:** gráfico (serie temporal: barras o líneas combinadas)
-- **Qué muestra:** Evolución mensual de *Ingresos* y *Gastos* asociados a los proyectos, con el eje X por mes.
-- **Funcionalidad:** Permite comparar la tendencia mensual de ingresos frente a gastos, detectar picos estacionales o desajustes de coste vs. facturación y evaluar la evolución temporal de la actividad proyectual.
-
+- **Tipo:** gráfico combinado (líneas/columnas) por mes
+- **Qué muestra:** Evolución mensual de *ingresos* y *gastos* del conjunto de proyectos (serie de ingresos y serie de gastos por nombre de mes).
+- **Funcionalidad:** Permite comparar la tendencia temporal de ingresos frente a gastos, identificar meses de mayor beneficio o pérdida y detectar estacionalidad en la facturación o en el consumo de costes.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma mensual de ingresos y suma mensual de gastos para los proyectos que cumplen los filtros seleccionados.
+- **Qué expresa:** Totales mensuales de *ingresos* y *gastos* imputados a cada mes del calendario.
 - **Lógica:**
-  1. Agrupar datos por mes (ordenados por nombre de mes según calendario).
-  2. Calcular la suma de los importes clasificados como ingresos.
-  3. Calcular la suma de los importes clasificados como gastos.
-  4. Representar ambas series sobre el mismo eje temporal para facilitar comparación.
+  1. Agrupar las transacciones o imputaciones por el mes correspondiente del calendario.
+  2. Sumar las cuantías clasificadas como *ingresos* para obtener la serie de ingresos mensuales.
+  3. Sumar las cuantías clasificadas como *gastos* para obtener la serie de gastos mensuales.
+  4. Representar ambas series en el mismo eje temporal para facilitar la comparación directa.
 
----
+## Visual: Mes (selector)
+- **Tipo:** selector (slicer / eje temporal)
+- **Qué muestra:** Lista de *meses* del calendario (nombre del mes) en orden diseñado para navegación temporal.
+- **Funcionalidad:** Filtra todas las visualizaciones de la página al mes o rango de meses seleccionado; también se utiliza como eje temporal en gráficos para ordenar correctamente las series mensuales.
 
-## Visual: Selector de mes
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Nombre del mes (listado de meses del calendario).
-- **Funcionalidad:** Permite filtrar la página por mes concreto, acotando la vista temporal para análisis puntual. También actúa como dimensión en los gráficos de tendencia.
-
----
-
-## Visual: Listado detallado de proyectos
-- **Tipo:** tabla detallada
-- **Qué muestra:** Fila por proyecto con los siguientes campos principales: *Identificador del proyecto*, *Descripción del proyecto*, *Origen del proyecto*, *Tipo de parte (persona)*, *Identificador de la parte*, *Fecha de la parte*, *Tipo de proyecto*, *Empleado responsable*, *Identificador de cliente*, *Ingresos del proyecto*, *Gastos del proyecto*, *Rentabilidad del proyecto* y *Horas trabajadas*.
-- **Funcionalidad:** Sirve como vista operativa principal para revisar todas las dimensiones y métricas relevantes de cada proyecto. Permite ordenar y explorar proyectos individualmente, identificar desviaciones económicas y consultar datos fuente (fechas, partes y responsables).
-
-### Cálculo o lógica de las medidas mostradas
-- **Ingresos del proyecto**
-  - **Qué expresa:** Total de ingresos imputados al proyecto en el periodo y filtros aplicados.
-  - **Lógica:** Suma de todas las partidas registradas como ingresos asociadas al identificador del proyecto.
-- **Gastos del proyecto**
-  - **Qué expresa:** Total de costes imputados al proyecto en el periodo y filtros aplicados.
-  - **Lógica:** Suma de todas las partidas registradas como gastos asociadas al identificador del proyecto.
-- **Rentabilidad del proyecto**
-  - **Qué expresa:** Margen económico del proyecto expresado como porcentaje.
-  - **Lógica:** (Ingresos del proyecto − Gastos del proyecto) / Ingresos del proyecto. Se muestra en porcentaje para comparar eficiencia entre proyectos.
-- **Horas trabajadas**
-  - **Qué expresa:** Total de horas imputadas al proyecto por los empleados.
-  - **Lógica:** Suma de las horas registradas en partes o registros de tiempo asociados al proyecto.
-
----
-
-## Visual: Distribución por estado de proyecto
-- **Tipo:** gráfico (gráfico de barras o de pastel)
-- **Qué muestra:** Conteo de proyectos agrupado por *estado* (por ejemplo: activo, cerrado, parado).
-- **Funcionalidad:** Permite ver la composición del portfolio por estado operativo y detectar la cantidad de proyectos en cada fase del ciclo de vida. Es útil para monitorizar carga de trabajo y detectar acumulación en estados no deseados.
-
+## Visual: Tabla de detalle de proyectos
+- **Tipo:** tabla / matriz detallada
+- **Qué muestra:** Fila por proyecto con columnas clave: identificación y descripción del proyecto, origen, tipo de parte, persona responsable, fecha de parte, cliente, *ingresos*, *gastos*, *rentabilidad del proyecto* y *horas trabajadas*.
+- **Funcionalidad:** Vista principal para análisis granular. Permite ordenar, buscar y seleccionar proyectos para ver su detalle y para aplicar como filtro al resto de visualizaciones. Sirve para auditoría y para identificar proyectos con desviaciones en costes, horas o rentabilidad.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Número de proyectos válidos por cada estado.
+- **Qué expresa:** Métricas económicas y de esfuerzo por proyecto (ingresos, gastos, rentabilidad, horas agregadas).
 - **Lógica:**
-  1. Filtrar proyectos no nulos y válidos.
-  2. Agrupar por estado de proyecto.
-  3. Contar los identificadores de proyecto por grupo.
+  1. *Ingresos del proyecto*: suma de las líneas de facturación asociadas al proyecto.
+  2. *Gastos del proyecto*: suma de costes directos e imputados asociados al proyecto.
+  3. *Horas trabajadas*: suma de las horas registradas asignadas al proyecto.
+  4. *Rentabilidad del proyecto*:
+     - Calcular margen = *Ingresos* − *Gastos*.
+     - Si *Ingresos* ≠ 0, *Rentabilidad (%)* = (margen / *Ingresos*) × 100; en caso contrario dejar en blanco o 0 para evitar división por cero.
+  5. *Coste/hora* (si procede): dividir *Gastos* entre *Horas trabajadas* cuando las horas > 0.
 
----
+## Visual: Estado de proyectos
+- **Tipo:** gráfico de barras / donut (distribución)
+- **Qué muestra:** Número de proyectos por *estado* (por ejemplo: activo, cerrado, en pausa), con el recuento total por cada categoría.
+- **Funcionalidad:** Permite visualizar la composición del portfolio por estado operativo, detectar concentración de proyectos abiertos o pendientes y sirve como filtro para aislar proyectos en un estado concreto.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Recuento de proyectos válidos por estado.
+- **Lógica:**
+  1. Contabilizar los proyectos con identificador no nulo.
+  2. Agrupar por estado y mostrar el conteo por categoría.
+  3. El total reflejado corresponde a la suma de proyectos activos en el contexto de filtro aplicado (año, empresa, cliente, etc.).
 
 ## Visual: Año (selector)
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Año del calendario (dimensión temporal).
-- **Funcionalidad:** Filtra todas las visualizaciones por año fiscal o natural seleccionado; permite comparar años distintos cambiando el contexto temporal del informe.
-
----
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Valores de *año* disponibles en el calendario.
+- **Funcionalidad:** Filtra la página por año fiscal o calendario seleccionado para comparar periodos anuales o para restringir las series temporales a un ejercicio concreto.
 
 ## Visual: Empleado
-- **Tipo:** selector / filtro visual
-- **Qué muestra:** Nombre del empleado responsable o asignado a partes de proyecto.
-- **Funcionalidad:** Permite filtrar proyectos y métricas por empleado para analizar productividad, horas imputadas y contribución a ingresos/gastos a nivel individual.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de *empleados* (responsables o recursos) asociados a imputaciones de horas o partes de trabajo.
+- **Funcionalidad:** Filtra proyectos y métricas por empleado para analizar carga de trabajo, contribución a ingresos/gastos y eficiencia por recurso.

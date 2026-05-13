@@ -1,214 +1,198 @@
 ### Descripción general
-La página muestra el análisis de rentabilidad de las ventas por diferentes dimensiones (año, cliente, representante, planta, artículo, familia, provincia y tipos de documento). Incluye indicadores de rentabilidad actual y anterior, evolución del crecimiento de la rentabilidad, y una tabla detallada de líneas/pedidos que permite investigar transacciones específicas y sus componentes económicos (importe facturado, coste y margen).
+La página "V.RENTABILIDAD" presenta el análisis de rentabilidad de las ventas por dimensiones clave (cliente, representante, empresa, planta, artículo y periodo). Agrupa indicadores de rentabilidad actuales y comparativos (año actual vs año anterior), desgloses por pedidos/lineas y filtros para acotar el análisis por diferentes atributos de ventas y calendario.
 
 ---
 
-## Visual: Crecimiento de la rentabilidad (variación interanual o periodo)
-- **Tipo:** Gráfico / KPI de evolución
-- **Qué muestra:** La variación de la rentabilidad entre periodos (por ejemplo, año sobre año o periodo actual frente a periodo anterior). Mide el cambio porcentual o absoluto en la rentabilidad agregada.
-- **Funcionalidad:** Permite identificar la tendencia de la rentabilidad en el tiempo y detectar mejoras o deterioros. Seleccionar un periodo en este visual filtra el resto de la página para analizar causas por dimensión.
+## Visual: Crecimiento de la rentabilidad
+- **Tipo:** KPI
+- **Qué muestra:** Variación relativa de la rentabilidad entre periodos comparados (crecimiento porcentual).
+- **Funcionalidad:** Permite identificar de forma inmediata si la rentabilidad ha mejorado o empeorado respecto al periodo de comparación; sirve como indicador de alto nivel para priorizar análisis detallados en la misma página.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** El crecimiento de la rentabilidad entre el periodo seleccionado y el periodo de comparación.
-- **Lógica:** 
-  1. Sumar la rentabilidad en el periodo actual.
-  2. Sumar la rentabilidad en el periodo de comparación (por ejemplo, año anterior).
-  3. Calcular la diferencia y/o el porcentaje de variación respecto al periodo de comparación.
+- **Qué expresa:** Porcentaje de crecimiento de la rentabilidad entre el periodo seleccionado y el periodo de referencia.
+- **Lógica:**
+  1. Obtener la rentabilidad del periodo actual.
+  2. Obtener la rentabilidad del periodo de referencia (p. ej. año anterior).
+  3. Calcular la diferencia y dividirla por la rentabilidad del periodo de referencia.
+  4. Presentar el resultado en forma porcentual y con formato KPI (valor y variación).
 
 ---
 
-## Visual: Selector de año y cliente (filtro combinado)
-- **Tipo:** Selector (slicer) combinado / control de filtro
-- **Qué muestra:** Permite seleccionar uno o varios años y clientes para filtrar el resto de visualizaciones de la página.
-- **Funcionalidad:** Restringe el análisis a combinaciones específicas de año y cliente; útil para comparar rentabilidad por cliente en años concretos o para aislar un cliente y ver su contribución.
+## Visual: Evolución por año y cliente
+- **Tipo:** Gráfico (barras o columnas agrupadas)
+- **Qué muestra:** Importe facturado, coste y rentabilidad agregados por año y por cliente.
+- **Funcionalidad:** Permite comparar clientes entre años y ver la contribución de cada cliente a la facturación, coste y rentabilidad; sirve para detectar clientes clave y cambios interanuales.
+
+### Cálculo o lógica de las medidas mostradas
+- **Qué expresa:** Valores agregados por cliente y año de: importe facturado, coste y rentabilidad.
+- **Lógica:**
+  1. Agregar importe facturado por cliente y año.
+  2. Agregar coste por cliente y año (coste actualizado en el momento del análisis).
+  3. Calcular rentabilidad como diferencia entre importe facturado y coste.
+  4. Calcular margen como rentabilidad dividida por importe facturado (si procede).
 
 ---
 
 ## Visual: Selector de representante
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de representantes comerciales para seleccionar uno o varios.
-- **Funcionalidad:** Filtra el análisis por representante, permitiendo evaluar la rentabilidad y los indicadores por responsable comercial.
+- **Qué muestra:** Lista de representantes comerciales disponibles para filtrar la página.
+- **Funcionalidad:** Filtra todas las visualizaciones de la página por representante seleccionado para analizar su contribución a facturación y rentabilidad.
 
 ---
 
-## Visual: Rentabilidad — Año anterior (indicador)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor agregado de la rentabilidad correspondiente al año anterior (o periodo de comparación establecido).
-- **Funcionalidad:** Sirve como referencia histórica para comparar con la rentabilidad del año actual y calcular variaciones.
+## Visual: Rentabilidad año anterior
+- **Tipo:** KPI
+- **Qué muestra:** Valor absoluto de rentabilidad correspondiente al año anterior.
+- **Funcionalidad:** Indicador de referencia histórica que se utiliza junto con la rentabilidad del año actual para calcular variaciones y crecimiento.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** La rentabilidad total acumulada en el periodo de comparación (p. ej., año anterior).
+- **Qué expresa:** Rentabilidad acumulada en el periodo del año anterior.
 - **Lógica:**
-  1. Filtrar las ventas por el periodo de comparación.
-  2. Agregar la rentabilidad de las líneas facturadas en ese periodo.
+  1. Filtrar datos al rango equivalente del año anterior.
+  2. Sumar la rentabilidad sobre ese rango.
+  3. Presentar el valor como referencia comparativa.
 
 ---
 
-## Visual: Rentabilidad — Año actual (indicador)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor agregado de la rentabilidad para el año en curso (o periodo seleccionado).
-- **Funcionalidad:** Indicador principal para evaluar la salud de la rentabilidad actual y comparar con el periodo anterior o con objetivos internos.
+## Visual: Rentabilidad año actual
+- **Tipo:** KPI
+- **Qué muestra:** Valor absoluto de rentabilidad correspondiente al año en curso.
+- **Funcionalidad:** Indicador principal para seguimiento del desempeño de rentabilidad en el año seleccionado; se compara con el KPI del año anterior y con el KPI de crecimiento.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** La rentabilidad total acumulada para el periodo actual seleccionado.
+- **Qué expresa:** Rentabilidad acumulada en el periodo del año actual.
 - **Lógica:**
-  1. Filtrar las ventas por el periodo actual.
-  2. Agregar la rentabilidad de las líneas correspondientes.
+  1. Filtrar datos al rango del año actual (según el selector de año o YTD).
+  2. Sumar la rentabilidad en ese rango.
+  3. Presentar el valor como KPI.
 
 ---
 
-## Visual: Selector de año (filtro único)
+## Visual: Selector de año
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de años disponibles en el calendario.
-- **Funcionalidad:** Control principal de contexto temporal para toda la página; al cambiarlo se actualizan todos los visuales dependientes.
+- **Qué muestra:** Años disponibles en el calendario para filtrar el resto de visualizaciones.
+- **Funcionalidad:** Permite seleccionar uno o varios años para limitar el análisis temporal de facturación, coste y rentabilidad.
 
 ---
 
-## Visual: Tabla de detalle de pedidos y líneas
-- **Tipo:** Tabla / matriz detallada
-- **Qué muestra:** Listado de empresas, pedidos e información de líneas asociadas: identificador de pedido, descripción, fechas (pedido, albarán, factura y actualizaciones), cliente, planta, artículo y familia, cantidades, importes de línea, costes y rentabilidad, estado del pedido y descuentos aplicados.
-- **Funcionalidad:** Permite inspeccionar transacciones concretas, localizar pedidos o facturas específicas, identificar líneas con baja o negativa rentabilidad, y exportar datos para conciliación o análisis operativo. Admite ordenación y filtrado por columnas; al seleccionar una fila se filtran los demás visuales para aislar el contexto.
+## Visual: Tabla detallada de pedidos y líneas
+- **Tipo:** Tabla detallada
+- **Qué muestra:** Listado de pedidos y líneas con detalle por empresa, pedido, descripción, fechas (pedido, albarán, factura), cliente, planta, artículo, cantidades, importes (línea y unitario), costes, rentabilidad, margen, estados del pedido y contadores de albaranes/facturas, y descuentos aplicados.
+- **Funcionalidad:** Permite inspeccionar a nivel transaccional las líneas que componen la facturación y rentabilidad; es el principal visual para auditoría y análisis por pedido/linea.
 
-### Campos clave incluidos (interpretados)
-- Empresa, ID de pedido, Descripción del pedido, Año del pedido, Cliente, Planta, Importe de la línea (calculado), Coste actual de la línea, Rentabilidad por línea, Margen, Representante, Artículo y descripción, Cantidad, Estado de la línea y de la cabecera, Fechas de albarán y factura, N.º de factura, Descuentos de línea y cabecera.
-
----
-
-## Visual: Indicador — Facturado
-- **Tipo:** KPI / tarjeta o semáforo
-- **Qué muestra:** Indicador que refleja el estado o importe facturado según el contexto seleccionado (por ejemplo, importe facturado total o proporción facturada).
-- **Funcionalidad:** Proporciona una vista inmediata del volumen facturado dentro del periodo y dimensiones seleccionadas, útil para comparar con coste y rentabilidad.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** El total facturado o el indicador de facturación en el periodo.
+### Cálculo o lógica de las columnas clave
+- **Qué expresa:** Valores transaccionales y agregados por línea/pedido: importe línea calculado, coste en el momento, rentabilidad por línea, margen, y descuentos.
 - **Lógica:**
-  1. Agregar los importes de facturas emitidas en el periodo seleccionado.
-  2. Aplicar filtros contextuales (cliente, planta, representante, etc.).
+  1. Mostrar cada línea de pedido con sus atributos descriptivos (empresa, cliente, artículo, representante, planta).
+  2. Incluir fechas relevantes con posibilidad de agrupar por año.
+  3. Calcular importe de la línea según reglas comerciales (importe unitario × cantidad menos descuentos).
+  4. Determinar coste en el momento asociado a la línea y derivar rentabilidad = importe línea - coste.
+  5. Mostrar margen = rentabilidad / importe línea (cuando importe ≠ 0).
+  6. Presentar estados de línea y cabecera y contadores de albaranes/facturas asociados.
 
 ---
 
-## Visual: Representantes vs Importe (rentabilidad por representante)
-- **Tipo:** Gráfico (barra o columna)
-- **Qué muestra:** Importe facturado y/o rentabilidad agregada por representante comercial, junto con coste y margen representativos.
-- **Funcionalidad:** Identifica qué representantes aportan mayor facturación y rentabilidad, y detecta desviaciones de margen entre comerciales.
+## Visual: Estado facturado (filtro)
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Estados de facturación disponibles (p. ej. facturado/no facturado).
+- **Funcionalidad:** Filtra la visualización para mostrar únicamente líneas o pedidos según su estado de facturación.
 
-### Cálculo o lógica de la medida
-- **Qué expresa:** Comparativa entre importe facturado, coste y rentabilidad por representante.
+---
+
+## Visual: Representantes vs facturación
+- **Tipo:** Gráfico (columnas o barras)
+- **Qué muestra:** Importe facturado por representante, junto con coste, rentabilidad y margen por representante.
+- **Funcionalidad:** Permite comparar el desempeño comercial entre representantes: quién aporta mayor facturación, qué coste genera y cuál es la rentabilidad/margen asociado.
+
+### Cálculo o lógica de las medidas mostradas
+- **Qué expresa:** Agregados por representante de: importe facturado, coste en el momento, rentabilidad y margen.
 - **Lógica:**
-  1. Agrupar ventas por representante.
-  2. Sumar importe facturado, coste actual y rentabilidad por grupo.
-  3. Calcular margen como relación entre rentabilidad e importe facturado.
+  1. Agregar importe por representante.
+  2. Agregar coste asociado a las ventas del representante.
+  3. Calcular rentabilidad y margen por representante para valorar calidad comercial.
 
 ---
 
-## Visual: Año vs Familia de artículos (rentabilidad por familia)
-- **Tipo:** Gráfico (barra apilada / matriz)
-- **Qué muestra:** Distribución de importe facturado, coste y rentabilidad por familia de artículo (nivel 1, nivel 2 y artículo) desglosada por año.
-- **Funcionalidad:** Permite comparar la contribución de familias y subfamilias a la rentabilidad anual, detectar familias con márgenes reducidos o con impacto significativo en la rentabilidad total.
+## Visual: Evolución por año y familia de artículo (nivel 1)
+- **Tipo:** Gráfico (barras apiladas o línea con desagregación)
+- **Qué muestra:** Importe facturado, coste y rentabilidad por año y por familia de artículo (nivel 1 y posible drill a nivel 2 o artículo).
+- **Funcionalidad:** Facilita detectar qué familias de producto aportan más margen y cómo evolucionan por año; admite navegación por jerarquía a familias y artículos.
+
+### Cálculo o lógica de las medidas mostradas
+- **Qué expresa:** Agregados por familia y año de: importe facturado, coste y rentabilidad.
+- **Lógica:**
+  1. Filtrar por año seleccionado.
+  2. Agregar importes y costes por familia de producto.
+  3. Calcular rentabilidad y margen por familia.
 
 ---
 
 ## Visual: Selector de cliente
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de clientes para seleccionar uno o varios.
-- **Funcionalidad:** Filtra toda la página por cliente, facilitando análisis de rentabilidad por cliente individual o por grupo.
+- **Qué muestra:** Lista de clientes para filtrar el informe.
+- **Funcionalidad:** Permite focalizar el análisis en uno o varios clientes para ver sus cifras de facturación y rentabilidad.
 
 ---
 
-## Visual: Selector por tipo de factura
+## Visual: Selector de tipo de factura
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Clasificación por tipo de documento de facturación (tipos de factura).
-- **Funcionalidad:** Permite filtrar entre facturas normales, rectificativas, notas de abono u otros tipos definidos, para comparar su impacto en rentabilidad.
+- **Qué muestra:** Tipos de factura disponibles (p. ej. factura standard, rectificativa, etc.).
+- **Funcionalidad:** Restringe el análisis a tipos específicos de documentos para entender su impacto en la rentabilidad.
 
 ---
 
-## Visual: Mapa o listado por provincia
-- **Tipo:** Mapa o gráfico geográfico / selector regional
-- **Qué muestra:** Distribución por provincia de alguna de las métricas clave (importe facturado, rentabilidad o número de clientes).
-- **Funcionalidad:** Identifica regiones con mayor aportación a la facturación y rentabilidad; permite filtrar por provincia para análisis regional.
+## Visual: Selector de provincia
+- **Tipo:** Selector (slicer) / mapa (según diseño)
+- **Qué muestra:** Provincias geográficas asociadas a clientes o entregas.
+- **Funcionalidad:** Filtra por ámbito geográfico para analizar variaciones de rentabilidad por provincia; si está configurado como mapa, permite análisis espacial de la rentabilidad.
 
 ---
 
-## Visual: Artículos por año (detalle por artículo)
-- **Tipo:** Gráfico / tabla
-- **Qué muestra:** Comparativa de importe facturado, coste y rentabilidad por artículo y año, con posibilidad de agrupar por familias.
-- **Funcionalidad:** Detecta artículos con alta contribución o con margenes negativos; facilita decisiones de surtido y fijación de precios.
+## Visual: Evolución por año y artículo
+- **Tipo:** Gráfico (top N / barras)
+- **Qué muestra:** Importe facturado, coste y rentabilidad por artículo y año.
+- **Funcionalidad:** Identificar artículos con mejor o peor rentabilidad, ver evolución anual y detectar productos que requieren acciones comerciales o de precio.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de empresas del grupo o entidades consolidadas.
-- **Funcionalidad:** Permite alternar el análisis entre empresas para ver rentabilidad por entidad.
+- **Qué muestra:** Empresas del grupo o unidades legales disponibles en los datos.
+- **Funcionalidad:** Permite segmentar la información por empresa para análisis de cuentas separadas o consolidado.
 
 ---
 
-## Visual: Indicador Year-To-Date (YTD)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado acumulado desde inicio de año hasta la fecha seleccionada (por ejemplo, importe facturado o rentabilidad YTD).
-- **Funcionalidad:** Mide el desempeño acumulado en el año en curso y sirve para compararlo con periodos anteriores o presupuestos.
-
----
-
-## Visual: Selector por tipo de registro
+## Visual: Selector YTD (Año hasta la fecha)
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Tipos de registro de ventas (por ejemplo, órdenes, facturas, albaranes u otros estados de registro).
-- **Funcionalidad:** Filtra la información según la naturaleza del registro, útil para aislar datos de facturación definitiva frente a registros provisionales.
+- **Qué muestra:** Opción para visualizar datos acumulados "Year To Date" frente a periodos completos.
+- **Funcionalidad:** Activa o desactiva el cálculo acumulado hasta la fecha actual del año, útil para comparar rendimiento parcial del año con años completos.
+
+### Cálculo o lógica del modo YTD
+- **Qué expresa:** Valores acumulados desde el inicio del año hasta la fecha de corte seleccionada.
+- **Lógica:**
+  1. Definir fecha de corte (hoy o fecha seleccionada en el informe).
+  2. Acumular valores desde 1 de enero hasta la fecha de corte.
+  3. Presentar los totales YTD para las medidas de facturación, coste y rentabilidad.
+
+---
+
+## Visual: Selector de tipo de registro
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Tipos de registro de ventas (p. ej. pedido, albarán, factura).
+- **Funcionalidad:** Filtra las visualizaciones por tipo de registro para aislar la etapa comercial o administrativa de interés.
 
 ---
 
 ## Visual: Selector de planta
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de plantas productivas o centros logísticos.
-- **Funcionalidad:** Permite filtrar el análisis por origen de suministro o centro operativo para valorar la rentabilidad por planta.
+- **Qué muestra:** Plantas o centros productivos/almacenes asociados a las ventas.
+- **Funcionalidad:** Permite analizar cómo la planta origen afecta a costes y rentabilidad, y comparar desempeño entre plantas.
 
 ---
 
-## Visual: Selector de nombre de mes
-- **Tipo:** Selector (slicer) o eje temporal
-- **Qué muestra:** Meses del año para filtrar o desglosar las métricas a nivel mensual.
-- **Funcionalidad:** Facilita el análisis estacional de la rentabilidad y la comparación mes a mes dentro del año seleccionado.
-
----
-
-## Visual: Artículos por familia (detalle de catálogo)
-- **Tipo:** Tabla o gráfico jerárquico
-- **Qué muestra:** Relación entre artículo, familia nivel 1 y familia nivel 2 con métricas de importe facturado, coste y rentabilidad.
-- **Funcionalidad:** Permite navegar jerárquicamente desde familia hasta artículo para identificar productos críticos en términos de margen.
-
----
-
-## Visual: Selector de clientes (vista alternativa)
+## Visual: Selector de mes (nombre)
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Otra instancia para elegir clientes (posiblemente con otra presentación o con jerarquía).
-- **Funcionalidad:** Proporciona un control adicional de filtrado por cliente, mejorando la usabilidad cuando se usan varios slicers simultáneos.
+- **Qué muestra:** Meses del año por nombre para filtrar temporalmente.
+- **Funcionalidad:** Facilita análisis estacional y comparaciones mensuales de facturación y rentabilidad.
 
 ---
-
-## Visual: Indicador de coste en el momento (Coste actual)
-- **Tipo:** Medidor / KPI
-- **Qué muestra:** Coste estimado o registrado en el momento de análisis (coste actual) asociado a las ventas.
-- **Funcionalidad:** Permite comparar coste frente a importe facturado para entender la presión sobre la rentabilidad. Se utiliza como input en cálculos de rentabilidad y margen.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** El coste aplicado a las líneas de venta según la valoración vigente en el momento.
-- **Lógica:**
-  1. Asignar el coste vigente a cada línea de venta.
-  2. Agregar por nivel de análisis (producto, cliente, representante, etc.).
-
----
-
-## Visual: Margen en el momento (porcentaje)
-- **Tipo:** KPI / gráfico pequeño
-- **Qué muestra:** Margen calculado con los importes facturados y el coste en el momento analizado, generalmente expresado en porcentaje.
-- **Funcionalidad:** Permite evaluar la eficiencia comercial y la diferencia entre precio de venta y coste real; sirve para priorizar acciones en artículos o clientes con margen bajo.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** La proporción de rentabilidad sobre el importe facturado.
-- **Lógica:**
-  1. Calcular rentabilidad agregada.
-  2. Dividir entre importe facturado agregado para obtener el porcentaje de margen.
-
----
-
-Nota: Todos los selectores (año, mes, cliente, representante, empresa, planta, provincia, familia, artículo, tipo de factura y tipo de registro) interactúan entre sí y con los gráficos/tabla para permitir análisis multidimensional. La tabla detallada actúa como el punto de entrada para auditoría transaccional y verificación de causas detrás de los indicadores agregados.
