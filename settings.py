@@ -3,7 +3,7 @@
 
 CONFIG = {
     # Rutas
-    "project": r"C:\Users\hcatalan\Documents\powerbi_estandar\ESTANDAR\1.VENTAS.Report",   # carpeta raíz del proyecto PBIP
+    "project": r"C:\Users\hcatalan\Documents\powerbi_estandar\ESTANDAR\2.COMPRAS.Report",   # carpeta raíz del proyecto PBIP
     "out": r"docs\generated",          # carpeta de salida (se crea si no existe)
 
     # Nombres de salida (contexto)

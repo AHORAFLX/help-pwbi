@@ -14,6 +14,7 @@ Histórico:
 """
 
 from __future__ import annotations
+import unicodedata
 import importlib.util
 import json
 import os
@@ -40,7 +41,10 @@ def md_escape(s: str) -> str:
     return (s or "").replace("|", "\\|")
 
 def slugify(name: str) -> str:
-    s = (name or "").lower()
+    # Normaliza a NFD y elimina diacríticos (acentos) para URLs limpias
+    s = unicodedata.normalize("NFD", (name or ""))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = s.lower()
     s = re.sub(r"[^\w\s-]", "", s, flags=re.U)
     s = re.sub(r"\s+", "-", s, flags=re.U).strip("-")
     s = re.sub(r"-{2,}", "-", s)
@@ -1601,6 +1605,111 @@ def generate_site_index_with_llm(cfg: Dict[str, Any],
     print(f"Portada generada por LLM: {target_path}")
 
 # =============================
+# Auto-actualización de mkdocs.yml nav
+# =============================
+
+def _infer_report_name(project_path: Path) -> str:
+    """Extrae el nombre del informe desde la ruta del proyecto.
+    Ej: '1.VENTAS.Report' -> 'VENTAS',  '2.COMPRAS.Report' -> 'COMPRAS'
+    """
+    stem = project_path.name  # e.g. '1.VENTAS.Report'
+    # Eliminar prefijo numérico y sufijo '.Report' (case-insensitive)
+    name = re.sub(r'^\d+\.', '', stem)       # '1.VENTAS.Report' -> 'VENTAS.Report'
+    name = re.sub(r'\.report$', '', name, flags=re.IGNORECASE)  # -> 'VENTAS'
+    return name.strip() or stem
+
+
+def update_mkdocs_nav(mkdocs_yml_path: Path,
+                      out_final_root: Path,
+                      project_path: Path,
+                      page_names_ordered: Optional[List[str]],
+                      cfg: Dict[str, Any]) -> None:
+    """
+    Actualiza dinámicamente la sección `nav` de mkdocs.yml.
+    - Mantiene la entrada `Inicio: index.md` fija.
+    - Reemplaza el grupo del informe actual con los archivos generados.
+    - Usa el nombre del proyecto como título de sección.
+    """
+    if not mkdocs_yml_path.exists():
+        print(f"AVISO: No se encontró mkdocs.yml en {mkdocs_yml_path}")
+        return
+
+    report_name = _infer_report_name(project_path)
+    idx_width = int((cfg.get("llm", {}) or {}).get("prefix_index_width", 2))
+
+    # Recoger archivos generados en orden
+    md_files = sorted(
+        [p for p in out_final_root.glob("*.md") if p.name.lower() != "index.md"],
+        key=lambda x: x.name.lower()
+    )
+
+    # Construir entradas del nav para este informe
+    nav_entries = [f"    - Portada: generated/final/index.md"]
+
+    # Mapear slug -> nombre de página legible
+    slug_to_page: Dict[str, str] = {}
+    if page_names_ordered:
+        for i, pname in enumerate(page_names_ordered, 1):
+            sl = slugify(pname)
+            fname = f"{str(i).zfill(idx_width)}-{sl}.md"
+            slug_to_page[fname] = pname
+
+    for md in md_files:
+        # Nombre legible: usar el nombre de página original si está disponible
+        label = slug_to_page.get(md.name)
+        if not label:
+            # Fallback: convertir el stem del archivo a título legible
+            stem = re.sub(r'^\d+-[v]?', '', md.stem)  # quitar prefijo numérico y 'v'
+            stem = stem.replace('-', ' ').replace('_', ' ')
+            # Restaurar acentos básicos no es posible fácilmente; usar título capitalizado
+            label = stem.title()
+        rel_path = f"generated/final/{md.name}"
+        nav_entries.append(f"    - {label}: {rel_path}")
+
+    # Leer el yaml como texto plano para preservar comentarios y formato
+    raw = mkdocs_yml_path.read_text(encoding='utf-8')
+    lines = raw.splitlines()
+
+    # Localizar el bloque nav existente y reemplazarlo
+    nav_start = None
+    nav_end = None
+    in_nav = False
+    nav_indent = 0
+
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if re.match(r'^nav\s*:', line):
+            nav_start = idx
+            in_nav = True
+            nav_indent = len(line) - len(line.lstrip())
+            continue
+        if in_nav:
+            if stripped == '' or (line and not line[0].isspace() and not stripped.startswith('#')):
+                # Llegamos al final del bloque nav (línea sin indentación que no es comentario)
+                nav_end = idx
+                break
+
+    if nav_start is None:
+        print("AVISO: No se encontró la sección 'nav:' en mkdocs.yml. El nav no se actualizó.")
+        return
+
+    if nav_end is None:
+        nav_end = len(lines)
+
+    # Construir nuevo bloque nav
+    new_nav_lines = [
+        "nav:",
+        "  - Inicio: index.md",
+        f"  - {report_name}:",
+    ] + nav_entries
+
+    # Reemplazar en el texto
+    new_lines = lines[:nav_start] + new_nav_lines + lines[nav_end:]
+    mkdocs_yml_path.write_text('\n'.join(new_lines) + '\n', encoding='utf-8')
+    print(f"mkdocs.yml nav actualizado: sección '{report_name}' con {len(md_files)} páginas.")
+
+
+# =============================
 # Orquestador
 # =============================
 
@@ -1739,6 +1848,25 @@ def main() -> None:
         )
     except Exception as e:
         print(f"ADVERTENCIA: error al generar portada LLM: {e}")
+
+    # --- Actualizar mkdocs.yml nav automáticamente
+    try:
+        mkdocs_yml_path = here / "mkdocs.yml"
+        # Reconstruir lista ordenada de páginas para etiquetas correctas
+        page_names_ordered: Optional[List[str]] = None
+        if rs:
+            skip_pages_global_set = {norm_page(p).lower() for p in (cfg.get("skip_pages_global") or [])}
+            candidates = [p for p in rs.pages if norm_page(p).lower() not in skip_pages_global_set]
+            page_names_ordered = get_ordered_pages(cfg, rs, candidates)
+        update_mkdocs_nav(
+            mkdocs_yml_path=mkdocs_yml_path,
+            out_final_root=out_final,
+            project_path=project,
+            page_names_ordered=page_names_ordered,
+            cfg=cfg,
+        )
+    except Exception as e:
+        print(f"ADVERTENCIA: error al actualizar mkdocs.yml nav: {e}")
 
 if __name__ == "__main__":
     main()

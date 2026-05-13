@@ -27,18 +27,16 @@ theme:
 use_directory_urls: true
 nav:
   - Inicio: index.md
-  - VENTAS:
+  - COMPRAS:
     - Portada: generated/final/index.md
-    - Ventas: generated/final/01-ventas.md
-    - Mapa de ventas: generated/final/02-vmapa.md
-    - Clientes: generated/final/03-vclientes.md
-    - Artículos: generated/final/04-varticulos.md
-    - Artículos — Análisis: generated/final/05-varticulos-analisis.md
-    - Pedidos: generated/final/06-vpedidos.md
-    - Representantes: generated/final/07-vrepresentantes.md
-    - Rentabilidad: generated/final/08-vrentabilidad.md
-    - Rentabilidad — Gráficos: generated/final/09-vrentabilidad-graficos.md
-    - Generador de informes: generated/final/10-vgenerador-informes.md
+    - COMPRAS: generated/final/01-compras.md
+    - C.PROVEEDORES: generated/final/02-cproveedores.md
+    - C.ARTICULOS: generated/final/03-carticulos.md
+    - C.DETALLES PEDIDOS: generated/final/04-cdetalles-pedidos.md
+    - C.FACTURACIÓN: generated/final/05-cfacturacion.md
+    - C.STOCKS: generated/final/06-cstocks.md
+    - C.PENDIENTES: generated/final/07-cpendientes.md
+    - C.GENERADOR INFORMES: generated/final/08-cgenerador-informes.md
 extra:
   version:
     provider: mike
