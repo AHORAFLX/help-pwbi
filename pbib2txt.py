@@ -1451,6 +1451,12 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
         doc_top = _build_md_images(imgs, insert_mode)
         body = llm_output or ""
 
+        # Eliminar líneas "Página: <nombre>" que el LLM a veces incluye
+        _pagina_re = re.compile(r"^#{0,6}\s*[Pp][áa]gina\s*:\s*.+$", re.MULTILINE)
+        body = _pagina_re.sub("", body)
+        # Limpiar líneas en blanco duplicadas que puedan quedar tras la eliminación
+        body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
         if insert_mode == "auto" and imgs and not any(_has_md_img_for(rel, body) for rel, _ in imgs):
             if img_debug:
                 print(f"[IMG] Fallback 'Imágenes' para página '{page_name}' (no se detectaron ![](ruta)).")
@@ -1713,10 +1719,13 @@ def update_mkdocs_nav(mkdocs_yml_path: Path,
 # Orquestador
 # =============================
 
-def main() -> None:
+def main(cfg_override: Optional[Dict[str, Any]] = None) -> None:
     here = Path(__file__).resolve().parent
-    settings_path = here / 'settings.py'
-    cfg = load_settings(settings_path)
+    if cfg_override is not None:
+        cfg = cfg_override
+    else:
+        settings_path = here / 'settings.py'
+        cfg = load_settings(settings_path)
 
     try:
         _warn_ellipsis_in_cfg(cfg)
@@ -1849,24 +1858,24 @@ def main() -> None:
     except Exception as e:
         print(f"ADVERTENCIA: error al generar portada LLM: {e}")
 
-    # --- Actualizar mkdocs.yml nav automáticamente
-    try:
-        mkdocs_yml_path = here / "mkdocs.yml"
-        # Reconstruir lista ordenada de páginas para etiquetas correctas
-        page_names_ordered: Optional[List[str]] = None
-        if rs:
-            skip_pages_global_set = {norm_page(p).lower() for p in (cfg.get("skip_pages_global") or [])}
-            candidates = [p for p in rs.pages if norm_page(p).lower() not in skip_pages_global_set]
-            page_names_ordered = get_ordered_pages(cfg, rs, candidates)
-        update_mkdocs_nav(
-            mkdocs_yml_path=mkdocs_yml_path,
-            out_final_root=out_final,
-            project_path=project,
-            page_names_ordered=page_names_ordered,
-            cfg=cfg,
-        )
-    except Exception as e:
-        print(f"ADVERTENCIA: error al actualizar mkdocs.yml nav: {e}")
+    # --- Actualizar mkdocs.yml nav (solo cuando NO lo gestiona un orquestador externo)
+    if not cfg.get("_skip_nav_update", False):
+        try:
+            mkdocs_yml_path = here / "mkdocs.yml"
+            page_names_ordered: Optional[List[str]] = None
+            if rs:
+                skip_pages_global_set = {norm_page(p).lower() for p in (cfg.get("skip_pages_global") or [])}
+                candidates = [p for p in rs.pages if norm_page(p).lower() not in skip_pages_global_set]
+                page_names_ordered = get_ordered_pages(cfg, rs, candidates)
+            update_mkdocs_nav(
+                mkdocs_yml_path=mkdocs_yml_path,
+                out_final_root=out_final,
+                project_path=project,
+                page_names_ordered=page_names_ordered,
+                cfg=cfg,
+            )
+        except Exception as e:
+            print(f"ADVERTENCIA: error al actualizar mkdocs.yml nav: {e}")
 
 if __name__ == "__main__":
     main()

@@ -27,16 +27,50 @@ theme:
 use_directory_urls: true
 nav:
   - Inicio: index.md
+  - VENTAS:
+    - Portada: generated/ventas/final/index.md
+    - Entas: generated/ventas/final/01-ventas.md
+    - Mapa: generated/ventas/final/02-vmapa.md
+    - Clientes: generated/ventas/final/03-vclientes.md
+    - Articulos: generated/ventas/final/04-varticulos.md
+    - Articulos Analisis: generated/ventas/final/05-varticulos-analisis.md
+    - Pedidos: generated/ventas/final/06-vpedidos.md
+    - Representantes: generated/ventas/final/07-vrepresentantes.md
+    - Rentabilidad: generated/ventas/final/08-vrentabilidad.md
+    - Rentabilidad Graficos: generated/ventas/final/09-vrentabilidad-graficos.md
+    - Generador Informes: generated/ventas/final/10-vgenerador-informes.md
   - COMPRAS:
-    - Portada: generated/final/index.md
-    - COMPRAS: generated/final/01-compras.md
-    - C.PROVEEDORES: generated/final/02-cproveedores.md
-    - C.ARTICULOS: generated/final/03-carticulos.md
-    - C.DETALLES PEDIDOS: generated/final/04-cdetalles-pedidos.md
-    - C.FACTURACIÓN: generated/final/05-cfacturacion.md
-    - C.STOCKS: generated/final/06-cstocks.md
-    - C.PENDIENTES: generated/final/07-cpendientes.md
-    - C.GENERADOR INFORMES: generated/final/08-cgenerador-informes.md
+    - Portada: generated/compras/final/index.md
+    - Ompras: generated/compras/final/01-compras.md
+    - Proveedores: generated/compras/final/02-cproveedores.md
+    - Articulos: generated/compras/final/03-carticulos.md
+    - Detalles Pedidos: generated/compras/final/04-cdetalles-pedidos.md
+    - Facturacion: generated/compras/final/05-cfacturacion.md
+    - Stocks: generated/compras/final/06-cstocks.md
+    - Pendientes: generated/compras/final/07-cpendientes.md
+    - Generador Informes: generated/compras/final/08-cgenerador-informes.md
+  - CRM:
+    - Portada: generated/crm/final/index.md
+    - Rm: generated/crm/final/01-crm.md
+    - Rmradiografia: generated/crm/final/02-crmradiografia.md
+    - Rmdetalles: generated/crm/final/03-crmdetalles.md
+    - Rmoportunidades: generated/crm/final/04-crmoportunidades.md
+  - FINANCIERO:
+    - Portada: generated/financiero/final/index.md
+    - Financiero: generated/financiero/final/01-financiero.md
+    - Finbalance: generated/financiero/final/02-finbalance.md
+    - Fincta Resultados: generated/financiero/final/03-fincta-resultados.md
+    - Findiario: generated/financiero/final/04-findiario.md
+    - Finagin Clientes: generated/financiero/final/05-finagin-clientes.md
+    - Finagin Proveedores: generated/financiero/final/06-finagin-proveedores.md
+    - Finconfiguracion: generated/financiero/final/07-finconfiguracion.md
+  - PROYECTOS:
+    - Portada: generated/proyectos/final/index.md
+    - Proyectos: generated/proyectos/final/01-proyectos.md
+    - Proy Proyectos: generated/proyectos/final/02-proy-proyectos.md
+    - Proy Detalle Proyectos: generated/proyectos/final/03-proy-detalle-proyectos.md
+    - Proy Clientes: generated/proyectos/final/04-proy-clientes.md
+    - Proy Empleados: generated/proyectos/final/05-proy-empleados.md
 extra:
   version:
     provider: mike
