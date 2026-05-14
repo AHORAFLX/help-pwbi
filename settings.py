@@ -186,6 +186,27 @@ CONFIG = {
             # Opcional: si True, además de insertar al principio, añade si quieres galería al final
             "always_append_gallery": False
         },
+        "page_hints": {
+            "GENERADOR INFORMES": (
+                "Esta página es una herramienta de 'Autoservicio' (Self-Service BI) para construir informes a medida. "
+                "IMPORTANTE: Genera ÚNICAMENTE la explicación de los tres pilares (Filas, Columnas, Selector) y cómo usarlos para crear informes. "
+                "NO describas el resto de visualizaciones o gráficos individuales de esta página, ya que son dinámicos. "
+                "Céntrate en:\n"
+                "1) Filas Dinámicas (Derecha): Selector de dimensiones (Cliente, Empresa, País, etc.).\n"
+                "2) Columnas Dinámicas (Debajo de filas): Selector de métricas y KPIs (Ventas, Margen, Pedidos, etc.).\n"
+                "3) Selector de Visualización (Menú Superior): Pestañas para cambiar el formato (Matriz, Columnas, Circular, Líneas, Tabla).\n"
+                "Lógica clave: El usuario cruza Filas y Columnas para crear su propia vista y luego elige el formato con el menú superior."
+            ),
+            "FINCONFIGURACION": (
+                "Esta página es el panel de parametrización (backend/setup) del módulo financiero. "
+                "No muestra importes, sino que permite mapear conceptos (Ventas, Activo, etc.) con códigos contables (Ej: 'A82', 'B64').\n"
+                "Mecánica:\n"
+                "1) Selectores de Entorno: Ejercicio fiscal y Esquemas de Balance/Resultados (NBS, NPG).\n"
+                "2) Matriz de Parametrización: Menús desplegables para asignar códigos contables a cada concepto maestro.\n"
+                "Propósito: Estructurar el modelo de datos. Esta página alimenta al resto de páginas financieras; "
+                "los cambios aquí definen cómo se calcularán los KPIs de liquidez, rentabilidad y balances en todo el informe."
+            )
+        },
 
     },
 }

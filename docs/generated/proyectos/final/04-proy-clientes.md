@@ -1,106 +1,92 @@
-### Resumen
-Esta página permite analizar la relación entre clientes, plantas y proyectos, mostrando *facturación*, *ingresos*, *gastos* y *horas trabajadas* por cliente y planta. Incluye filtros por cliente, empleado, tipo de proyecto, descripción de proyecto, año, mes y empresa para segmentar el análisis.
-
 ---
 
-## Visual: Tabla detalle por cliente y proyecto
-- **Tipo:** gráfico (tabla)
-- **Qué muestra:** Lista de clientes con sus plantas y proyectos asociados, responsable del proyecto, **ingresos**, **gastos** y **horas trabajadas** por proyecto.
-- **Funcionalidad:** Permite revisar el detalle operativo y económico por proyecto asociado a cada cliente y planta. Sirve para identificar proyectos con altas horas trabajadas, comparar ingresos frente a gastos y localizar responsables de proyecto.
+## Visual: Lista de clientes y proyectos (detalle por cliente)
+- **Tipo:** visual (tabla/matriz de detalle)
+- **Qué muestra:** Relación entre clientes, plantas y proyectos con indicadores operativos asociados: responsable del proyecto, ingresos por proyecto, gastos por proyecto y horas trabajadas.
+- **Funcionalidad:** Permite explorar, a nivel de cliente y proyecto, quién es el empleado responsable, los importes de ingresos y gastos por proyecto y el total de horas trabajadas. Sirve para identificar proyectos por cliente con su carga de trabajo y rendimiento económico.
 
-### Cálculo o lógica de las medidas
-- **Qué expresa:**
-  - *Ingresos del proyecto:* importe total imputado como ingresos del proyecto.
-  - *Gastos del proyecto:* suma de los costes asociados al proyecto.
-  - *Horas trabajadas:* acumulado de horas registradas en el proyecto.
+### Cálculo o lógica de la medida
+- **Qué expresa:** *Ingresos por proyecto*, *Gastos por proyecto* y *Horas trabajadas totales* por combinación cliente–proyecto.
 - **Lógica:**
-  1. Las columnas de ingresos y gastos son sumatorios agregados por proyecto.
-  2. Las horas trabajadas se agregan por proyecto como suma de los registros de tiempo.
-  3. La tabla muestra los valores con el nivel de detalle por cliente, planta y proyecto; los filtros de la página afectan las agregaciones.
+  1. Agregación por proyecto de los importes de ingresos y gastos registrados en los datos del proyecto.
+  2. Suma acumulada de horas trabajadas asociadas a cada proyecto.
+  3. La tabla muestra las filas por cliente y proyecto, presentando las columnas con los totales agregados mencionados.
 
 ---
 
 ## Visual: Selector de cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de clientes disponibles para filtrar el resto de visualizaciones.
-- **Funcionalidad:** Permite aislar uno o varios clientes para centrar el análisis en su facturación, gastos y proyectos asociados.
+- **Qué muestra:** Lista de clientes disponibles en el modelo.
+- **Funcionalidad:** Filtra el resto de visualizaciones del informe al seleccionar uno o varios clientes, permitiendo análisis focalizados por cliente.
 
 ---
 
-## Visual: Filtro por tipo de proyecto
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Tipos de proyecto (categorías) definidos en el catálogo de proyectos.
-- **Funcionalidad:** Segmenta la vista por la categoría de proyecto (por ejemplo, obra, mantenimiento, desarrollo), facilitando comparación entre tipos de actividad.
+## Visual: Distribución por tipo de proyecto
+- **Tipo:** gráfico (distribución / segmentación por categoría)
+- **Qué muestra:** Reparto de proyectos según su tipo (por ejemplo: implantación, mantenimiento, consultoría).
+- **Funcionalidad:** Facilita la comparación de volumen de proyectos por categoría y la identificación de los tipos de proyecto más frecuentes o con mayor impacto. Puede actuar como filtro interactivo sobre otras visualizaciones.
 
 ---
 
-## Visual: Filtro por descripción de proyecto
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Descripciones de los proyectos (nombre o texto identificador).
-- **Funcionalidad:** Permite seleccionar proyectos concretos por su descripción para analizar sus métricas asociadas.
+## Visual: Selector de proyecto (descripción)
+- **Tipo:** selector / lista
+- **Qué muestra:** Descripciones de los proyectos disponibles.
+- **Funcionalidad:** Permite filtrar datos por proyecto específico para ver sus métricas asociadas (ingresos, gastos, horas, responsables).
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
 - **Qué muestra:** Años disponibles en el calendario del modelo.
-- **Funcionalidad:** Limita el análisis a un ejercicio fiscal o año natural concreto; afecta todas las medidas temporales (facturación, ingresos, gastos, horas).
+- **Funcionalidad:** Filtra las visualizaciones por año fiscal o analítico seleccionado, facilitando comparativas temporales y análisis anuales.
 
 ---
 
-## Visual: Facturación e ingresos por cliente y planta
-- **Tipo:** gráfico
-- **Qué muestra:** Desglose de facturación por componente (material, mano de obra, despacho, textil) y totales de facturación, junto con los ingresos desglosados por componente y total, agrupados por cliente y planta.
-- **Funcionalidad:** Permite comparar:
-  - qué parte de la facturación proviene de cada componente (material, MO, despacho, textil),
-  - la factura total emitida al cliente,
-  - los ingresos reconocidos por componente y en total.
-  Este visual es útil para evaluar la composición de la facturación y la correlación entre facturación emitida y ingresos contabilizados.
+## Visual: Facturación e ingresos por cliente
+- **Tipo:** visual (tabla o matriz con columnas monetarias)
+- **Qué muestra:** Desglose de facturación e ingresos por cliente, agrupado por tipo de facturación o línea de negocio: facturación por material, mano de obra, despacho, textil, y totales de facturación e ingresos.
+- **Funcionalidad:** Permite comparar los diferentes componentes de la facturación por cliente y analizar la composición de los ingresos para cada cliente.
 
-### Cálculo o lógica de las medidas
-- **Qué expresa:**
-  - *Facturación por componente:* importes facturados al cliente clasificados en material, mano de obra, despacho y textil.
-  - *Facturación total al cliente:* suma de las facturas emitidas al cliente.
-  - *Ingresos por componente y totales:* importes contabilizados como ingresos por cada componente y suma total de ingresos del proyecto.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Componentes de facturación (material, mano de obra, despacho, textil) y total de ingresos por cliente.
 - **Lógica:**
-  1. Cada componente se calcula como suma de los importes facturados asociados a ese tipo (p. ej., material, MO).
-  2. La facturación total del cliente es la suma de las facturas emitidas al cliente dentro del período y contexto seleccionado.
-  3. Los ingresos por componente se agregan desde las imputaciones de ingresos del proyecto; el total de ingresos es la suma por proyecto o cliente según el nivel de agrupación.
-  4. Los filtros de cliente, planta, año, mes y proyecto modifican las agregaciones.
+  1. Sumar los importes facturados por categoría (material, mano de obra, despacho, textil) por cliente.
+  2. Sumar las facturas de cliente registradas para obtener el total de facturación por cliente.
+  3. Calcular el total de ingresos como la agregación de las diferentes partidas de ingreso por proyecto/cliente.
 
 ---
 
 ## Visual: Selector de empleado
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empleados o responsables de proyecto.
-- **Funcionalidad:** Filtra el reporte por el responsable del proyecto, facilitando análisis de productividad (horas) y rendimiento económico por empleado.
+- **Qué muestra:** Lista de empleados implicados en proyectos.
+- **Funcionalidad:** Filtra el informe para analizar proyectos, horas, ingresos y gastos relacionados con uno o varios empleados específicos.
 
 ---
 
-## Visual: Gastos y facturas de proveedor por cliente y planta
-- **Tipo:** gráfico
-- **Qué muestra:** Suma de facturas de proveedores y desglose de gastos por tipo (material, mano de obra subcontratada, despacho, textil) agrupados por cliente y planta.
-- **Funcionalidad:** Permite analizar la estructura de costes asociados a cada cliente y planta, comparar gastos previstos versus facturación de proveedores y detectar clientes con mayor consumo de recursos externos.
+## Visual: Gastos y facturas de proveedores por cliente
+- **Tipo:** visual (tabla o matriz)
+- **Qué muestra:** Desglose de costes y facturas de proveedor asociados a cada cliente: facturación de proveedores y gastos por partida (material, mano de obra subcontratada, despacho, textil) y totales de gastos.
+- **Funcionalidad:** Permite analizar la estructura de costes externos vinculados a los proyectos de cada cliente y contrastar facturación a cliente frente a costes de proveedor para estudiar márgenes por cliente.
 
-### Cálculo o lógica de las medidas
-- **Qué expresa:**
-  - *Facturas de proveedor:* importe total de las facturas recibidas de proveedores imputadas a proyectos del cliente.
-  - *Gastos por componente:* costes incurridos por material, mano de obra externa, despacho y textil.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Costes desglosados por tipo y total de gastos asociados a cada cliente.
 - **Lógica:**
-  1. Las facturas de proveedor se agregan por cliente/planta como suma de los importes de compras o compras imputadas al proyecto.
-  2. Los gastos por componente se calculan como sumas de las imputaciones de coste registradas por proyecto.
-  3. La relación entre facturas de proveedor y gastos internos permite medir desviaciones y verificar imputaciones contables.
+  1. Agregación de importes de facturas de proveedor por cliente.
+  2. Suma de los gastos por categoría (material, mano de obra subcontratada, despacho, textil) ligados a los proyectos del cliente.
+  3. Cálculo del total de gastos como suma de las categorías anteriores para facilitar comparativas con ingresos.
 
 ---
 
-## Visual: Selector de mes (Nombre del mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Nombres de los meses para filtrar el período por mes calendario.
-- **Funcionalidad:** Facilita análisis temporal a nivel mensual; se usa junto al selector de año para aislar intervalos concretos.
+## Visual: Selector de mes (nombre)
+- **Tipo:** selector / gráfico temporal (slicer por mes)
+- **Qué muestra:** Nombres de los meses del calendario fiscal/analítico.
+- **Funcionalidad:** Permite filtrar por mes o establecer la dimensión temporal en otras visualizaciones (tendencias mensuales, comparativas mes a mes).
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas del grupo o entidades legales disponibles en el modelo.
-- **Funcionalidad:** Filtra los datos por la empresa que figura como responsable contable, útil para separar resultados por sociedad dentro del mismo informe.
+- **Qué muestra:** Empresas o entidades legales disponibles en el modelo.
+- **Funcionalidad:** Filtra las visualizaciones por empresa para análisis por entidad (útil en grupos con múltiples empresas dentro del mismo modelo).
+
+---

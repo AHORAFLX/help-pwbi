@@ -1,173 +1,210 @@
-### Visual: Selector de Año
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Permite seleccionar el año calendario para filtrar todo el informe.
-- **Funcionalidad:** Filtra las métricas y tablas de facturación por el año elegido. Es la dimensión temporal principal para comparar periodos actuales y anteriores.
+### Resumen
+Esta página muestra el detalle y las principales métricas de facturación de compras por periodos y por dimensiones relevantes (proveedor, almacén, artículo, empleado y empresa). Incluye selectores temporales (año, mes, YTD) y KPIs para distinguir facturación normal, rectificativa y facturación registrada como acreedor, tanto para el periodo actual como para el periodo anterior. También ofrece un listado detallado de facturas para inspección y análisis.
 
 ---
 
-### Visual: Selector de Mes (Nombre del mes)
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de meses por nombre para aplicar filtro mensual sobre los datos.
-- **Funcionalidad:** Restringe el análisis al/los meses seleccionados; útil para ver periodos concretos dentro del año seleccionado.
+## Visual: Selector — Año
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de años disponibles en el calendario fiscal del modelo.
+- **Funcionalidad:** Permite filtrar todas las visualizaciones de la página por el año seleccionado. Es la principal referencia temporal para comparar periodos actual vs anterior y para calcular acumulados año a la fecha.
 
 ---
 
-### Visual: Selector YTD (Acumulado año)
-- **Tipo:** *selector (slicer) / indicador funcional*
-- **Qué muestra:** Control para activar o indicar el cálculo *Year To Date* (acumulado desde inicio de año hasta la fecha seleccionada).
-- **Funcionalidad:** Cuando está activo, las medidas muestran valores acumulados desde el 1 de enero hasta la fecha final seleccionada. Sirve para comparar acumulados anuales frente a periodos equivalentes del año anterior.
+## Visual: Selector — Mes
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Nombres de mes (enero, febrero, ...) del calendario.
+- **Funcionalidad:** Filtra las visualizaciones por mes específico dentro del año seleccionado, permitiendo análisis mensual o combinaciones con el selector de año.
 
 ---
 
-### Visual: Selector de Proveedor
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de proveedores para segmentar las compras y facturación por proveedor.
-- **Funcionalidad:** Filtra todas las visualizaciones a las facturas y medidas relacionadas con el(s) proveedor(es) seleccionado(s). Permite identificar proveedores con mayor facturación o rectificaciones.
+## Visual: Selector — Acumulado año a la fecha (YTD)
 
----
-
-### Visual: Selector de Almacén
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de almacenes para filtrar las operaciones por ubicación de stock.
-- **Funcionalidad:** Limita el análisis a movimientos y facturación asociados a un almacén concreto; útil para atribuir coste/consumo por ubicación.
-
----
-
-### Visual: Selector de Artículo
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de artículos/productos para focalizar el análisis en referencias concretas.
-- **Funcionalidad:** Al seleccionar uno o varios artículos, las métricas y la tabla de facturas muestran únicamente las entradas que incluyen esos artículos, facilitando análisis de gasto por referencia.
-
----
-
-### Visual: Selector de Empleado
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Listado de empleados vinculados a procesos de compra/gestión de facturas.
-- **Funcionalidad:** Filtra facturas y estados por responsable o usuario asociado, permitiendo revisar actividad por gestor.
-
----
-
-### Visual: Selector de Empresa
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Empresas del grupo o unidades legales disponibles en el modelo.
-- **Funcionalidad:** Permite analizar la facturación por unidad legal; condiciona todas las medidas y la vista de detalle a la empresa seleccionada.
-
----
-
-### Visual: Selector Estado de Línea
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Estados posibles de las líneas de factura (por ejemplo: pendiente, contabilizada, anulada).
-- **Funcionalidad:** Filtra las líneas mostradas en el informe para centrarse en el estado operativo deseado; útil para auditoría y control de procesos.
-
----
-
-### Visual: Selector Estado de Cabecera
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Estados de cabecera de factura (por ejemplo: provisional, cerrada, rectificada).
-- **Funcionalidad:** Filtra facturas completas por su estado administrativo, ayudando a gestionar pendientes y rectificaciones.
-
----
-
-### Visual: KPI — Facturación normal (periodo actual)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Importe total de facturación de tipo *normal* para el periodo actual seleccionado.
-- **Funcionalidad:** Indicador principal para ver el volumen de compras facturadas en condiciones normales en el periodo; sirve como referencia para comparativas con el periodo anterior o con otros tipos de factura.
+- **Tipo:** selector / indicador temporal
+- **Qué muestra:** Opción para aplicar la lógica acumulada *Year-To-Date* (acumulado desde inicio de año hasta la fecha seleccionada).
+- **Funcionalidad:** Al activarlo, convierte los KPIs y gráficos temporales en valores acumulados desde el inicio del año hasta la fecha final del filtro. Sirve para comparar rendimiento acumulado vs periodo equivalente anterior.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma del importe de las facturas catalogadas como *normales* en el periodo de filtrado.
+- **Qué expresa:** Acumulado de facturación desde el 1 de enero del año seleccionado hasta la fecha final del contexto.
 - **Lógica:**
-  1. Filtrar facturas por tipo = normal y por periodo temporal seleccionado.
-  2. Sumar el importe total de cada factura.
-  3. Aplicar los filtros de proveedor, artículo, almacén, empresa y estados activos.
+  1. Filtro temporal desde inicio de año hasta la fecha seleccionada.
+  2. Suma de importe total de facturas de compras que cumplan el criterio temporal.
+  3. Respeta los demás filtros de la página (proveedor, almacén, artículo, empleado, empresa, estados).
 
 ---
 
-### Visual: KPI — Facturación normal (periodo anterior)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Importe total de facturación normal para el periodo equivalente del periodo anterior.
-- **Funcionalidad:** Permite comparar la evolución año a año o periodo a periodo de la facturación normal.
+## Visual: Selector — Proveedor
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de proveedores.
+- **Funcionalidad:** Filtra las métricas y el detalle de facturas por proveedor. Permite análisis por proveedor individual o segmentos de proveedores.
+
+---
+
+## Visual: Selector — Almacén
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de almacenes vinculados a las líneas de compra.
+- **Funcionalidad:** Filtra facturación y detalle por almacén, útil para atribuir costes o controlar recepciones relacionadas con ubicación física.
+
+---
+
+## Visual: Selector — Artículo
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de artículos o referencias compradas.
+- **Funcionalidad:** Permite focalizar el análisis en uno o varios artículos, para detectar comportamientos de compra por referencia.
+
+---
+
+## Visual: Selector — Empleado
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de empleados relacionados con la gestión/registro de las facturas.
+- **Funcionalidad:** Filtra documentos por responsable o imputado, útil para controles operativos o auditoría interna.
+
+---
+
+## Visual: Selector — Empresa
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de empresas/divisiones del grupo.
+- **Funcionalidad:** Filtra la facturación por la entidad legal o unidad de negocio para análisis consolidados o por compañía.
+
+---
+
+## Visual: Selector — Estado de línea
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Estados posibles de las líneas de factura (por ejemplo: pendiente, recepcionado, facturado).
+- **Funcionalidad:** Filtra las métricas y el listado según el estado operativo de cada línea de factura, facilitando la gestión de incidencias o seguimiento de recepciones.
+
+---
+
+## Visual: Selector — Estado de cabecera
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Estados de cabecera de factura (por ejemplo: borrador, validada, anulada).
+- **Funcionalidad:** Permite excluir o incluir facturas anuladas o en borrador del análisis, para obtener métricas limpias de facturación efectiva.
+
+---
+
+## Visual: KPI — Facturado normal (periodo actual)
+
+- **Tipo:** KPI
+- **Qué muestra:** Suma del importe de facturas de tipo *normal* en el periodo actual seleccionado.
+- **Funcionalidad:** Indicador principal del volumen de compras realizadas en el periodo vigente, excluyendo rectificativas. Sirve para monitorizar gasto y comparar con el periodo anterior.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma del importe de facturas normales en el periodo comparable del año anterior.
+- **Qué expresa:** Importe total de facturas estándar emitidas por proveedores en el periodo actual.
 - **Lógica:**
-  1. Determinar el periodo equivalente en el año anterior en función del filtro temporal actual.
-  2. Filtrar facturas por tipo = normal y por ese periodo anterior.
-  3. Sumar los importes y aplicar mismos filtros de segmentación que para el periodo actual.
+  1. Filtrado por tipo de factura = normal.
+  2. Acumulado de importe total de las facturas dentro del contexto temporal (año/mes/YTD).
+  3. Aplicación de filtros adicionales (proveedor, almacén, artículo, empresa, estados).
 
 ---
 
-### Visual: KPI — Facturación rectificativa (periodo actual)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Total facturado en facturas rectificativas (notas de crédito / rectificaciones) en el periodo actual.
-- **Funcionalidad:** Monitoriza el volumen de rectificaciones, permitiendo identificar devoluciones o ajustes que afectan a la facturación de compras.
+## Visual: KPI — Facturado normal (periodo anterior)
+
+- **Tipo:** KPI
+- **Qué muestra:** Suma del importe de facturas de tipo *normal* en el periodo anterior equivalente.
+- **Funcionalidad:** Permite comparar la facturación estándar del periodo actual con el mismo periodo anterior para calcular variaciones y tendencias.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importe agregado de facturas marcadas como rectificativas en el periodo activo.
+- **Qué expresa:** Importe total de facturas estándar en el periodo anterior equivalente al seleccionado.
 - **Lógica:**
-  1. Filtrar facturas por tipo = rectificativa y periodo seleccionado.
-  2. Agregar importes (tener en cuenta signo si las rectificaciones restan importe).
-  3. Aplicar filtros adicionales (proveedor, almacén, artículo, empresa).
+  1. Desplazamiento temporal al periodo anterior (mismo mes/año anterior o periodo equivalente según contexto).
+  2. Filtrado por tipo de factura = normal.
+  3. Suma de importe total con los mismos filtros de dimensión.
 
 ---
 
-### Visual: KPI — Facturación rectificativa (periodo anterior)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Importe de rectificaciones en el periodo equivalente del año anterior.
-- **Funcionalidad:** Facilita la comparación del comportamiento de rectificaciones entre periodos.
+## Visual: KPI — Facturado rectificativo (periodo actual)
+
+- **Tipo:** KPI
+- **Qué muestra:** Suma del importe asociado a facturas rectificativas (notas de crédito o facturas rectificadas) en el periodo actual.
+- **Funcionalidad:** Permite cuantificar correcciones o devoluciones sobre la facturación del periodo, identificando impacto sobre el gasto neto.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de importes de rectificaciones en el periodo comparable anterior.
+- **Qué expresa:** Total de importes asociados a facturas rectificativas dentro del periodo actual.
 - **Lógica:**
-  1. Calcular el periodo equivalente del año anterior.
-  2. Filtrar por tipo = rectificativa en ese periodo.
-  3. Agregar importes y aplicar filtros de segmentación.
+  1. Filtrado por tipo de factura = rectificativa.
+  2. Suma de importes (valor absoluto o con signo negativo según política contable).
+  3. Respecto al contexto temporal y demás filtros aplicados.
 
 ---
 
-### Visual: KPI — Facturación a acreedores (periodo actual)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Total neto de facturación dirigida a acreedores/proveedores en el periodo actual.
-- **Funcionalidad:** Mide la obligación con acreedores generada en el periodo, útil para tesorería y control de cuentas por pagar.
+## Visual: KPI — Facturado rectificativo (periodo anterior)
+
+- **Tipo:** KPI
+- **Qué muestra:** Suma del importe de facturas rectificativas en el periodo anterior equivalente.
+- **Funcionalidad:** Facilita la comparación de correcciones entre periodos y la identificación de anomalías recurrentes.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importes de facturas que se imputan como deuda a acreedores en el periodo seleccionado.
+- **Qué expresa:** Total de rectificativas en el periodo anterior.
 - **Lógica:**
-  1. Identificar facturas clasificadas como dirigidas a acreedores.
-  2. Filtrar por periodo activo y sumar los importes correspondientes.
-  3. Considerar filtros de proveedor y empresa para segmentación.
+  1. Mover contexto temporal al periodo anterior equivalente.
+  2. Filtrar por facturas de tipo rectificativa.
+  3. Sumar importes con los mismos filtros de dimensión.
 
 ---
 
-### Visual: KPI — Facturación a acreedores (periodo anterior)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Monto de facturación a acreedores en el periodo equivalente del año anterior.
-- **Funcionalidad:** Permite evaluar la evolución de las obligaciones con acreedores respecto al periodo anterior.
+## Visual: KPI — Facturado registrado como acreedor (periodo actual)
+
+- **Tipo:** KPI
+- **Qué muestra:** Importe de facturación que está contabilizado como acreedor (importe pendiente de pago o clasificado como pasivo) en el periodo actual.
+- **Funcionalidad:** Indica la magnitud de obligaciones registradas frente a proveedores en el periodo, útil para gestión de tesorería y cuentas por pagar.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de importes dirigidos a acreedores en el periodo anterior equivalente.
+- **Qué expresa:** Importe total de facturas que, según la clasificación, se registran como acreedor en el periodo actual.
 - **Lógica:**
-  1. Determinar periodo equivalente en año anterior.
-  2. Filtrar facturas de acreedores en ese periodo y sumar importes.
-  3. Aplicar los mismos filtros de segmentación.
+  1. Filtrado por la categoría contable/estado que determina "acreedor".
+  2. Suma de importe total de las facturas dentro del periodo seleccionado.
+  3. Considera filtros de proveedor, empresa y estados.
 
 ---
 
-### Visual: Tabla de facturas (detalle)
-- **Tipo:** *tabla / matriz*
-- **Qué muestra:** Detalle de facturas de compras con columnas clave:
+## Visual: KPI — Facturado registrado como acreedor (periodo anterior)
+
+- **Tipo:** KPI
+- **Qué muestra:** Importe equivalente registrado como acreedor en el periodo anterior.
+- **Funcionalidad:** Permite comparar la evolución de las obligaciones a proveedores entre periodos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Total de importes clasificados como acreedor en el periodo anterior equivalente.
+- **Lógica:**
+  1. Contexto temporal desplazado al periodo anterior.
+  2. Filtrado por clasificación de acreedor.
+  3. Suma de importes con otros filtros aplicados.
+
+---
+
+## Visual: Tabla — Detalle de facturas de compras
+
+- **Tipo:** tabla / grid
+- **Qué muestra:** Listado detallado de facturas con columnas clave:
   - Identificador interno de factura
-  - Número de factura
   - Número de factura proveedor
+  - Número de factura interno
   - Fecha de factura
   - Fecha de actualización de la factura
   - Descripción de la factura
-  - Nombre del proveedor
-  - Serie de factura
-  - Tipo de factura
-  - Observaciones de la factura
+  - Proveedor
+  - Serie de la factura
+  - Tipo de factura (normal / rectificativa / otro)
+  - Observaciones
   - Importe total de la factura
-- **Funcionalidad:** Vista detallada para inspección registro a registro, permite ordenar, filtrar, exportar y realizar comprobaciones operativas y de auditoría. Es la fuente para validar las cifras agregadas mostradas en los KPIs.
+- **Funcionalidad:** Permite inspeccionar el detalle de cada documento de compra, ordenar y filtrar registros, y realizar exportaciones de datos para conciliaciones o auditoría. Sirve como fuente para drill-through desde KPIs y para validar los totales mostrados en los indicadores.
+
+### Consideraciones técnicas de uso
+- **Interacción con slicers:** La tabla responde a los selectores de año, mes, proveedor, almacén, artículo, empleado, empresa y estados.
+- **Acciones habituales:** ordenar por fecha o importe, buscar por número de factura, exportar a Excel/CSV, y abrir la ficha completa de la factura si se ha configurado drill-through.
 
 ---
 
-Cada visual actúa de forma conjunta: los *selectores* (años, meses, proveedores, almacenes, artículos, empleados, empresas, estados) establecen el contexto y filtran las *tarjetas KPI* y la *tabla de detalle*. Las métricas de tipo actual/anterior y normal/rectificativa/acreedor están diseñadas para comparativas temporales y control operativo, mostrando importes acumulados o puntuales según la selección temporal (incluyendo la opción YTD para acumulados anuales).
+## Notas de comportamiento general
+
+- Todos los KPIs y la tabla están interconectados por el modelo de fechas y las dimensiones (proveedor, almacén, artículo, empleado, empresa). Cualquier selección en los selectores altera el contexto de cálculo de los KPIs y del detalle.
+- Los indicadores de periodo anterior utilizan la misma lógica de filtros que los indicadores del periodo actual, desplazando únicamente el contexto temporal para permitir comparativas directas.
+- La activación del modo *Acumulado año a la fecha (YTD)* modifica las métricas temporales para mostrar acumulados desde inicio de año hasta la fecha final del contexto seleccionado.

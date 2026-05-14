@@ -1,421 +1,383 @@
----
-
-## Visual: Total Clientes
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Número total de clientes activos en el periodo seleccionado.
-- **Funcionalidad:** Permite evaluar la base de clientes actual y sirve como indicador rápido para comparar con otros indicadores financieros o comerciales.
-
----
-
-## Visual: Gastos de personal
-- **Tipo:** KPI / tarjeta o métrica agregada
-- **Qué muestra:** Importe total de gastos de personal registrados en el periodo seleccionado.
-- **Funcionalidad:** Indicador de coste laboral que sirve para analizar tendencia de costes fijos y comparar con ventas u otros gastos operativos.
-
----
-
-## Visual: Patrimonio neto
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor del patrimonio neto o fondos propios en la fecha o periodo seleccionado.
-- **Funcionalidad:** Indicador de solvencia que se usa para medir la posición financiera neta de la compañía y como input en ratios de estructura financiera.
-
----
-
-## Visual: Total activo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe agregado del total del activo del balance en el periodo seleccionado.
-- **Funcionalidad:** Permite monitorizar la evolución del activo y compararlo con pasivos y patrimonio para análisis de estructura de balance.
-
----
-
-## Visual: Resultado antes de impuestos
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado operativo y no operativo agregado antes del cálculo de impuestos para el periodo seleccionado.
-- **Funcionalidad:** Mide la rentabilidad previa a impuestos y sirve de benchmark para análisis de eficacia fiscal y comparativas interperiodo.
-
----
-
-## Visual: Resultado financiero
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Diferencia neta entre ingresos y gastos financieros en el periodo seleccionado.
-- **Funcionalidad:** Señala el impacto de la financiación y las inversiones financieras sobre el resultado global.
-
----
-
-## Visual: Deudas a largo plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total de las obligaciones financieras con vencimiento a largo plazo.
-- **Funcionalidad:** Útil para evaluar apalancamiento estructural y riesgo financiero a medio-largo plazo.
-
----
-
-## Visual: Ventas (agregado combinado)
-- **Tipo:** gráfico / métrica agregada
-- **Qué muestra:** Importe agregado de ventas consolidadas o combinadas para el ámbito analizado.
-- **Funcionalidad:** Indicador principal de ingresos que se emplea para seguimiento de facturación y como denominador en ratios de rentabilidad.
-
----
-
-## Visual: Impuestos y beneficios
-- **Tipo:** KPI / tarjeta o componente de cuenta de resultados
-- **Qué muestra:** Importe total de impuestos aplicados y su efecto sobre los beneficios.
-- **Funcionalidad:** Permite aislar el impacto fiscal en la cuenta de resultados y analizar la carga impositiva efectiva.
-
----
-
-## Visual: Desglose por subcuenta
-- **Tipo:** tabla / gráfico de descomposición
-- **Qué muestra:** Desglose de importes financieros por subcuenta contable (detalle de partidas).
-- **Funcionalidad:** Facilita el análisis granular de partidas contables para auditoría, conciliación y control presupuestario.
-
----
-
-## Visual: Existencias
-- **Tipo:** KPI / tarjeta o gráfico de stock
-- **Qué muestra:** Valor total de existencias o inventario para el periodo seleccionado.
-- **Funcionalidad:** Indicador operativo que ayuda a gestionar rotación de stock y necesidades de financiación por inventarios.
-
----
-
-## Visual: Evolución activo corriente y no corriente por año
-- **Tipo:** gráfico temporal / barras apiladas o líneas
-- **Qué muestra:** Comparativa anual del activo corriente frente al activo no corriente.
-- **Funcionalidad:** Visualiza la composición del activo a lo largo de los años para analizar cambios en liquidez y estructura de inversión.
-
----
-
-## Visual: Resultado de operaciones continuadas
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Beneficio o pérdida provenientes de las operaciones continuadas durante el periodo.
-- **Funcionalidad:** Permite separar la rentabilidad recurrente del negocio de impactos extraordinarios o discontinuados.
-
----
-
-## Visual: Tesorería
-- **Tipo:** KPI / tarjeta o gráfico de caja
-- **Qué muestra:** Saldo de tesorería disponible (liquidez inmediata) en el periodo seleccionado.
-- **Funcionalidad:** Indicador de liquidez que sirve para la gestión de pagos, cobros y planificación de corto plazo.
-
----
-
-## Visual: Selector por trimestre
+## Visual: Selector de Cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Permite filtrar el resto del informe por trimestre natural del año.
-- **Funcionalidad:** Facilita el análisis intertrimestral y la comparación de métricas financieras por cuartos del año.
+- **Qué muestra:** Lista de clientes disponibles para filtrar el resto del informe.
+- **Funcionalidad:** Permite aislar la información financiera por cliente, afectando métricas y gráficos del panel para análisis por cliente.
 
 ---
 
-## Visual: EBITDA
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Beneficio antes de intereses, impuestos, depreciaciones y amortizaciones para el periodo seleccionado.
-- **Funcionalidad:** Indicador de rentabilidad operativa que facilita comparaciones entre empresas y periodos sin efecto de estructura de capital o tratamientos contables.
+## Visual: Indicador Gastos de Personal
+- **Tipo:** KPI
+- **Qué muestra:** Importe total de gastos de personal en el periodo seleccionado.
+- **Funcionalidad:** Mide el coste de personal y sirve como referencia rápida para comparar con otros gastos operativos.
+
+---
+
+## Visual: Indicador Patrimonio Neto
+- **Tipo:** KPI
+- **Qué muestra:** Valor del patrimonio neto consolidado en el periodo seleccionado.
+- **Funcionalidad:** Permite evaluar la solvencia contable y la evolución del patrimonio de la entidad.
+
+---
+
+## Visual: Indicador Total Activo
+- **Tipo:** KPI
+- **Qué muestra:** Suma del activo total en el periodo seleccionado.
+- **Funcionalidad:** Control del tamaño del balance y punto de partida para analizar estructura de activo.
+
+---
+
+## Visual: Indicador Resultado Antes de Impuestos
+- **Tipo:** KPI
+- **Qué muestra:** Resultado operativo antes de aplicar impuestos en el periodo seleccionado.
+- **Funcionalidad:** Facilita el análisis de rentabilidad previa a cargas fiscales.
+
+---
+
+## Visual: Indicador Resultado Financiero
+- **Tipo:** KPI
+- **Qué muestra:** Resultado neto derivado de operaciones financieras (ingresos y gastos financieros).
+- **Funcionalidad:** Ayuda a valorar el impacto de la gestión financiera en el resultado global.
+
+---
+
+## Visual: Indicador Deudas a Largo Plazo
+- **Tipo:** KPI
+- **Qué muestra:** Importe total de deudas a largo plazo registradas.
+- **Funcionalidad:** Permite analizar el apalancamiento estructural de la compañía.
+
+---
+
+## Visual: Gráfico Ventas (serie histórica)
+- **Tipo:** gráfico
+- **Qué muestra:** Evolución de las ventas a lo largo del tiempo (serie temporal).
+- **Funcionalidad:** Identifica tendencias de venta y estacionalidad para la toma de decisiones comerciales.
+
+---
+
+## Visual: Indicador Impuestos / Beneficios
+- **Tipo:** KPI
+- **Qué muestra:** Carga fiscal o beneficios netos relacionados con impuestos en el periodo seleccionado.
+- **Funcionalidad:** Valora el efecto fiscal sobre el resultado y facilita comparativas entre periodos.
+
+---
+
+## Visual: Desglose por Subcuenta
+- **Tipo:** gráfico / tabla
+- **Qué muestra:** Distribución de importes por subcuentas contables.
+- **Funcionalidad:** Permite desglosar partidas contables para identificar componentes específicos dentro de una cuenta agregada.
+
+---
+
+## Visual: Indicador Existencias
+- **Tipo:** KPI
+- **Qué muestra:** Valor contable de existencias (inventario) en el periodo seleccionado.
+- **Funcionalidad:** Control del stock valorado en balance y su impacto en la liquidez y costes.
+
+---
+
+## Visual: Evolución de Activo Corriente y No Corriente por Año
+- **Tipo:** gráfico
+- **Qué muestra:** Comparativa anual entre activo corriente y activo no corriente.
+- **Funcionalidad:** Analiza la composición del activo a lo largo de los años para evaluar liquidez y estructura patrimonial.
+
+---
+
+## Visual: Indicador Resultado de Operaciones Continuadas
+- **Tipo:** KPI
+- **Qué muestra:** Resultado obtenido de las operaciones continuadas, excluyendo elementos extraordinarios.
+- **Funcionalidad:** Permite evaluar la rentabilidad recurrente del negocio.
+
+---
+
+## Visual: Indicador Tesorería
+- **Tipo:** KPI
+- **Qué muestra:** Disponible de tesorería o saldo en caja/bancos.
+- **Funcionalidad:** Valora la liquidez inmediata y la capacidad para afrontar obligaciones a corto plazo.
+
+---
+
+## Visual: Selector Trimestre
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Trimestres fiscales para filtrar los datos temporales.
+- **Funcionalidad:** Permite segmentar el análisis por trimestres y comparar periodos intraanuales.
+
+---
+
+## Visual: Indicador EBITDA
+- **Tipo:** KPI
+- **Qué muestra:** EBITDA (beneficio antes de intereses, impuestos, depreciaciones y amortizaciones) en el periodo seleccionado.
+- **Funcionalidad:** Mide la capacidad operativa de generación de beneficio sin considerar estructura financiera y políticas de amortización.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Rentabilidad operativa pura del negocio antes de costes financieros y efectos no monetarios.
-- **Lógica:**
-  1. Suma de ingresos de explotación.
-  2. Resta de gastos de explotación excluyendo amortizaciones y provisiones.
-  3. Resultado mostrado para el periodo o contexto seleccionado.
+- **Qué expresa:** Rentabilidad operativa pura antes de costes financieros, fiscales y no monetarios.
+- **Lógica:** Suma del resultado de explotación + amortizaciones + provisiones/ajustes no monetarios (según definición contable interna).
 
 ---
 
-## Visual: Disponible (liquidez inmediata)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Caja disponible y saldos líquidos que pueden utilizarse de inmediato.
-- **Funcionalidad:** Indicador operativo para tesorería diaria y toma de decisiones de pago/financiación.
+## Visual: Indicador Disponible (Liquidez inmediata)
+- **Tipo:** KPI
+- **Qué muestra:** Saldo disponible inmediatamente para uso (efectivo y equivalentes).
+- **Funcionalidad:** Complementa la tesorería para evaluar liquidez operativa.
 
 ---
 
-## Visual: Amortizaciones
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total de las amortizaciones contabilizadas en el periodo.
-- **Funcionalidad:** Permite analizar el impacto de la política de amortización sobre los resultados y impuestos.
+## Visual: Indicador Amortizaciones
+- **Tipo:** KPI
+- **Qué muestra:** Total de amortizaciones contabilizadas en el periodo.
+- **Funcionalidad:** Informa sobre desgaste contable de activos y su impacto en resultados.
 
 ---
 
-## Visual: Otros resultados
-- **Tipo:** KPI / tarjeta o componente separado de la cuenta de resultados
-- **Qué muestra:** Resultados no incluidos en las partidas principales (elementos no recurrentes o extraordinarios).
-- **Funcionalidad:** Aísla partidas atípicas para obtener una visión más limpia de la rentabilidad recurrente.
+## Visual: Indicador Otros Resultados
+- **Tipo:** KPI
+- **Qué muestra:** Importes de resultados no recurrentes o extraordinarios.
+- **Funcionalidad:** Aísla partidas atípicas para analizar la rentabilidad recurrente separada de efectos puntuales.
 
 ---
 
-## Visual: Gastos de personal (detalle combinado)
-- **Tipo:** gráfico / tabla de detalle
-- **Qué muestra:** Desglose o evolución de los gastos de personal consolidado.
-- **Funcionalidad:** Permite analizar composición del gasto laboral por periodo, centro de coste o unidad.
+## Visual: Indicador Gastos de Personal (desglose)
+- **Tipo:** gráfico / tabla
+- **Qué muestra:** Desglose o evolución de gastos de personal por centro, periodo o categoría.
+- **Funcionalidad:** Facilita el análisis detallado del coste de plantilla y su tendencia.
 
 ---
 
-## Visual: Otros gastos de explotación
-- **Tipo:** KPI / tarjeta o gráfico
-- **Qué muestra:** Suma de gastos operativos distintos de personal y amortizaciones.
-- **Funcionalidad:** Monitoriza costes operativos variables y fijos para control presupuestario.
+## Visual: Indicador Otros Gastos de Explotación
+- **Tipo:** KPI
+- **Qué muestra:** Suma de gastos operativos distintos a personal (proveedores, servicios, etc.).
+- **Funcionalidad:** Evalúa la estructura de costes operativos recurrentes.
 
 ---
 
-## Visual: Pasivo corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de pasivos con vencimiento a corto plazo.
-- **Funcionalidad:** Indicador clave para evaluar necesidades de financiación a corto plazo y ratio de liquidez.
+## Visual: Indicador Pasivo Corriente
+- **Tipo:** KPI
+- **Qué muestra:** Total del pasivo a corto plazo.
+- **Funcionalidad:** Sirve para medir obligaciones a corto plazo y necesidad de financiación inmediata.
 
 ---
 
-## Visual: Resultado de explotación
-- **Tipo:** KPI / tarjeta
+## Visual: Indicador Resultado de Explotación
+- **Tipo:** KPI
 - **Qué muestra:** Resultado operativo antes de resultados financieros e impuestos.
-- **Funcionalidad:** Evalúa la rentabilidad intrínseca del negocio excluyendo la estructura financiera.
+- **Funcionalidad:** Mide la rentabilidad del negocio por su actividad principal, excluyendo efectos financieros.
 
 ---
 
-## Visual: Pasivo no corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de obligaciones a largo plazo en el balance.
-- **Funcionalidad:** Útil para análisis de apalancamiento y planificación de amortizaciones de deuda.
+## Visual: Indicador Pasivo No Corriente
+- **Tipo:** KPI
+- **Qué muestra:** Total del pasivo a largo plazo.
+- **Funcionalidad:** Permite evaluar compromisos financieros estructurales y nivel de endeudamiento a largo plazo.
 
 ---
 
-## Visual: Selector por cliente
+## Visual: Selector de Cliente (lista)
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de clientes para filtrar las visualizaciones por cliente específico.
-- **Funcionalidad:** Permite analizar métricas financieras y comerciales desagregadas a nivel de cliente.
+- **Qué muestra:** Selección de cliente para filtrar datos.
+- **Funcionalidad:** Igual que el selector anterior, filtra todo el informe por cliente seleccionado.
 
 ---
 
-## Visual: Margen
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Margen operativo o bruto expresado en importe o porcentaje según contexto.
-- **Funcionalidad:** Mide la eficiencia comercial y operativa; se usa para comparar rentabilidad entre periodos o líneas de negocio.
+## Visual: Indicador Margen
+- **Tipo:** KPI
+- **Qué muestra:** Margen porcentual o absoluto (margen operativo o bruto según configuración).
+- **Funcionalidad:** Permite evaluar eficiencia comercial y rentabilidad por venta.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Porcentaje de beneficio sobre ventas o diferencia absoluta entre ventas y coste de ventas.
+- **Lógica:** (Ventas - Coste de ventas) / Ventas * 100 para margen porcentual; Ventas - Coste de ventas para margen absoluto.
 
 ---
 
-## Visual: BAI (Beneficio antes de impuestos e intereses)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Beneficio antes de impuestos e intereses (indicador próximo a resultado operativo ajustado).
-- **Funcionalidad:** Indicador intermedio para evaluar resultado operativo con cierto ajuste financiero.
+## Visual: Indicador BAI (Beneficio Antes de Impuestos)
+- **Tipo:** KPI
+- **Qué muestra:** Beneficio antes de aplicar impuestos.
+- **Funcionalidad:** Mide la rentabilidad final antes de carga fiscal.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Resultado neto previo al cálculo de impuestos.
+- **Lógica:** Resultado antes de impuestos = Resultado neto operacional + resultados financieros + otras partidas no fiscales.
 
 ---
 
-## Visual: Activo corriente (detalle)
-- **Tipo:** tabla / KPI de composición
-- **Qué muestra:** Componentes principales del activo corriente y su importe total.
-- **Funcionalidad:** Facilita el análisis de liquidez operativa y control de partidas circulantes.
+## Visual: Indicador Activo Corriente
+- **Tipo:** KPI
+- **Qué muestra:** Importe total del activo corriente.
+- **Funcionalidad:** Control de los recursos líquidos y realizables en el corto plazo.
 
 ---
 
-## Visual: Proveedores
-- **Tipo:** KPI / tarjeta o tabla
-- **Qué muestra:** Saldo o número de proveedores y/o importe adeudado a proveedores.
-- **Funcionalidad:** Herramienta para gestión de cuentas a pagar y control de condiciones comerciales.
+## Visual: Indicador Proveedores
+- **Tipo:** KPI
+- **Qué muestra:** Saldo o importe acumulado pendiente a proveedores.
+- **Funcionalidad:** Diagnostica obligaciones comerciales y gestión de pagos.
 
 ---
 
-## Visual: Evolución mensual de ventas (año actual)
-- **Tipo:** gráfico temporal / columnas o línea
-- **Qué muestra:** Ventas por mes para el año actual, ordenadas por nombre de mes.
-- **Funcionalidad:** Visualizar estacionalidad y tendencias mensuales de facturación durante el año vigente.
+## Visual: Evolución Ventas por Mes (año actual)
+- **Tipo:** gráfico
+- **Qué muestra:** Ventas del año actual por mes (serie mensual).
+- **Funcionalidad:** Permite detectar estacionalidad y comparar meses dentro del año en curso.
 
 ---
 
-## Visual: Ingresos financieros
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total de ingresos derivados de inversiones financieras u otros rendimientos financieros.
-- **Funcionalidad:** Permite separar el efecto positivo de activos financieros sobre la cuenta de resultados.
+## Visual: Indicador Ingresos Financieros
+- **Tipo:** KPI
+- **Qué muestra:** Total de ingresos financieros registrados.
+- **Funcionalidad:** Refleja la contribución positiva de inversiones y activos financieros al resultado.
 
 ---
 
-## Visual: Ingresos de explotación
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Ingresos generados por la actividad operativa principal.
-- **Funcionalidad:** Indicador base para medir la capacidad de generación de ingresos recurrentes del negocio.
+## Visual: Indicador Ingresos de Explotación
+- **Tipo:** KPI
+- **Qué muestra:** Ingresos derivados de la actividad principal de la compañía.
+- **Funcionalidad:** Mide la capacidad de la actividad operativa para generar ingresos.
 
 ---
 
-## Visual: Resultados del ejercicio
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado neto final tras impuestos para el periodo seleccionado.
-- **Funcionalidad:** Indicador clave de rentabilidad neta que resume el impacto de todas las partidas del ejercicio.
+## Visual: Indicador Resultados del Ejercicio
+- **Tipo:** KPI
+- **Qué muestra:** Resultado neto del ejercicio (beneficio o pérdida).
+- **Funcionalidad:** Indicador final de rentabilidad global para el periodo seleccionado.
 
 ---
 
-## Visual: Deudas a corto plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de obligaciones financieras con vencimiento a corto plazo.
-- **Funcionalidad:** Indicador de presión de liquidez y vencimientos inmediatos de deuda.
+## Visual: Indicador Deudas Corto Plazo
+- **Tipo:** KPI
+- **Qué muestra:** Total de deudas con vencimiento a corto plazo.
+- **Funcionalidad:** Complementa el pasivo corriente para evaluar necesidades de liquidez.
 
 ---
 
-## Visual: Gastos financieros
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Carga financiera por intereses y otros costes de financiación en el periodo.
-- **Funcionalidad:** Permite cuantificar el coste de la deuda y su efecto sobre la rentabilidad.
+## Visual: Indicador Gastos Financieros
+- **Tipo:** KPI
+- **Qué muestra:** Importe total de costes financieros en el periodo.
+- **Funcionalidad:** Permite cuantificar el coste de la financiación y su impacto en resultados.
 
 ---
 
-## Visual: Activo no corriente
-- **Tipo:** KPI / tarjeta o gráfico de composición
-- **Qué muestra:** Valor total de activos no corrientes (inmovilizado, inversiones a largo plazo).
-- **Funcionalidad:** Mide la inversión a largo plazo y sirve para análisis de amortizaciones y rentabilidad de activos.
+## Visual: Indicador Activo No Corriente
+- **Tipo:** KPI
+- **Qué muestra:** Valor de activos no corrientes (inmovilizado, inversiones a largo plazo).
+- **Funcionalidad:** Evalúa la base de activos a largo plazo de la empresa.
 
 ---
 
-## Visual: Selector por año
+## Visual: Selector Año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Años disponibles en el calendario para filtrar el informe.
-- **Funcionalidad:** Sirve para comparar periodos anuales y segmentar análisis temporal.
+- **Qué muestra:** Años disponibles para filtrar los datos temporales.
+- **Funcionalidad:** Permite comparar y seleccionar ejercicios anuales para todo el informe.
 
 ---
 
-## Visual: Identificador de cuenta de resultados
-- **Tipo:** selector / filtro jerárquico
-- **Qué muestra:** Posibilidad de filtrar o seleccionar bloques de la cuenta de resultados por identificador de balance.
-- **Funcionalidad:** Permite analizar partidas concretas del estado de resultados o agrupar por estructura contable.
-
----
-
-## Visual: Selector por empleado
+## Visual: Selector de Cuenta de Resultados (IdBalance)
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empleados para filtrar métricas relacionadas con coste de personal u otros indicadores por responsable.
-- **Funcionalidad:** Útil para análisis de gastos laborales por persona o por unidad organizativa.
+- **Qué muestra:** Selección de cuentas de resultados o configuraciones de balance.
+- **Funcionalidad:** Filtra los cuadros y KPIs por la configuración de cuenta seleccionada (por ejemplo, distintos tipos de balances o agrupaciones).
 
 ---
 
-## Visual: Ventas (detalle por partida)
-- **Tipo:** tabla / gráfico de detalle
-- **Qué muestra:** Desglose de ventas por partidas o subcuentas de ventas configuradas.
-- **Funcionalidad:** Facilita conciliación de facturación y análisis por líneas de producto o cuenta.
-
----
-
-## Visual: Selector de ejercicio
+## Visual: Selector Empleado
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Ejercicios contables disponibles para filtrar el informe.
-- **Funcionalidad:** Permite alternar entre ejercicios fiscales para comparativas interanuales.
+- **Qué muestra:** Lista de empleados para filtrar datos relacionados (costes, imputaciones).
+- **Funcionalidad:** Permite analizar gastos o imputaciones por empleado.
 
 ---
 
-## Visual: Identificador de balance de situación
-- **Tipo:** selector / filtro jerárquico
-- **Qué muestra:** Permite seleccionar vistas o agrupaciones del balance de situación por identificador.
-- **Funcionalidad:** Facilita la visualización de distintas presentaciones del balance según configuración contable.
+## Visual: Indicador Ventas (configurado)
+- **Tipo:** KPI
+- **Qué muestra:** Importe total de ventas según la configuración contable aplicada.
+- **Funcionalidad:** Medida principal de ingresos que se usa como base para cálculo de márgenes y análisis de rendimiento.
 
 ---
 
-## Visual: Selector por año (segunda aparición)
+## Visual: Selector de Ejercicio
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Control de periodo anual para filtrar visualizaciones.
-- **Funcionalidad:** Redundante con otros selectores de año; útil en páginas con múltiples filtros independientes.
+- **Qué muestra:** Ejercicios fiscales (periodos contables) disponibles.
+- **Funcionalidad:** Filtra información por ejercicio contable completo.
 
 ---
 
-## Visual: Evolución patrimonial por año (Patrimonio Neto y Pasivos)
-- **Tipo:** gráfico temporal / columnas apiladas o líneas
-- **Qué muestra:** Evolución anual de patrimonio neto y pasivos (corriente y no corriente) para analizar la estructura financiera.
-- **Funcionalidad:** Visualiza la composición del pasivo y patrimonio en el tiempo, permitiendo evaluar cambios en financiación y solvencia.
-
----
-
-## Visual: Selector por empresa
+## Visual: Selector Balance de Situación (IdBalance)
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empresas o entidades legales dentro del dataset para filtrar datos por entidad.
-- **Funcionalidad:** Permite analizar resultados y balances a nivel de empresa.
+- **Qué muestra:** Tipos de balance o vistas predefinidas del balance de situación.
+- **Funcionalidad:** Modifica la vista de activos/pasivos según la configuración seleccionada.
 
 ---
 
-## Visual: Variación de provisiones
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Incremento o disminución neta de provisiones en el periodo.
-- **Funcionalidad:** Ayuda a valorar ajustes de riesgo y coberturas frente a pérdidas futuras.
+## Visual: Evolución Patrimonio Neto y Pasivos por Año
+- **Tipo:** gráfico
+- **Qué muestra:** Comparativa anual entre patrimonio neto y pasivos (corriente y no corriente).
+- **Funcionalidad:** Visualiza la estructura de financiación y su evolución temporal.
 
 ---
 
-## Visual: BAII (Beneficio antes de intereses e impuestos ajustado)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Beneficio operativo con ajustes intermedios (similar a EBIT/BAII).
-- **Funcionalidad:** Indicador para análisis operativo independientemente de la estructura fiscal y de financiación.
-
----
-
-## Visual: Total Pasivo y Patrimonio
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Suma total del pasivo más patrimonio neto (balance en equilibrio).
-- **Funcionalidad:** Comprobación rápida de consistencia del balance y tamaño total del balance.
-
----
-
-## Visual: Selector por nombre de mes
+## Visual: Selector Empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Meses del año para filtrar visualizaciones por período mensual.
-- **Funcionalidad:** Permite análisis estacional y comparativas mes a mes.
+- **Qué muestra:** Lista de empresas o entidades legales disponibles en el modelo.
+- **Funcionalidad:** Filtra todos los KPIs y gráficos por la entidad seleccionada para análisis por compañía.
 
 ---
 
-## Visual: Selector por centro de coste
+## Visual: Indicador Variación de Provisiones
+- **Tipo:** KPI
+- **Qué muestra:** Cambio en las provisiones durante el periodo.
+- **Funcionalidad:** Permite identificar variaciones en provisiones que pueden afectar los resultados y el patrimonio.
+
+---
+
+## Visual: Indicador BAII
+- **Tipo:** KPI
+- **Qué muestra:** BAII (Beneficio Antes de Intereses e Impuestos, equivalente a EBIT).
+- **Funcionalidad:** Mide la rentabilidad operacional considerando gastos e ingresos operativos, excluyendo costes financieros y fiscales.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Rentabilidad operativa antes del efecto de la financiación y fiscalidad.
+- **Lógica:** BAII = Resultado de explotación +/- ajustes operativos; excluye gastos financieros e impuestos.
+
+---
+
+## Visual: Indicador Total Patrimonio Neto y Pasivo
+- **Tipo:** KPI
+- **Qué muestra:** Suma consolidada de patrimonio neto más pasivo total.
+- **Funcionalidad:** Control de la igualdad contable (activo = pasivo + patrimonio) y dimensión del balance.
+
+---
+
+## Visual: Selector NombreMes
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Centros de coste disponibles para filtrar imputaciones de gasto e ingresos.
-- **Funcionalidad:** Facilita el análisis por unidad de coste para control presupuestario y responsabilidad.
+- **Qué muestra:** Meses del año para filtrar series temporales.
+- **Funcionalidad:** Permite análisis por mes o selección de rangos mensuales para comparar periodos concretos.
 
 ---
 
-## Visual: Gastos de explotación
-- **Tipo:** KPI / tarjeta o gráfico
-- **Qué muestra:** Total de gastos de explotación consolidados en el periodo.
-- **Funcionalidad:** Indicador de coste operativo que se utiliza para calcular márgenes y eficiencia.
-
----
-
-## Visual: Compras
-- **Tipo:** KPI / tarjeta o gráfico
-- **Qué muestra:** Importe total de compras de bienes o servicios en el periodo.
-- **Funcionalidad:** Control de aprovisionamiento y análisis de coste de ventas cuando se cruza con existencias y ventas.
-
----
-
-## Visual: BDI (Beneficio después de impuestos e intereses)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Beneficio neto tras determinados ajustes (dependiendo de la definición local).
-- **Funcionalidad:** Indicador complementario de rentabilidad que puede destinarse a análisis internos.
-
----
-
-## Visual: Selector de mes por nombre (segunda aparición)
+## Visual: Selector Centro de Coste
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Control de selección por mes para segmentación temporal.
-- **Funcionalidad:** Permite filtrar otras visualizaciones para análisis mensual puntual.
+- **Qué muestra:** Descripciones de centros de coste disponibles.
+- **Funcionalidad:** Filtra costes y resultados por centro de coste para análisis por unidad organizativa.
 
 ---
 
-## Visual: Selector por empresa o entidad (centro de reporting)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empresas o entidades disponibles para filtrar datos.
-- **Funcionalidad:** Uso para consolidación y comparativa entre entidades.
+## Visual: Indicador Gastos de Explotación
+- **Tipo:** KPI
+- **Qué muestra:** Total de gastos operativos recurrentes.
+- **Funcionalidad:** Evalúa eficiencia operativa y sirve de base para el cálculo de resultado de explotación.
 
 ---
 
-## Visual: Selector de centros de coste (descripción)
-- **Tipo:** selector (slicer) / tabla de descripciones
-- **Qué muestra:** Descripción de centros de coste para selección y filtrado.
-- **Funcionalidad:** Mejora usabilidad del filtrado por centros de coste mediante nombres descriptivos.
+## Visual: Indicador Compras
+- **Tipo:** KPI
+- **Qué muestra:** Importe total de compras contabilizadas en el periodo.
+- **Funcionalidad:** Control de aprovisionamientos y coste de adquisición de bienes/servicios.
 
 ---
 
-## Visual: Gastos de explotación (detalle combinado)
-- **Tipo:** tabla / gráfico de detalle
-- **Qué muestra:** Detalle o evolución de los gastos de explotación consolidados.
-- **Funcionalidad:** Permite desglosar partidas para análisis de control de costes y optimización.
+## Visual: Indicador BDI
+- **Tipo:** KPI
+- **Qué muestra:** Beneficio neto disponible (BDI) o beneficio después de impuestos según configuración interna.
+- **Funcionalidad:** Mide el resultado final que puede ser distribuible o que sirve como referencia para reparto y reservas.
 
----
-
-## Visual: Compras (detalle)
-- **Tipo:** tabla / KPI
-- **Qué muestra:** Desglose de compras por periodo o clasificación.
-- **Funcionalidad:** Facilita la verificación de aprovisionamientos y conciliaciones con proveedores.
-
----
-
-## Visual: Selector por centros o variables adicionales
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Control adicional para segmentar los datos por dimensiones presentes (centros, cuentas, etc.).
-- **Funcionalidad:** Mejora la capacidad de filtrado contextual del informe.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Resultado definitivo tras aplicar impuestos y ajustes finales.
+- **Lógica:** BDI = Resultado neto del ejercicio - partidas no distribuidas + ajustes contables según política interna.
 
 ---

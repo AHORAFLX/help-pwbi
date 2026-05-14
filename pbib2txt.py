@@ -911,6 +911,9 @@ CONFIG = {
             "include_roles": True,
         },
         "partial_update": { "enabled": False, "pages": [] },
+        "page_hints": {
+            "Generador de informes": "Esta página es un motor de informes dinámicos...",
+        },
     },
 }
 '''
@@ -1221,7 +1224,8 @@ def _resolve_partial_selection(cfg: Dict[str, Any],
         else:
             s_slug = slugify(s)
             for p in page_names_sorted:
-                if slug_by_name[p] == s_slug:
+                p_slug = slug_by_name[p]
+                if p_slug == s_slug or s_slug in p_slug:
                     want.append(p)
                     break
             else:
@@ -1472,11 +1476,22 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
                 for rel, alt in imgs:
                     print(f"      - {rel}  (alt: {alt})")
 
+        page_hints = llm_cfg.get("page_hints", {}) or {}
+        specific_hint = ""
+        # Búsqueda por nombre exacto o contenido (case-insensitive)
+        for k, v in page_hints.items():
+            if k.lower() in page_name.lower():
+                specific_hint = v
+                break
+        
+        hint_block = f"\n### CONTEXTO ADICIONAL / INSTRUCCIONES ESPECÍFICAS\n{specific_hint}\n" if specific_hint else ""
+
         full_user_prompt = (
             f"{user_prompt_base}\n\n"
             f"---\n"
             f"### CONTEXTO — Página: {page_name}\n"
             f"{page_chunk}\n\n"
+            f"{hint_block}"
             f"---\n"
             f"### MEDIDAS DAX (para contexto)\n"
             f"{measures_chunk}\n"

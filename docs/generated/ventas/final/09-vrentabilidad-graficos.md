@@ -1,161 +1,143 @@
 ## Visual: Selector de provincia
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de provincias disponibles para filtrar el resto de visualizaciones de la página.
-- **Funcionalidad:** Permite segmentar el análisis de rentabilidad por área geográfica; al seleccionar una o varias provincias se actualizan todos los gráficos y tablas dependientes.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de provincias para filtrar los datos del informe por ubicación geográfica.
+- **Funcionalidad:** Permite segmentar todas las visualizaciones de la página por provincia, facilitando el análisis de rentabilidad y ventas por área geográfica.
 
 ---
 
-## Visual: Selector de cliente (general)
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de clientes para filtrar los datos del informe.
-- **Funcionalidad:** Filtra análisis por cliente concreto o grupos de clientes; utilizado tanto para ver rentabilidad por cliente como para acotar tablas y gráficos agregados.
+## Visual: Selector de cliente
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de clientes para filtrar el conjunto de datos por cliente específico.
+- **Funcionalidad:** Filtra la página por cliente seleccionado para analizar su contribución a ventas, costes y rentabilidad. Es el control principal para análisis centrados en cuentas.
 
 ---
 
 ## Visual: Selector de tipo de factura
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Tipos de documento/factura (por ejemplo: factura, abono, rectificativa) para filtrar las transacciones incluidas en los cálculos.
-- **Funcionalidad:** Permite incluir o excluir tipos de factura específicos para aislar su impacto en la facturación, coste y rentabilidad.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Tipos de factura disponibles (por ejemplo, factura normal, rectificativa, proforma) para segmentar las transacciones.
+- **Funcionalidad:** Permite excluir o incluir tipos de documento concretos y ver el impacto en importes facturados y márgenes.
 
 ---
 
-## Visual: Rentabilidad por representante (detalle por cliente)
-- **Tipo:** *gráfico / tabla*
-- **Qué muestra:** Rentabilidad asociada a cada representante, con desglose por cliente cuando se solicita; compara el rendimiento entre representantes.
-- **Funcionalidad:** Identificar representantes con mejor o peor rentabilidad, localizar clientes que afectan la rentabilidad por representante y servir como punto de entrada para análisis de acciones comerciales.
+## Visual: Rentabilidad por representante (ranking)
+- **Tipo:** gráfico (gráfico de barras/columnas)
+- **Qué muestra:** Ranking de representantes mostrando la rentabilidad atribuida a cada representante.
+- **Funcionalidad:** Identifica qué representantes generan mayor o menor rentabilidad; admite ordenar y comparar fácilmente para priorizar acciones comerciales o revisar comisiones.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** *Rentabilidad por cliente* y su agregado por representante: margen absoluto y margen relativo sobre ventas.
-- **Lógica:**
-  1. Sumar importe vendido por cliente (periodo seleccionado).
-  2. Sumar coste asociado a esas ventas en el mismo periodo.
-  3. Calcular margen absoluto = importe vendido − coste.
-  4. Calcular rentabilidad (%) = margen absoluto ÷ importe vendido (manejar ventas = 0 evitando división por cero).
-  5. Agregar por representante (suma de margenes y cálculo de porcentaje a nivel agregado o media ponderada según visualización).
+- **Qué expresa:** Rentabilidad atribuida al representante, expresada como porcentaje o valor monetario que mide la diferencia entre ventas y coste atribuible.
+- **Lógica:**  
+  1. Suma del importe vendido asociado a las ventas gestionadas por el representante.  
+  2. Resta del coste asociado a esas mismas ventas.  
+  3. Cálculo del ratio de rentabilidad como diferencia entre vendido y coste, dividido por el vendido (para porcentaje) o presentación directa en valor monetario.
 
 ---
 
-## Visual: Rentabilidad por familia de artículos
-- **Tipo:** *gráfico (barras)*
-- **Qué muestra:** Rentabilidad agregada por familia de producto (nivel 1), mostrando qué familias aportan mayor o menor margen.
-- **Funcionalidad:** Priorizar familias para acciones comerciales o de coste; detectar familias con bajo margen que puedan requerir revisión de precios o costes.
+## Visual: Rentabilidad por familia de artículo
+- **Tipo:** gráfico (gráfico de barras/columnas)
+- **Qué muestra:** Rentabilidad agregada por familia de artículo (nivel 1), mostrando qué familias aportan más margen.
+- **Funcionalidad:** Facilita la identificación de familias de producto rentables y de aquellas que requieren revisión de precios o costes.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Rentabilidad por familia de artículo en valor y en porcentaje sobre ventas.
-- **Lógica:**
-  1. Agregar ventas por familia en el periodo seleccionado.
-  2. Agregar costes correspondientes por familia.
-  3. Margen absoluto = ventas − costes.
-  4. Rentabilidad (%) = margen absoluto ÷ ventas (controlando divisiones por cero).
-  5. Ordenar y comparar familias por margen absoluto o por porcentaje según foco del análisis.
+- **Qué expresa:** Rentabilidad por familia de producto, mostrando la contribución de cada familia al margen total.
+- **Lógica:**  
+  1. Agregación de importe vendido por familia.  
+  2. Agregación de coste asociado por familia.  
+  3. Cálculo de la diferencia (margen) y/o del porcentaje de margen respecto al vendido.
 
 ---
 
 ## Visual: Selector de planta
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de plantas/centros (orígenes de mercancía o centros logísticos) presentes en los datos.
-- **Funcionalidad:** Filtra los análisis de facturación, coste y rentabilidad por planta para identificar variaciones entre centros.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Plantas o centros productivos/logísticos desde donde se han originado las ventas o costes.
+- **Funcionalidad:** Filtra el análisis de ventas y rentabilidad por planta, útil para evaluar eficiencia y márgenes por centro.
 
 ---
 
-## Visual: Indicador de facturación
-- **Tipo:** *KPI*
-- **Qué muestra:** Importe total facturado en el periodo seleccionado.
-- **Funcionalidad:** Indicador clave de desempeño que resume rápidamente la facturación; sirve como referencia para comparar con coste y margen.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Importe facturado neto en el periodo.
-- **Lógica:**
-  1. Sumar las bases/impor­tes facturados válidos según filtro de tipo de documento.
-  2. Aplicar filtros de cliente, provincia, planta, empresa y periodo.
-  3. Si está activo el modo YTD, acumular desde inicio de año hasta la fecha seleccionada.
+## Visual: Indicador de facturación total
+- **Tipo:** KPI
+- **Qué muestra:** Importe total facturado en el periodo aplicado por los filtros presentes en la página.
+- **Funcionalidad:** Proporciona una cifra resumen inmediata del volumen de negocio facturado; interactúa con rango temporal y demás selectores para contextualizar resultados.
 
 ---
 
-## Visual: Selector de representante
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Lista de representantes comerciales para filtrar los análisis.
-- **Funcionalidad:** Permite focalizar el informe en uno o varios representantes para ver su impacto en ventas, costes y rentabilidad.
+## Visual: Selector de representante (filtro global)
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de representantes para filtrar la página por responsable comercial.
+- **Funcionalidad:** Alternativa al ranking: permite seleccionar uno o varios representantes y actualizar el resto de visualizaciones para análisis detallado por persona.
 
 ---
 
-## Visual: Selector modo YTD (Acumulado año a la fecha)
-- **Tipo:** *selector (slicer) / interruptor de periodo*
-- **Qué muestra:** Opción para activar o desactivar el cálculo en modo *Año a la fecha*.
-- **Funcionalidad:** Cuando está activado, las medidas se presentan acumuladas desde el inicio del año hasta la fecha seleccionada; cuando está desactivado, las medidas muestran valores del periodo exacto seleccionado.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Cambio de contexto temporal de las medidas hacia un acumulado anual.
-- **Lógica:**
-  1. Si YTD = activo, las medidas suman desde 1 de enero del año en curso hasta la fecha de corte.
-  2. Si YTD = inactivo, las medidas respetan el filtro temporal granular (mes, trimestre, día) aplicado en la página.
+## Visual: Indicador Año a la Fecha (YTD)
+- **Tipo:** selector / KPI (control YTD)
+- **Qué muestra:** Estado Año a la Fecha que permite comparar o activar el cálculo acumulado hasta la fecha dentro del año seleccionado.
+- **Funcionalidad:** Activa o indica el contexto "Year-to-Date" para que las medidas acumuladas muestren valores desde inicio de año hasta la fecha seleccionada; impacta a las métricas de ventas y margen.
 
 ---
 
 ## Visual: Selector de empresa
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Empresas legales o unidades de negocio dentro del dataset.
-- **Funcionalidad:** Filtra el informe por empresa para análisis multiempresa o consolidado por entidad.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Empresas o unidades legales presentes en el modelo.
+- **Funcionalidad:** Permite filtrar todo el informe por empresa, imprescindible en entornos multiempresa para aislar resultados por entidad contable.
 
 ---
 
-## Visual: Rentabilidad por cliente (tabla de detalle)
-- **Tipo:** *gráfico / tabla*
-- **Qué muestra:** Listado detallado de clientes con su rentabilidad (valor y %) y métricas complementarias (ventas y costes).
-- **Funcionalidad:** Permite identificar clientes que aportan mayor margen y aquellos que generan pérdidas o muy bajo margen; facilita la priorización de acciones comerciales o revisión contractual.
+## Visual: Rentabilidad por cliente (detalle/ranking)
+- **Tipo:** gráfico (gráfico de barras/tabla)
+- **Qué muestra:** Rentabilidad asignada a cada cliente, mostrando qué clientes aportan mayor margen o pérdidas.
+- **Funcionalidad:** Prioriza clientes según su impacto en la rentabilidad; útil para segmentación de cartera, precios y acciones comerciales.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Rentabilidad a nivel cliente en términos absolutos y relativos.
-- **Lógica:** Igual que en la sección de rentabilidad por representante pero calculado por cliente:
-  1. Agregar ventas por cliente.
-  2. Agregar costes por cliente.
-  3. Calcular margen absoluto y porcentaje sobre ventas.
-  4. Ordenar y filtrar para detectar outliers.
+- **Qué expresa:** Rentabilidad por cliente, expresada en valor monetario y/o porcentaje sobre ventas.
+- **Lógica:**  
+  1. Suma del importe vendido por cliente.  
+  2. Suma del coste asociado a las ventas de ese cliente.  
+  3. Cálculo del margen (vendido − coste) y del porcentaje respecto al vendido.
 
 ---
 
-## Visual: Evolución mensual — Ventas, Coste y Margen
-- **Tipo:** *gráfico (columnas/líneas temporal)*
-- **Qué muestra:** Series temporales por mes (con posibilidad de comparar años) de importe vendido total, coste total y margen (valor o porcentaje sobre coste/ventas).
-- **Funcionalidad:** Analizar tendencias mensuales, detectar estacionalidad, comparar años y medir variaciones en margen respecto a coste o ventas.
+## Visual: Evolución temporal de margen, ventas y coste (Año y Mes)
+- **Tipo:** gráfico (gráfico combinado: columnas y línea)
+- **Qué muestra:** Serie temporal por año y mes que compara el importe vendido total, el coste en el momento y el margen sobre coste en el momento.
+- **Funcionalidad:** Analiza la evolución mensual de ventas y costes junto con el margen relativo. Normalmente presenta columnas para importes monetarios (vendido y coste) y una línea para el margen porcentual, facilitando la detección de tendencias estacionales o cambios de rentabilidad.
 
-### Cálculo o lógica de las medidas mostradas
-- **Qué expresa:** Evolución temporal de las tres dimensiones claves: ventas, costes y margen.
-- **Lógica:**
-  - *Importe vendido total:*
-    1. Sumar importes de venta netos por periodo (mes).
-  - *Coste en el momento:*
-    1. Sumar costes imputados a las ventas en el mismo periodo.
-  - *Margen sobre coste (momento):*
-    1. Margen absoluto = importe vendido − coste.
-    2. Margen relativo sobre coste = margen absoluto ÷ coste (gestionar casos con coste = 0).
-  - Aplicar filtro de año y mes para segmentar la serie; permitir comparación entre años (desagregar por año).
+### Cálculo o lógica de la medida
+- **Qué expresa:**  
+  - *Importe vendido total:* volumen de ventas por periodo.  
+  - *Coste en el momento:* coste aplicado a las ventas en el mismo periodo.  
+  - *Margen sobre coste:* margen relativo calculado respecto al coste o respecto al importe vendido según la definición del indicador.
+- **Lógica:**  
+  1. Agrupación por año y mes.  
+  2. Agregación de vendido y de coste para cada periodo.  
+  3. Cálculo del margen como diferencia entre vendido y coste.  
+  4. Cálculo del indicador de margen porcentual como relación entre margen y referencia (vendido o coste según la definición adoptada).
 
 ---
 
-## Visual: Selector de mes (nombre)
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Meses por nombre para filtrar la visualización temporal o para seleccionar meses concretos dentro de un año.
-- **Funcionalidad:** Permite ver datos de meses concretos sin afectar el año seleccionado; útil para comparativas mes a mes.
+## Visual: Selector de mes (nombre de mes)
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Nombres de mes para filtrar periodos por mes dentro del año.
+- **Funcionalidad:** Permite seleccionar uno o varios meses para comparar periodos concretos o aislar estacionalidad en ventas y margen.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** *selector (slicer)*
-- **Qué muestra:** Años disponibles en el calendario de datos.
-- **Funcionalidad:** Cambia el contexto temporal del informe para ver periodos anuales o comparar años distintos.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Años disponibles en el calendario para filtrar el periodo de análisis.
+- **Funcionalidad:** Controla el ámbito temporal del informe; combinado con el selector de mes permite análisis por rango temporal preciso.
 
 ---
 
-## Visual: Rentabilidad por artículo (detalle)
-- **Tipo:** *gráfico / tabla*
-- **Qué muestra:** Listado de artículos con su rentabilidad individual, ventas y costes asociados.
-- **Funcionalidad:** Identificar artículos con alta o baja rentabilidad, detectar productos no rentables y priorizar acciones de pricing, compras o discontinuación.
+## Visual: Rentabilidad por artículo (detalle/ranking)
+- **Tipo:** gráfico / tabla (gráfico de barras o tabla detallada)
+- **Qué muestra:** Rentabilidad asociada a cada artículo, permitiendo identificar productos con mayor o menor margen.
+- **Funcionalidad:** Ayuda a decidir políticas de precio, promociones o discontinuidad de referencias poco rentables. Soporta filtrado por familia, planta, representante o cliente para análisis cruzado.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Rentabilidad por unidad de producto en valor y porcentaje sobre ventas.
-- **Lógica:**
-  1. Agregar ventas por artículo en el periodo seleccionado.
-  2. Agregar costes por artículo.
-  3. Calcular margen absoluto y rentabilidad (%) = margen ÷ ventas.
-  4. Posibilidad de ordenar por margen absoluto o relativo para análisis operativo.
+- **Qué expresa:** Rentabilidad por artículo, en valor monetario y/o porcentaje sobre ventas del artículo.
+- **Lógica:**  
+  1. Agregación de importe vendido por artículo.  
+  2. Agregación de coste asociado por artículo.  
+  3. Cálculo de margen (vendido − coste) y del porcentaje de rentabilidad respecto al vendido.
+
+---

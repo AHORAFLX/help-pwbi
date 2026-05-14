@@ -1,181 +1,156 @@
+Esta página ofrece un panorama de la actividad comercial por artículo y por familias de producto, combinando indicadores clave (KPIs), filtros de contexto y visualizaciones de desglose por artículos, familias y clientes. Permite filtrar por dimensión geográfica, temporal, comercial y organizativa para analizar facturación y unidades vendidas a distintos niveles de agregación.
+
 ---
 
 ## Visual: Comparativa de ventas por artículo
-- **Tipo:** gráfico
-- **Qué muestra:** Comparación de *importe facturado* y *unidades vendidas* por artículo, permitiendo identificar artículos con mayor aportación en ventas.
-- **Funcionalidad:** Permite ordenar y filtrar para detectar artículos top, realizar análisis de contribución y segmentar por cliente, familia o periodo mediante el cruce con otros filtros del informe.
+- **Tipo:** gráfico (comparativo por artículo)
+- **Qué muestra:** *Importe total facturado* y *cantidad total* por artículo, facilitando la visualización de la relación entre volumen y valor de venta de cada artículo.
+- **Funcionalidad:** Permite identificar artículos con mayor facturación o mayor volumen, comparar rendimiento entre artículos y servir como entrada para cruzar con filtros de cliente, provincia o periodo.
 
 ---
 
 ## Visual: Selector de provincia
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *provincias* disponibles en el conjunto de datos.
-- **Funcionalidad:** Filtra todo el informe por la provincia seleccionada, útil para análisis geográfico y comparativas regionales.
+- **Qué muestra:** Lista de provincias para filtrar el resto de visualizaciones por área geográfica.
+- **Funcionalidad:** Filtra el informe por provincia seleccionada, útil para análisis regionales y comparativos territoriales.
 
 ---
 
-## Visual: Ventas por subfamilia (Familia nivel 2)
-- **Tipo:** gráfico
-- **Qué muestra:** *Importe facturado* y *cantidad vendida* agregados por subfamilia de artículo (familia nivel 2).
-- **Funcionalidad:** Permite identificar subfamilias con mejor rendimiento. El visual incorpora un filtro aplicado que limita el alcance (por ejemplo, a un segmento o periodo concreto), por lo que los resultados reflejan ese ámbito restringido.
+## Visual: Ventas por Familia Nivel 2
+- **Tipo:** gráfico (barra o columna)
+- **Qué muestra:** *Importe total facturado* y *cantidad total* agrupados por familia de producto (nivel 2).
+- **Funcionalidad:** Permite evaluar la contribución de cada subfamilia al negocio y detectar familias con mayor rotación o valor.
 
 ---
 
-## Visual: Total de artículos en catálogo
+## Visual: Número de artículos en catálogo
 - **Tipo:** KPI
-- **Qué muestra:** Número total de *artículos presentes en el catálogo*.
-- **Funcionalidad:** Indicador de tamaño de catálogo que sirve como referencia para métricas relativas (por ejemplo, penetración de venta por artículo).
-
+- **Qué muestra:** Conteo de artículos disponibles en el catálogo.
+- **Funcionalidad:** Indicador de tamaño del surtido activo; sirve para medir cobertura de catálogo y comparar con el número de artículos vendidos.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Cuenta de artículos distintos en el catálogo.
-- **Lógica:**
-  1. Considera el catálogo vigente según filtros aplicados (empresa, planta, periodo, etc.).
-  2. Realiza un conteo de artículos distintos.
-  3. Devuelve el total como KPI.
+- **Qué expresa:** Número total de referencias únicas del catálogo en el periodo o contexto seleccionado.
+- **Lógica:** Conteo distinto de identificadores de artículo aplicando los filtros actuales de página.
 
 ---
 
 ## Visual: Selector de planta
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *plantas* o centros de producción/distribución.
-- **Funcionalidad:** Filtra el informe por planta para análisis por centro operativo o logístico.
+- **Qué muestra:** Lista de plantas para filtrar datos por centro de producción o distribución.
+- **Funcionalidad:** Permite segmentar la facturación y unidades por origen logístico o centro productivo.
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Años disponibles en el periodo analizado.
-- **Funcionalidad:** Permite seleccionar el año para el que se muestran las métricas del informe; afecta a KPIs de año actual/ anterior y a series temporales.
+- **Qué muestra:** Años del calendario disponibles para filtrar las visualizaciones por ejercicio.
+- **Funcionalidad:** Cambia el contexto temporal del informe para comparar años concretos o ver tendencias por ejercicio.
 
 ---
 
 ## Visual: Selector de tipo de factura
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Tipos de factura (por ejemplo, factura ordinaria, rectificativa, proforma según catálogo de datos).
-- **Funcionalidad:** Filtra datos por tipo de documento para aislar ventas facturadas, rectificadas o no facturadas, y evaluar su impacto en la facturación.
+- **Qué muestra:** Tipos de factura (p. ej. contado, crédito, rectificativa) para filtrar las ventas por modalidad.
+- **Funcionalidad:** Permite analizar la facturación según la naturaleza documental de la venta y aislar efectos por tipo de factura.
 
 ---
 
-## Visual: Ventas por artículo (detalle)
-- **Tipo:** gráfico / tabla
-- **Qué muestra:** *Importe facturado* y *cantidad vendida* por artículo individual, mostrando detalle fino del rendimiento por referencia.
-- **Funcionalidad:** Uso para análisis de cartera de producto, detección de outliers y para drill-through a ficha de artículo. Contiene un filtro aplicado que restringe el conjunto mostrado (por ejemplo, top N o segmento seleccionado).
+## Visual: Ranking de artículos por facturación
+- **Tipo:** gráfico o tabla de ranking
+- **Qué muestra:** Artículos ordenados por *importe total facturado*, con columna adicional de *cantidad total*.
+- **Funcionalidad:** Identifica los artículos más rentables/ventas top, facilita análisis de cannibalización y decisiones de surtido. (Visual incluye un filtro para limitar el número de elementos mostrados).
 
 ---
 
 ## Visual: Selector de representante
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *representantes comerciales*.
-- **Funcionalidad:** Filtra el informe por representante para evaluar rendimiento individual y comisiones asociadas.
+- **Qué muestra:** Lista de representantes comerciales para filtrar por responsable de venta.
+- **Funcionalidad:** Permite atribuir ventas a fuerza comercial y comparar rendimiento entre representantes.
 
 ---
 
-## Visual: Selector de mes por nombre
-- **Tipo:** selector (slicer) / eje temporal
-- **Qué muestra:** Meses del año por nombre (enero, febrero, ...).
-- **Funcionalidad:** Permite seleccionar o visualizar por mes para análisis estacional y comparativas mensuales. En gráficas temporales sirve como eje o agrupador.
+## Visual: Selector de mes (nombre de mes)
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Nombres de mes para filtrar por periodo mensual.
+- **Funcionalidad:** Facilita análisis estacional y comparaciones mes a mes; puede usarse junto a Año para periodos concretos.
 
 ---
 
-## Visual: Matriz de familias y subfamilias
-- **Tipo:** matriz / tabla jerárquica
-- **Qué muestra:** Desglose jerárquico por *familia nivel 1* y *familia nivel 2*, con agregados de *importe facturado* y *cantidad vendida*, y posibilidad de relacionarlo con clientes y artículos.
-- **Funcionalidad:** Facilita el análisis multinivel (del grupo de producto a la subfamilia), permite expandir/contraer niveles y filtrar por cliente o artículo para ver la contribución por segmento.
+## Visual: Detalle por familia (Jerarquía Familia Nivel 1 y 2)
+- **Tipo:** tabla o matriz (jerarquía de producto)
+- **Qué muestra:** Desglose de ventas por *familia nivel 1*, *familia nivel 2*, *artículo* y *cliente*, con *importe total facturado* y *cantidad total*.
+- **Funcionalidad:** Explora la jerarquía de producto hasta el nivel de artículo y cliente, detectar cuentas clave por familia y ver contribución detallada dentro de cada categoría.
 
 ---
 
 ## Visual: Facturación del año actual
 - **Tipo:** KPI
-- **Qué muestra:** Total de *facturación* acumulada correspondiente al año en curso.
-- **Funcionalidad:** Indicador clave para medir el rendimiento anual en curso y compararlo con objetivos o periodos anteriores.
-
+- **Qué muestra:** Suma del importe facturado correspondiente al ejercicio en curso.
+- **Funcionalidad:** Indicador principal para monitorizar la facturación acumulada del año y comparar con objetivos o periodos previos.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de importe facturado para el año seleccionado como “año actual”.
-- **Lógica:**
-  1. Filtra las ventas por el año en curso (según selector de año o lógica de calendario).
-  2. Suma el importe facturado de las facturas válidas.
-  3. Devuelve el total acumulado como KPI.
+- **Qué expresa:** Total facturado en el año seleccionado o en el año actual si no se filtra.
+- **Lógica:** Suma del importe facturado aplicando filtro del año en curso y demás filtros de contexto.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas o unidades legales incluidas en el modelo.
-- **Funcionalidad:** Cambia el contexto del informe por empresa, útil en entornos multiempresa para comparar resultados entre sociedades.
+- **Qué muestra:** Empresas o unidades legales dentro del grupo para filtrar los datos.
+- **Funcionalidad:** Cambia el ámbito legal/empresarial del análisis (útil para grupos con varias sociedades).
 
 ---
 
-## Visual: Indicador Year-To-Date (YTD)
-- **Tipo:** selector / indicador
-- **Qué muestra:** Activación o estado de cálculo *acumulado año a la fecha* (YTD).
-- **Funcionalidad:** Al activar YTD, las métricas temporales del informe se muestran acumuladas desde el inicio del año hasta la fecha seleccionada. Actúa como conmutador para ver flujos acumulados vs. periodos completos.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Acumulado de métricas desde inicio de año hasta la fecha de referencia.
-- **Lógica:**
-  1. Determina la fecha de corte (hoy o fecha seleccionada).
-  2. Acumula los importes desde el 1 de enero del año en curso hasta esa fecha.
-  3. Devuelve el valor acumulado para visualización YTD.
+## Visual: YTD (Acumulado año hasta la fecha)
+- **Tipo:** selector / indicador temporal
+- **Qué muestra:** Estado o activación del modo *Year-To-Date* (acumulado hasta la fecha actual) para las métricas temporales.
+- **Funcionalidad:** Cuando está activo, modifica las medidas temporales para mostrar acumulados desde inicio de año hasta la fecha seleccionada; útil para comparar desempeño YTD.
 
 ---
 
 ## Visual: Selector de cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *clientes*.
-- **Funcionalidad:** Filtra las métricas por cliente seleccionado para análisis de cartera, concentración de ventas y desviaciones por cliente.
+- **Qué muestra:** Lista de clientes para filtrar ventas por cuenta.
+- **Funcionalidad:** Permite segmentar la facturación y unidades por cliente, analizar cartera y identificar clientes con mayor consumo.
 
 ---
 
-## Visual: Número de familias (nivel 2)
+## Visual: Número de familias Nivel 2
 - **Tipo:** KPI
-- **Qué muestra:** Número de *familias de producto de nivel 2* diferentes presentes en los datos filtrados.
-- **Funcionalidad:** Indicador de diversidad de subfamilias comercializadas en el periodo o contexto seleccionado.
-
+- **Qué muestra:** Conteo de familias de producto en nivel 2 presentes en el catálogo/vtas según contexto.
+- **Funcionalidad:** Mide la diversidad de subfamilias activas y sirve para comparar estructura de producto entre periodos o geografías.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de subfamilias distintas.
-- **Lógica:**
-  1. Aplica los filtros contextuales (empresa, periodo, planta, etc.).
-  2. Cuenta las subfamilias de producto distintas.
-  3. Muestra el total como KPI.
+- **Qué expresa:** Total de familias nivel 2 distintas en el contexto aplicado.
+- **Lógica:** Conteo distinto de familias nivel 2 con aplicación de filtros de la página.
 
 ---
 
-## Visual: Número de familias (nivel 1)
+## Visual: Número de familias Nivel 1
 - **Tipo:** KPI
-- **Qué muestra:** Número de *familias de producto de nivel 1* distintas.
-- **Funcionalidad:** Indicador de la amplitud de categorías principales en la oferta comercial.
-
+- **Qué muestra:** Conteo de familias de producto en nivel 1 presentes en el catálogo/vtas según contexto.
+- **Funcionalidad:** Indicador de la amplitud de categorías principales en el surtido o en ventas.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de familias de primer nivel distintas.
-- **Lógica:**
-  1. Aplica filtros contextuales.
-  2. Cuenta familias nivel 1 distintas.
-  3. Presenta el total como indicador.
+- **Qué expresa:** Total de familias nivel 1 distintas en el contexto aplicado.
+- **Lógica:** Conteo distinto de familias nivel 1 con aplicación de filtros de la página.
 
 ---
 
 ## Visual: Facturación del año anterior
 - **Tipo:** KPI
-- **Qué muestra:** Total de *facturación* correspondiente al año anterior al seleccionado.
-- **Funcionalidad:** Proporciona referencia histórica inmediata para comparar evolución interanual frente a la facturación del año actual.
-
+- **Qué muestra:** Total facturado en el ejercicio anterior al seleccionado.
+- **Funcionalidad:** Permite comparar el desempeño del año en curso con el año anterior para calcular variaciones absolutas o porcentuales.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de importe facturado del año anterior.
-- **Lógica:**
-  1. Determina el año de referencia anterior al seleccionado.
-  2. Suma los importes facturados en ese año.
-  3. Devuelve el total para comparación interanual.
+- **Qué expresa:** Total facturado en el año inmediatamente anterior al periodo de referencia.
+- **Lógica:** Suma del importe facturado aplicando desplazamiento temporal de -1 año respecto al año seleccionado.
 
 ---
 
-## Visual: Ventas por familia (nivel 1)
-- **Tipo:** gráfico
-- **Qué muestra:** *Importe facturado* y *cantidad vendida* agregados por familia de producto de primer nivel.
-- **Funcionalidad:** Permite comparar el rendimiento entre categorías principales, detectar familias con mayor participación y orientar decisiones de surtido o promoción.
+## Visual: Ventas por Familia Nivel 1
+- **Tipo:** gráfico (barra o columna)
+- **Qué muestra:** *Importe total facturado* y *cantidad total* por familia de producto (nivel 1).
+- **Funcionalidad:** Visión agregada por categorías principales para detectar qué grandes familias impulsan la facturación.
 
 ---
 
-## Visual: Filtro de facturación (estado facturada)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estado de facturación de las operaciones (por ejemplo, *facturada* vs *no facturada*).
-- **Funcionalidad:** Filtra los registros para incluir solo las ventas facturadas o excluirlas, lo que es útil para análisis de caja vs. pedidos pendientes.
+## Visual: Estado de facturación (Facturada / No facturada)
+- **Tipo:** selector (slicer) o visual de estado
+- **Qué muestra:** Estado de la venta según si está facturada o no.
+- **Funcionalidad:** Filtra o segmenta los registros por su estado de facturación, útil para controlar ventas pendientes de facturar y su impacto en el volumen y el importe.

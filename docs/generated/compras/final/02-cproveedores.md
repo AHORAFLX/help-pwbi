@@ -1,192 +1,201 @@
-### Propósito de la página
-Panel destinado al análisis de proveedores y su actividad de compras. Permite filtrar proveedores, comparar valores de compras entre años, identificar proveedores top por importe o por cantidad, y analizar métricas medias de compra (en unidades y en importe) tanto actuales como del periodo anterior. Incluye selectores contextuales (empresa, almacén, empleado, mes, año) y estados de línea/cabecera para depurar el universo de análisis.
+## Visual: Facturación por proveedor (año actual)
 
----
-
-### Visual: Selector de proveedor (lista de proveedores)
-- **Tipo:** selector (slicer) / lista
-- **Qué muestra:** Listado de proveedores disponibles en el modelo para filtrar el resto de visualizaciones de la página.
-- **Funcionalidad:** Permite seleccionar uno o varios proveedores para limitar el análisis a dichos proveedores. Es la entrada principal para realizar análisis por proveedor.
-
----
-
-### Visual: Top N proveedores por importe de compras
-- **Tipo:** gráfico / tabla con Top N
-- **Qué muestra:** Los proveedores ordenados por importe de compras del periodo, mostrando los principales proveedores que concentran el gasto.
-- **Funcionalidad:** Identificar rápidamente los proveedores que representan el mayor volumen de gasto. Normalmente interactúa con el selector de Top N para ajustar cuántos proveedores se muestran.
+- **Tipo:** gráfico (barras por proveedor)
+- **Qué muestra:** Importe de compras del año en curso, desagregado por proveedor.
+- **Funcionalidad:** Permite comparar la facturación de compras entre proveedores y detectar los proveedores con mayor volumen de gasto en el año actual. Este visual participa en la interacción del informe y tiene aplicados 2 filtros contextuales que limitan el conjunto de datos mostrado.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total del importe de compras en el periodo seleccionado.
-- **Lógica:**
-  - Suma del importe de líneas de compra filtradas por contexto temporal y por filtros aplicados (proveedor, empresa, almacén, estado).
-  - Ordena proveedores por dicho importe y devuelve los primeros N según el parámetro Top N.
+- **Qué expresa:** Importe total de compras acumulado en el año actual.
+- **Lógica:** Suma del importe de las líneas de compra filtradas por el ejercicio correspondiente al año en curso; el contexto de filtros (proveedor, mes, empresa, etc.) condiciona el total mostrado.
 
 ---
 
-### Visual: Top N proveedores por cantidad (unidades)
-- **Tipo:** gráfico / tabla con Top N
-- **Qué muestra:** Los proveedores ordenados por la cantidad (unidades) suministradas o compradas, destacando aquellos con mayor volumen físico.
-- **Funcionalidad:** Permite ver qué proveedores suministran mayor volumen, útil para logística y gestión de stock, y para comparar con el Top N por importe.
+## Visual: Top N proveedores por importe de compras
+
+- **Tipo:** gráfico (ranking / barras)
+- **Qué muestra:** Ranking de los N proveedores con mayor importe de compras.
+- **Funcionalidad:** Identifica los proveedores que concentran la mayor parte del gasto. Permite ajustar el valor N para analizar los principales proveedores frente al resto.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de unidades compradas a cada proveedor en el periodo seleccionado.
-- **Lógica:**
-  - Suma de cantidades de líneas de compra filtradas por contexto.
-  - Ordena proveedores por la suma de unidades y devuelve los primeros N según el parámetro Top N.
+- **Qué expresa:** Selección de los proveedores con mayor importe de compras.
+- **Lógica:** Ordena proveedores por importe de compras descendente y toma los primeros N; el resto puede agruparse como "Resto" si se ha implementado esa lógica.
 
 ---
 
-### Visual: Empleado (selector)
+## Visual: Selector de responsable (empleado)
+
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de empleados vinculados a las compras (responsables, compradores).
-- **Funcionalidad:** Filtrar el análisis por empleado responsable de la compra para evaluar desempeño o hábitos de aprovisionamiento por persona.
+- **Qué muestra:** Lista de empleados responsables o implicados en el proceso de compras.
+- **Funcionalidad:** Filtra todo el informe por el empleado seleccionado para analizar compras gestionadas o asociadas a ese responsable.
 
 ---
 
-### Visual: Empresa (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de empresas o entidades legales dentro del grupo que están relacionadas con las compras.
-- **Funcionalidad:** Permite segmentar los datos por empresa para comparar comportamientos entre entidades o para aislar la información de una compañía concreta.
+## Visual: Compra media por proveedor (unidades) — periodo actual
 
----
-
-### Visual: Almacén (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de almacenes donde se registran las recepciones o destinos de las compras.
-- **Funcionalidad:** Filtrar la información por almacén para analizar compras por ubicación logística.
-
----
-
-### Visual: Artículo (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Catálogo de artículos incluidos en las líneas de compra.
-- **Funcionalidad:** Permite centrar el análisis en uno o varios artículos para ver proveedores asociados y comportamiento de compra por artículo.
-
----
-
-### Visual: Familia de artículo vs Artículo (tabla o matriz)
-- **Tipo:** gráfico / tabla (jerarquía)
-- **Qué muestra:** Relación jerárquica entre la familia de primer nivel y los artículos; permite ver artículos agrupados por su familia.
-- **Funcionalidad:** Navegar por la estructura de producto para identificar qué familias concentran compra y qué artículos específicos contribuyen. Probablemente usa la selección mínima de proveedor para mantener coherencia cuando se cruza con el filtro de proveedor.
-
----
-
-### Visual: Contador de artículos por proveedor
-- **Tipo:** KPI / tarjeta / medida agregada
-- **Qué muestra:** Cuenta de artículos distintos asociados al proveedor (número de referencias suministradas por proveedor).
-- **Funcionalidad:** Indicar el grado de diversidad de referencias suministradas por cada proveedor; utilizable para análisis de dependencia o cobertura de surtido.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Número de artículos únicos comprados a un proveedor en el periodo y contexto seleccionado.
-- **Lógica:**
-  - Cuenta no nula de identificadores de artículo en las líneas de compra filtradas por proveedor y contexto.
-  - Respeta los filtros aplicados en la página (empresa, almacén, periodo, estados).
-
----
-
-### Visual: Estado de línea (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados posibles de las líneas de compra (por ejemplo: pendiente, recibido, cancelado).
-- **Funcionalidad:** Filtrar las visualizaciones por estado de línea para analizar sólo las líneas en el estado de interés (p. ej. sólo recibidas o sólo pendientes).
-
----
-
-### Visual: Estado de cabecera (selector)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados de la cabecera de la compra (por ejemplo: borrador, confirmado, contabilizado).
-- **Funcionalidad:** Acotar el análisis a compras en estados específicos, útil para distinguir entre compras procesadas y transacciones en gestión.
-
----
-
-### Visual: Comparativa mensual de compras — Año actual vs Año anterior
-- **Tipo:** gráfico (líneas o columnas temporales)
-- **Qué muestra:** Evolución mensual del importe de compras del año actual frente al año anterior.
-- **Funcionalidad:** Detectar tendencias estacionales, picos o descensos mes a mes y comparar rendimiento del periodo en curso con el mismo periodo del año anterior.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Importe mensual de compras para el año en curso y para el año anterior.
-- **Lógica:**
-  - Agregación mensual del importe de compras para el año seleccionado (YTD o completo según filtro).
-  - Medida paralela que calcula el mismo agregado desplazado un año atrás (comparación interanual).
-  - El gráfico muestra ambos series para facilitar la comparación directa.
-
----
-
-### Visual: Selector de mes (nombre del mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de meses por su nombre para filtrar periodo mensual.
-- **Funcionalidad:** Permite seleccionar un mes específico para centrar el análisis o comparar meses concretos entre años.
-
----
-
-### Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de años disponibles en el calendario.
-- **Funcionalidad:** Cambiar el contexto temporal del resto de visualizaciones; al seleccionar un año se actualizan métricas como importe total y medias por periodo.
-
----
-
-### Visual: Indicador YTD (Año hasta la fecha)
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor acumulado de compras desde inicio de año hasta la fecha seleccionada o actual.
-- **Funcionalidad:** Permite evaluar el comportamiento acumulado del año para compararlo con objetivos o con el mismo periodo del año anterior.
+- **Qué muestra:** Media de unidades compradas por proveedor en el periodo de análisis (actual).
+- **Funcionalidad:** Indica el tamaño medio de pedido por proveedor en unidades, útil para comparar la intensidad de suministro entre proveedores y detectar cambios en el mix de compra.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma acumulada de compras desde 1 de enero hasta la fecha activa en el filtro.
-- **Lógica:**
-  - Suma del importe de compras filtradas por fecha dentro del rango de inicio de año hasta la fecha seleccionada.
-  - Respeta filtros adicionales (proveedor, empresa, estado, etc.).
+- **Qué expresa:** Promedio de unidades adquiridas por proveedor en el periodo.
+- **Lógica:** Total de unidades compradas dividido entre el número de proveedores considerados en el contexto de filtro (o división entre número de pedidos según diseño), limitado al periodo actual.
 
 ---
 
-### Visual: Media de compra por proveedor (unidades) — periodo actual
-- **Tipo:** KPI / tarjeta / medida agregada
-- **Qué muestra:** Media de unidades por línea o por pedido para cada proveedor en el periodo actual.
-- **Funcionalidad:** Evalúa el tamaño medio de las compras en unidades a cada proveedor, útil para políticas de pedido y negociación.
+## Visual: Selector de empresa
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Empresas o unidades legales/operativas disponibles en el modelo.
+- **Funcionalidad:** Permite filtrar el informe por la empresa seleccionada para analizar compras por entidad.
+
+---
+
+## Visual: Indicador Acumulado Año a Fecha (YTD)
+
+- **Tipo:** KPI
+- **Qué muestra:** Acumulado de compras desde el inicio del año hasta la fecha seleccionada.
+- **Funcionalidad:** Proporciona una visión del desempeño acumulado del año, útil para comparar con presupuesto o con el mismo periodo del año anterior.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Promedio de unidades por transacción o por línea para el proveedor en el contexto seleccionado.
-- **Lógica:**
-  - Agrega la suma de unidades y la divide entre el número de transacciones o líneas (según definición del negocio).
-  - Se calcula para el periodo actual o rango temporal seleccionado.
+- **Qué expresa:** Suma de compras desde el 1 de enero hasta la fecha actual dentro del contexto de selección.
+- **Lógica:** Acumulado temporal (YTD) que suma importes filtrando las fechas desde el inicio del año hasta la fecha final del contexto.
 
 ---
 
-### Visual: Media de compra por proveedor (unidades) — periodo anterior
-- **Tipo:** KPI / tarjeta / medida agregada
-- **Qué muestra:** Media de unidades por proveedor en el periodo equivalente anterior (por ejemplo, año anterior).
-- **Funcionalidad:** Comparar la media actual con la media del periodo anterior para detectar variaciones en tamaño de pedidos.
+## Visual: Número de artículos suministrados por proveedor
 
----
-
-### Visual: Media de compra por proveedor (importe) — periodo actual
-- **Tipo:** KPI / tarjeta / medida agregada
-- **Qué muestra:** Importe medio por pedido o por línea a cada proveedor en el periodo actual.
-- **Funcionalidad:** Ayuda a evaluar el valor medio de las compras al proveedor para análisis de coste y negociación.
+- **Tipo:** gráfico / tabla
+- **Qué muestra:** Conteo de artículos asociados a cada proveedor (artículos con identificador no nulo).
+- **Funcionalidad:** Evalúa la diversidad de suministro de cada proveedor y permite identificar proveedores especializados frente a proveedores con surtido amplio. Este visual tiene aplicado 1 filtro.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Promedio de importe por transacción o por línea para el proveedor en el contexto seleccionado.
-- **Lógica:**
-  - Suma del importe de las compras dividida entre el número de transacciones o líneas relevantes.
-  - Se presenta para el periodo activo en los filtros (año, mes, YTD).
+- **Qué expresa:** Número de referencias/artículos distintos suministrados por proveedor.
+- **Lógica:** Cuenta de identificadores de artículo no nulos asociados a las líneas de compra por proveedor; puede implementarse como distinct count o como count de líneas con artículo válido según el diseño.
 
 ---
 
-### Visual: Media de compra por proveedor (importe) — periodo anterior
-- **Tipo:** KPI / tarjeta / medida agregada
-- **Qué muestra:** Importe medio por proveedor en el periodo anterior equivalente.
-- **Funcionalidad:** Permite comparar la evolución del importe medio por proveedor entre periodos y detectar incrementos o reducciones.
+## Visual: Listado de proveedores
+
+- **Tipo:** tabla / lista
+- **Qué muestra:** Relación de proveedores disponibles en el modelo (nombres y posible información asociada).
+- **Funcionalidad:** Permite la selección y consulta rápida de proveedores; sirve como control para filtrar y navegar el resto de visualizaciones.
 
 ---
 
-### Visual: Minimizador / control de selección de proveedor en contexto de artículo
-- **Tipo:** visual auxiliar (control de relación)
-- **Qué muestra:** Mecanismo que define la selección mínima de proveedor cuando se visualiza por familia/artículo.
-- **Funcionalidad:** Garantiza coherencia en tablas jerárquicas al obligar a una selección o al consolidar la relación proveedor-artículo para mostrar datos agregados correctamente.
+## Visual: Selector de artículo
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de artículos/productos disponibles para selección.
+- **Funcionalidad:** Filtra el informe por artículo específico para analizar compras, proveedores y movimientos asociados.
 
 ---
 
-Notas de uso general
-- Los selectores de empresa, empleado, almacén, mes y año afectan a todas las visualizaciones de la página y se deben usar para acotar el universo.
-- Los indicadores de medias y las comparativas con el periodo anterior son medidas derivadas que siempre respetan los filtros aplicados en la página (proveedor, estados, empresa, almacén y periodo).
-- Los Top N (por importe o por cantidad) funcionan con un parámetro de número de elementos a mostrar; al interactuar con otros filtros, el ranking se recalcula automáticamente.
+## Visual: Jerarquía de producto — Familia y artículo (con proveedor)
+
+- **Tipo:** selector jerárquico / tabla
+- **Qué muestra:** Estructura jerárquica que permite navegar por *Familia nivel 1* y por *Artículo*, mostrando a su vez el proveedor asociado mínimo cuando procede.
+- **Funcionalidad:** Facilita la segmentación por categoría de producto y la selección de artículos dentro de una familia; el uso del proveedor mínimo permite asignar un proveedor "principal" por artículo cuando se requiere un único valor para la visualización.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Asociación entre familia, artículo y un proveedor representativo.
+- **Lógica:** Agrupación por familia y artículo; para mostrar un único proveedor se toma el primer/menor valor de proveedor disponible en el contexto (Min proveedor) para evitar duplicidad en la fila.
+
+---
+
+## Visual: Estado de línea de compra
+
+- **Tipo:** selector (slicer) o gráfico de distribución
+- **Qué muestra:** Estados posibles de las líneas de compra (por ejemplo: recibido, pendiente, cancelado).
+- **Funcionalidad:** Filtra o segmenta el análisis por el estado de cada línea; útil para aislar líneas pendientes de recepción o líneas canceladas.
+
+---
+
+## Visual: Selector de almacén
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Almacenes o ubicaciones físicas relacionadas con las compras.
+- **Funcionalidad:** Permite filtrar movimientos y compras por almacén destino o de procedencia para analizar rotación y distribución.
+
+---
+
+## Visual: Evolución mensual de compras — año actual vs año anterior
+
+- **Tipo:** gráfico de líneas o columnas (serie temporal)
+- **Qué muestra:** Comparativa mensual del importe de compras entre el año actual y el año anterior.
+- **Funcionalidad:** Permite identificar estacionalidad, tendencias y variaciones interanuales mes a mes. Este visual tiene aplicado 1 filtro contextual.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Importe de compras por mes para el año actual y para el año anterior.
+- **Lógica:** Dos series temporales: sumar importes por mes para el año actual; calcular la serie equivalente para el año anterior desplazando el contexto temporal un año atrás o filtrando por el ejercicio anterior.
+
+---
+
+## Visual: Selector de mes (Nombre de mes)
+
+- **Tipo:** selector / eje temporal
+- **Qué muestra:** Meses del año por su nombre (enero, febrero, ...).
+- **Funcionalidad:** Actúa como eje en gráficos temporales o como filtro para analizar un mes concreto.
+
+---
+
+## Visual: Selector de año
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Años disponibles en el calendario del modelo.
+- **Funcionalidad:** Cambia el horizonte temporal del informe para comparar ejercicios o centrarse en un año específico.
+
+---
+
+## Visual: Compra media por proveedor (unidades) — periodo pasado
+
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Promedio de unidades compradas por proveedor en el periodo pasado (a modo de referencia histórica).
+- **Funcionalidad:** Permite comparar la compra media actual con la de periodos previos para detectar incrementos o disminuciones en los tamaños de pedido.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de unidades por proveedor en el periodo histórico de referencia.
+- **Lógica:** Total de unidades en el periodo pasado dividido entre los proveedores considerados en ese periodo; el periodo pasado se obtiene desplazando la ventana temporal respecto al periodo actual.
+
+---
+
+## Visual: Top N proveedores por cantidad (unidades)
+
+- **Tipo:** gráfico (ranking / barras por unidades)
+- **Qué muestra:** Ranking de los proveedores que suministran mayor número de unidades.
+- **Funcionalidad:** Identifica proveedores estratégicos por volumen físico (unidades) en lugar de por importe; útil para logística y capacidad de suministro.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Selección de los proveedores con mayor suma de unidades suministradas.
+- **Lógica:** Ordena proveedores por suma de unidades descendente y toma los primeros N elementos según parámetro de top N.
+
+---
+
+## Visual: Compra media por proveedor (importe) — periodo actual
+
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Importe medio de compra por proveedor en el periodo actual.
+- **Funcionalidad:** Mide el ticket medio por proveedor en términos de coste, útil para valorar relación coste/frecuencia por proveedor.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio del importe de compras por proveedor en el periodo actual.
+- **Lógica:** Suma de importes en el periodo actual dividida entre el número de proveedores o el número de órdenes según el diseño elegido para el promedio.
+
+---
+
+## Visual: Compra media por proveedor (importe) — periodo pasado
+
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Importe medio de compra por proveedor en el periodo pasado.
+- **Funcionalidad:** Referencia histórica para comparar la evolución del importe medio por proveedor.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio del importe por proveedor en el periodo anterior.
+- **Lógica:** Análogo a la medida actual, pero calculado sobre el periodo histórico desplazado (año anterior o periodo comparativo elegido).
+
+---
+
+## Visual: Estado de cabecera de compra
+
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Estados de los documentos de compra a nivel cabecera (por ejemplo: emitido, cerrado, anulado).
+- **Funcionalidad:** Filtra el informe por el estado administrativo de los pedidos o facturas de compra para centrarse en documentos activos, cerrados o en revisión.

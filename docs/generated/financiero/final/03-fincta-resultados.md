@@ -1,442 +1,318 @@
-Esta página muestra el estado y los resultados financieros consolidados y desglosados por epígrafe, permitiendo analizar balance, cuenta de resultados, márgenes, flujo de caja y variaciones acumuladas por periodo. Las visualizaciones combinan KPI, series temporales y tablas/desglose por dimensiones (clientes, proveedores, centros de coste, empleados, empresas), facilitando el diagnóstico operativo y financiero.
+---
+
+## Visual: Total Patrimonio Neto y Pasivo
+- **Tipo:** KPI
+- **Qué muestra:** Valor agregado del patrimonio neto más el pasivo, representando la financiación total de la empresa en el periodo seleccionado.
+- **Funcionalidad:** Permite valorar la estructura financiera total y comparar con otros KPIs de balance para validar la igualdad activo = pasivo + patrimonio.
 
 ---
 
-## Visual: Patrimonio neto y pasivo total
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor agregado del patrimonio neto y del pasivo total del balance en el periodo seleccionado.
-- **Funcionalidad:** Permite comparar la magnitud del patrimonio frente al total del pasivo; sirve como indicador inmediato de la estructura financiera.
-
----
-
-## Visual: Patrimonio neto
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe del patrimonio neto en el periodo actual.
-- **Funcionalidad:** Indicador principal de recursos propios de la entidad, útil para seguimiento de solvencia y para comparaciones con periodos anteriores.
+## Visual: Patrimonio Neto
+- **Tipo:** KPI
+- **Qué muestra:** Magnitud del patrimonio neto (fondos propios) en el periodo seleccionado.
+- **Funcionalidad:** Seguimiento del capital propio y de su evolución temporal como indicador de solvencia.
 
 ---
 
 ## Visual: Amortizaciones
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de amortizaciones registradas en el periodo seleccionado.
-- **Funcionalidad:** Permite evaluar impacto de la depreciación/amortización en resultados; se utiliza para analizar costes no monetarios y su evolución.
+- **Tipo:** KPI
+- **Qué muestra:** Importe de amortizaciones del periodo.
+- **Funcionalidad:** Control del coste contable asociado a la depreciación de activos, útil para análisis de resultados operativos y cálculo de EBITDA.
 
 ---
 
-## Visual: Serie temporal — Flujo de caja (mensual y acumulado)
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Flujo de caja por mes y su versión acumulada desde el inicio del ejercicio.
-- **Funcionalidad:** Visualiza la evolución mensual del flujo de caja y la acumulación a lo largo del ejercicio para detectar tendencias de liquidez.
+## Visual: Flujo de caja (mes/año) — CashFlow vs CashFlow Acumulado
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Flujo de caja mensual por año y su acumulado dentro del ejercicio.
+- **Funcionalidad:** Visualizar la liquidez mes a mes y la tendencia acumulada para evaluar la capacidad operativa y la estacionalidad del cash flow.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Diferencia entre cobros y pagos por periodo, y su acumulación desde el inicio del ejercicio.
-- **Lógica:** 
-  1. Calcular flujo de caja en cada mes (entradas menos salidas).
-  2. Sumar de forma acumulada mes a mes para obtener la serie acumulada.
-  3. Filtrar por periodo seleccionado (año / mes).
+- **Qué expresa:** El cash flow periodal y su sumatorio progresivo dentro del ejercicio.
+- **Lógica:** cálculo periódico del flujo de caja; acumulado = suma acumulada por fecha ordenada dentro del ejercicio seleccionado.
 
 ---
 
 ## Visual: Resultado financiero
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado neto financiero (ingresos menos gastos financieros) en el periodo seleccionado.
-- **Funcionalidad:** Indica el impacto de operaciones financieras en el resultado global; útil para analizar coste de financiación y rentabilidad financiera.
+- **Tipo:** KPI
+- **Qué muestra:** Resultado neto financiero (ingresos menos gastos financieros) del periodo.
+- **Funcionalidad:** Evaluar el impacto de las operaciones financieras en el resultado antes e después de impuestos.
 
 ---
 
 ## Visual: Impuestos y beneficios
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de impuestos y su efecto en el beneficio del periodo.
-- **Funcionalidad:** Mide carga fiscal y su influencia en los resultados netos; se emplea para evaluar la eficiencia fiscal y planificar provisiones.
+- **Tipo:** KPI
+- **Qué muestra:** Importe de impuestos y partidas de beneficio relacionadas con fiscalidad del periodo.
+- **Funcionalidad:** Determinar carga fiscal y su efecto sobre el resultado del ejercicio.
 
 ---
 
-## Visual: Desglose por subcuenta
-- **Tipo:** Tabla / matriz
-- **Qué muestra:** Detalle de importes por subcuenta financiera seleccionado.
-- **Funcionalidad:** Permite analizar el detalle contable por subcuentas para auditoría y conciliación; sirve como punto de entrada para filtrar otras visualizaciones.
+## Visual: Selector de subcuenta
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de subcuentas disponibles para filtrar el informe.
+- **Funcionalidad:** Permite segmentar todas las visualizaciones por subcuenta contable seleccionada.
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Años disponibles del calendario.
-- **Funcionalidad:** Filtra todas las visualizaciones de la página por ejercicio fiscal seleccionado.
+- **Qué muestra:** Años disponibles en el calendario.
+- **Funcionalidad:** Filtrar el informe por ejercicio fiscal o año natural.
 
 ---
 
 ## Visual: Otros resultados
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultados no recurrentes o partidas clasificadas como “otros resultados” en la cuenta de pérdidas y ganancias.
-- **Funcionalidad:** Ayuda a identificar efectos extraordinarios que distorsionan la comparativa operativa.
+- **Tipo:** KPI
+- **Qué muestra:** Importes clasificados como otros resultados no operativos del periodo.
+- **Funcionalidad:** Detectar partidas no recurrentes o extraordinarias que afectan el resultado neto.
 
 ---
 
 ## Visual: Variación de provisiones
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Incremento o disminución de las provisiones en el periodo.
-- **Funcionalidad:** Evaluación del ajuste por riesgo y contingencias; útil para comprobar política de provisiones y su efecto en resultados.
-
----
-
-## Visual: Selector de epígrafe de cuenta de resultados
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Epígrafes disponibles en la cuenta de resultados.
-- **Funcionalidad:** Permite filtrar la vista por epígrafe contable concreto para analizar su evolución o desglose.
-
----
-
-## Visual: Variación por ejercicio y epígrafe (jerarquía de fechas)
-- **Tipo:** Gráfico combinado / matriz temporal
-- **Qué muestra:** Variación de indicadores por año y epígrafe, con posible desagregación mensual y por subcuenta.
-- **Funcionalidad:** Analiza variaciones interanuales y mensuales por epígrafe y subcuenta; sirve para diagnósticos de desviaciones presupuestarias.
+- **Tipo:** Gráfico (barra/columna)
+- **Qué muestra:** Cambio en el importe de provisiones entre periodos o por categorías.
+- **Funcionalidad:** Analizar la evolución de provisiones y su impacto en costes y pasivos.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Cambio absoluto o relativo del epígrafe entre ejercicios o periodos comparados.
-- **Lógica:** 
-  1. Agregar importe por epígrafe y periodo.
-  2. Calcular diferencia entre periodo actual y periodo de comparación (año anterior o periodo previo).
-  3. Mostrar variación absoluta y/o porcentual.
+- **Qué expresa:** Incremento o disminución de provisiones respecto al periodo anterior.
+- **Lógica:** variación = importe periodo actual − importe periodo anterior; puede desglosarse por epígrafe.
 
 ---
 
-## Visual: Activo total
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total del activo del balance en el periodo seleccionado.
-- **Funcionalidad:** Indicador de tamaño de activo, útil para ratios de estructura y análisis de inmovilizado vs circulante.
+## Visual: Selector de partida del estado de resultados
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Identificadores o líneas del estado de resultados (epígrafes de cuenta).
+- **Funcionalidad:** Filtrar el detalle del informe por la línea del estado de resultados seleccionada.
 
 ---
 
-## Visual: Resultados acumulados por mes (Resultados ejercicio acumulado)
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Resultado del ejercicio por mes y su acumulado a lo largo del año.
-- **Funcionalidad:** Permite ver la evolución del resultado y la tendencia acumulada para evaluar desempeño a lo largo del ejercicio.
+## Visual: Variación por epígrafe y año (matriz)
+- **Tipo:** Matriz / tabla cruzada
+- **Qué muestra:** Evolución y variación de epígrafes del balance/resultado por año y mes, con posibilidad de desglose por subcuenta.
+- **Funcionalidad:** Comparar epígrafes entre ejercicios y meses; identificar desviaciones significativas.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Resultado agregado mes a mes y acumulado desde inicio de ejercicio.
-- **Lógica:** 
-  1. Calcular resultado por mes.
-  2. Sumar acumuladamente desde enero hasta el mes seleccionado.
-  3. Filtrar por año seleccionado.
+- **Qué expresa:** Diferencia entre periodos para cada epígrafe y nivel de detalle.
+- **Lógica:** Para cada epígrafe y periodo: mostrar valor actual, valor anterior y variación absoluta/porcentual; aplicación de filtros de cuenta y periodo.
+
+---
+
+## Visual: Total Activo
+- **Tipo:** KPI
+- **Qué muestra:** Suma del activo del balance en el periodo seleccionado.
+- **Funcionalidad:** Control del tamaño y composición del activo; verificación de la igualdad con pasivo + patrimonio.
+
+---
+
+## Visual: Resultados del ejercicio (acumulado por mes/año)
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Resultado del ejercicio acumulado mes a mes dentro del año.
+- **Funcionalidad:** Evaluar la evolución del resultado a lo largo del ejercicio y comparar ritmos de acumulación.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Resultado acumulado progresivo dentro del ejercicio.
+- **Lógica:** suma acumulada ordenada por fecha dentro del año seleccionado.
 
 ---
 
 ## Visual: Variación EBITDA
-- **Tipo:** KPI / gráfico de barras
-- **Qué muestra:** Cambio del EBITDA en el periodo seleccionado o su evolución temporal.
-- **Funcionalidad:** Mide la variación de la eficiencia operativa antes de amortizaciones, impuestos y resultados financieros; permite comparaciones operativas.
+- **Tipo:** KPI / gráfico de variación
+- **Qué muestra:** Cambios del EBITDA entre periodos o su evolución temporal.
+- **Funcionalidad:** Medir la rentabilidad operativa antes de amortizaciones, intereses e impuestos; detectar mejoras o deterioros operativos.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Diferencia del EBITDA respecto al periodo comparativo.
+- **Lógica:** EBITDA actual − EBITDA periodo anterior; puede mostrarse como valor y porcentaje.
 
 ---
 
 ## Visual: Selector de mes
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Lista de meses.
-- **Funcionalidad:** Filtra visualizaciones temporales por mes concreto o por rango de meses.
+- **Qué muestra:** Meses del calendario para filtrar por periodo mensual.
+- **Funcionalidad:** Permitir análisis con enfoque mensual o comparar meses concretos.
 
 ---
 
 ## Visual: Activo corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total del activo corriente en el periodo seleccionado.
-- **Funcionalidad:** Evaluación de liquidez y ciclo operativo corto; se utiliza en indicadores de capital circulante.
+- **Tipo:** KPI
+- **Qué muestra:** Importe del activo corriente del balance.
+- **Funcionalidad:** Monitorizar liquidez a corto plazo y componentes circulantes del activo.
 
 ---
 
 ## Visual: Otros gastos de explotación
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Partidas clasificadas como otros gastos de explotación.
-- **Funcionalidad:** Permite identificar costes operativos no recurrentes o de soporte no ligados a ventas directas.
+- **Tipo:** KPI
+- **Qué muestra:** Importes clasificados como otros gastos operativos del periodo.
+- **Funcionalidad:** Control y análisis de costes operativos no core.
 
 ---
 
-## Visual: Flujo de caja (CashFlow)
-- **Tipo:** KPI / serie temporal
-- **Qué muestra:** Flujo de caja del periodo (no necesariamente acumulado).
-- **Funcionalidad:** Ver la capacidad de generación de efectivo en el periodo y su comparación con meses anteriores.
+## Visual: Cash Flow (total)
+- **Tipo:** KPI
+- **Qué muestra:** Flujo de caja agregado en el periodo seleccionado.
+- **Funcionalidad:** Indicador rápido de la capacidad de generación de efectivo.
 
 ---
 
 ## Visual: Compras
-- **Tipo:** KPI / tarjeta
+- **Tipo:** KPI
 - **Qué muestra:** Importe total de compras en el periodo.
-- **Funcionalidad:** Seguimiento de coste de aprovisionamiento y control de gasto de compras.
+- **Funcionalidad:** Seguimiento del consumo de compras para análisis de coste de ventas y eficiencia en aprovisionamiento.
 
 ---
 
 ## Visual: Ventas
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total de ventas en el periodo.
-- **Funcionalidad:** Indicador principal de actividad comercial; se usa para calcular márgenes y comparativas temporales.
+- **Tipo:** KPI
+- **Qué muestra:** Volumen de ventas registradas en el periodo.
+- **Funcionalidad:** Indicador básico de rendimiento comercial y base para márgenes.
 
 ---
 
 ## Visual: Selector de cliente
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Clientes disponibles.
-- **Funcionalidad:** Filtra las visualizaciones por cliente para analizar venta, cobros y posición individual.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de clientes para segmentación del análisis.
+- **Funcionalidad:** Filtrar métricas financieras y operativas por cliente.
 
 ---
 
 ## Visual: Activo no corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total del activo no corriente (inmovilizado) en el periodo.
-- **Funcionalidad:** Señala la inversión en activos a largo plazo y su peso en la estructura patrimonial.
+- **Tipo:** KPI
+- **Qué muestra:** Valor de activos no corrientes (inmovilizado).
+- **Funcionalidad:** Control de inversión en activos fijos y su comparación con amortizaciones.
 
 ---
 
-## Visual: Tesorería disponible
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Disponible en tesorería (cash y equivalentes) en el periodo.
-- **Funcionalidad:** Indicador de liquidez inmediata para la toma de decisiones financieras.
+## Visual: Tesorería
+- **Tipo:** KPI
+- **Qué muestra:** Disponibilidades líquidas o tesorería inmediata.
+- **Funcionalidad:** Medir liquidez inmediata y capacidad de pago a corto plazo.
 
 ---
 
 ## Visual: Margen neto
-- **Tipo:** KPI / tarjeta / serie temporal
-- **Qué muestra:** Margen neto del periodo y/o su evolución acumulada.
-- **Funcionalidad:** Mide la rentabilidad final sobre ventas; útil para comparativa con objetivos y para seguimiento estratégico.
-### Cálculo o lógica de la medida
-- **Qué expresa:** Porcentaje o importe que queda como beneficio neto tras todos los costes e impuestos.
-- **Lógica:** 
-  1. Calcular resultado neto del periodo.
-  2. Dividir por ventas del mismo periodo para obtener porcentaje.
-  3. Opcionalmente presentar acumulado desde inicio de ejercicio.
+- **Tipo:** KPI
+- **Qué muestra:** Margen neto (resultado neto sobre ventas) del periodo.
+- **Funcionalidad:** Evaluar rentabilidad final tras todos los costes e impuestos.
 
 ---
 
 ## Visual: Resultado del ejercicio
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado neto final del ejercicio en el periodo seleccionado.
-- **Funcionalidad:** Indicador de rentabilidad global; sirve como referencia en comparativas interanuales.
+- **Tipo:** KPI
+- **Qué muestra:** Resultado neto final del periodo (beneficio o pérdida).
+- **Funcionalidad:** Indicador principal de performance económico-financiera.
 
 ---
 
 ## Visual: Existencias
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor de las existencias en el periodo.
-- **Funcionalidad:** Control de inventario y su impacto en capital circulante; importante para análisis de rotación de stock.
+- **Tipo:** KPI
+- **Qué muestra:** Valor de existencias/stock en balance.
+- **Funcionalidad:** Control del nivel de inventario y su impacto en capital circulante.
 
 ---
 
-## Visual: Ventas acumuladas (Ventas NPG2 acumulado)
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Ventas por mes y su acumulado en el ejercicio (versión NPG2).
-- **Funcionalidad:** Permite monitorizar el cumplimiento de objetivos de ventas y la evolución acumulada a lo largo del año.
+## Visual: Ventas NPG acumuladas (mes/año)
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Ventas no gestionadas por proyectos (NPG) mes a mes y su acumulado en el ejercicio.
+- **Funcionalidad:** Monitorizar el ritmo de ventas no asociadas a proyectos y su progresión acumulada.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Ventas acumuladas desde inicio de ejercicio hasta el periodo seleccionado.
-- **Lógica:** 
-  1. Sumar ventas mensuales hasta el mes seleccionado.
-  2. Mantener consistencia en la definición NPG2 (ventas netas/ajustadas según política interna).
+- **Qué expresa:** Ventas NPG y la suma acumulada dentro del ejercicio.
+- **Lógica:** valor mensual y acumulado = suma progresiva por fecha dentro del ejercicio.
 
 ---
 
 ## Visual: Selector de empleado
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Empleados.
-- **Funcionalidad:** Filtra datos relacionados con gastos de personal u otros indicadores por empleado.
+- **Qué muestra:** Lista de empleados para filtrar costes o imputaciones por personas.
+- **Funcionalidad:** Segmentar gastos de personal y otros datos relacionados por empleado.
 
 ---
 
 ## Visual: Deudas a corto plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de deudas a corto plazo (pasivo circulante).
-- **Funcionalidad:** Evaluación de obligaciones a corto plazo y presión sobre tesorería.
+- **Tipo:** KPI
+- **Qué muestra:** Importe de deudas con vencimiento a corto plazo.
+- **Funcionalidad:** Evaluar pasivo corriente y riesgo de liquidez a corto plazo.
 
 ---
 
 ## Visual: Compras NPG
-- **Tipo:** KPI / tarjeta / serie
-- **Qué muestra:** Compras ajustadas según la definición NPG.
-- **Funcionalidad:** Seguimiento del consumo de proveedores ajustado por criterios internos de contabilización.
+- **Tipo:** KPI
+- **Qué muestra:** Compras clasificadas como NPG (no por proyecto) en el periodo.
+- **Funcionalidad:** Analizar consumos no imputados a proyectos y su impacto en margen.
 
 ---
 
-## Visual: Proveedores
-- **Tipo:** Selector (slicer) / tabla
-- **Qué muestra:** Lista de proveedores o detalle por proveedor.
-- **Funcionalidad:** Filtrado por proveedor para analizar compras, vencimientos y saldos.
+## Visual: Selector de proveedores
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** Lista de proveedores para filtrar operaciones de compra y cuentas a pagar.
+- **Funcionalidad:** Analizar deuda y compras por proveedor.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Empresas o entidades del grupo consolidadas.
-- **Funcionalidad:** Cambia el contexto del informe a la empresa seleccionada para análisis por entidad.
+- **Qué muestra:** Empresas/conjuntos legales disponibles en el modelo.
+- **Funcionalidad:** Cambiar el alcance del análisis al nivel de empresa o grupo.
 
 ---
 
 ## Visual: Resultado de explotación
-- **Tipo:** KPI / tarjeta
+- **Tipo:** KPI
 - **Qué muestra:** Resultado operativo antes de resultados financieros e impuestos.
-- **Funcionalidad:** Medida de rentabilidad operativa y eficiencia del negocio principal.
+- **Funcionalidad:** Medir la capacidad de generación de resultado desde la actividad principal.
 
 ---
 
 ## Visual: Pasivo no corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de pasivos a largo plazo.
-- **Funcionalidad:** Evalúa endeudamiento a largo plazo y estructura financiera estable.
+- **Tipo:** KPI
+- **Qué muestra:** Deudas y obligaciones a largo plazo.
+- **Funcionalidad:** Evaluar la estructura de financiación a largo plazo y su vencimiento.
 
 ---
 
 ## Visual: Gastos financieros
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Coste financiero del periodo (intereses y otros gastos financieros).
-- **Funcionalidad:** Permite evaluar coste de la deuda y su impacto en la rentabilidad neta.
+- **Tipo:** KPI
+- **Qué muestra:** Coste financiero por intereses y similares del periodo.
+- **Funcionalidad:** Medir carga financiera que reduce el resultado antes de impuestos.
 
 ---
 
 ## Visual: Disponible (liquidez inmediata)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe disponible en cuentas liquidas.
-- **Funcionalidad:** Medida de liquidez inmediata para operaciones diarias.
+- **Tipo:** KPI
+- **Qué muestra:** Fondos disponibles en caja/bancos.
+- **Funcionalidad:** Evaluación rápida de la posición de liquidez inmediata.
 
 ---
 
-## Visual: Margen neto y acumulado por mes
-- **Tipo:** Gráfico combinado (margen por mes y acumulado)
-- **Qué muestra:** Margen neto desglosado por mes y su acumulado anual.
-- **Funcionalidad:** Analizar evolución del margen mensual y comprobar tendencia acumulada.
+## Visual: Margen neto y acumulado (mes/año)
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Margen neto por mes y su acumulado en el ejercicio.
+- **Funcionalidad:** Observar la evolución de la rentabilidad neta y su tendencia acumulada.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Margen neto por mes y suma acumulada desde inicio de ejercicio.
-- **Lógica:** 
-  1. Calcular margen neto mensual (resultado neto / ventas).
-  2. Acumular mensualmente para la serie acumulada.
+- **Qué expresa:** Margen neto periodo y marginal acumulado.
+- **Lógica:** cálculo de margen = resultado neto / ventas; acumulado = suma progresiva del resultado neto (o del margen ponderado) por fecha.
+
+---
+
+## Visual: Margen neto acumulado (alternativo)
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Versión alternativa del margen neto acumulado por mes y año.
+- **Funcionalidad:** Comparativa de distintos cálculos o segmentos del margen neto.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Margen neto acumulado dentro del ejercicio.
+- **Lógica:** suma acumulada por fecha; puede aplicar filtros distintos según segmentación.
 
 ---
 
 ## Visual: Ingresos de explotación
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Ingresos relacionados con la actividad principal.
-- **Funcionalidad:** Indicador de la capacidad de generar ingresos por la operativa principal.
+- **Tipo:** KPI
+- **Qué muestra:** Ingresos procedentes de la actividad operativa principal.
+- **Funcionalidad:** Base para cálculo de márgenes operativos y análisis de ventas por actividad.
 
 ---
 
 ## Visual: Selector de ejercicio
 - **Tipo:** Selector (slicer)
-- **Qué muestra:** Ejercicios disponibles.
-- **Funcionalidad:** Filtra la página por ejercicio contable (año fiscal).
+- **Qué muestra:** Ejercicios contables disponibles (etiqueta de ejercicio).
+- **Funcionalidad:** Cambiar rápidamente la vista entre ejercicios fiscales.
 
 ---
 
-## Visual: Margen bruto y acumulado por mes
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Margen bruto mensual y su acumulado en el ejercicio.
-- **Funcionalidad:** Monitorizar rentabilidad comercial básica antes de gastos operativos.
-### Cálculo o lógica de la medida
-- **Qué expresa:** Diferencia entre ventas y coste de ventas por periodo y su acumulado.
-- **Lógica:** 
-  1. Calcular margen bruto mensual.
-  2. Calcular acumulado desde inicio de ejercicio.
-
----
-
-## Visual: Selector de centro de coste
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Centros de coste disponibles.
-- **Funcionalidad:** Filtra análisis por centro de coste para distribuir gastos y responsabilidades.
-
----
-
-## Visual: Selector de balance (IdBalance)
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Versiones o identificadores del balance.
-- **Funcionalidad:** Permite seleccionar diferentes balances configurados (por ejemplo, consolidado o por entidad).
-
----
-
-## Visual: Flujo de caja acumulado por mes
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Flujo de caja acumulado a lo largo del ejercicio por mes.
-- **Funcionalidad:** Visualiza acumulación de liquidez y permite anticipar necesidades de tesorería.
-### Cálculo o lógica de la medida
-- **Qué expresa:** Suma acumulada del flujo de caja desde inicio de ejercicio.
-- **Lógica:** 
-  1. Sumar flujo mensual hasta el mes seleccionado.
-  2. Reflejar tendencia acumulada.
-
----
-
-## Visual: Resultado antes de impuestos
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado antes de impuestos en el periodo seleccionado.
-- **Funcionalidad:** Indicador de rentabilidad antes de cargas fiscales; útil para planificación fiscal.
-
----
-
-## Visual: Ventas NPG
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Ventas según definición NPG (posible ajuste interno).
-- **Funcionalidad:** Seguimiento de ventas ajustadas por políticas contables internas.
-
----
-
-## Visual: Deudas a largo plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de deudas a largo plazo.
-- **Funcionalidad:** Valoración del apalancamiento a largo plazo y planificación financiera.
-
----
-
-## Visual: Ventas NPG2 y acumulado
-- **Tipo:** Gráfico de líneas / área
-- **Qué muestra:** Ventas NPG2 por mes y su acumulado anual.
-- **Funcionalidad:** Permite comparar versiones de ventas ajustadas y su evolución acumulada.
-### Cálculo o lógica de la medida
-- **Qué expresa:** Ventas NPG2 por periodo y acumulado desde inicio de ejercicio.
-- **Lógica:** 
-  1. Calcular ventas NPG2 mensuales.
-  2. Sumar acumuladamente.
-
----
-
-## Visual: Clientes (consolidado)
-- **Tipo:** Selector (slicer) / tabla
-- **Qué muestra:** Lista o detalle por cliente en el contexto del informe financiero.
-- **Funcionalidad:** Filtrar por cliente para análisis de ventas, cobros y margen por cliente.
-
----
-
-## Visual: Selector de trimestre
-- **Tipo:** Selector (slicer)
-- **Qué muestra:** Trimestres del calendario fiscal.
-- **Funcionalidad:** Filtra análisis por trimestre para comparativas periódicas.
-
----
-
-## Visual: Resultado de operaciones continuadas
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado atribuible a operaciones continuadas (excluye resultados discontinuados).
-- **Funcionalidad:** Mide la rentabilidad recurrente del negocio principal.
-
----
-
-## Visual: Gastos de personal
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de gastos de personal en el periodo.
-- **Funcionalidad:** Seguimiento de coste laboral como componente fijo de la estructura de costes.
-
----
-
-## Visual: Resultados (ejercicio y acumulado)
-- **Tipo:** Gráfico combinado / línea y acumulado
-- **Qué muestra:** Resultados del ejercicio por mes y su acumulado.
-- **Funcionalidad:** Comparativa entre resultado mensual y su tendencia acumulada para control de objetivos.
-
----
-
-## Visual: Pasivo corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total del pasivo corriente.
-- **Funcionalidad:** Indica obligaciones a corto plazo y necesidades de financiación.
-
----
-
-## Visual: Ingresos financieros
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Ingresos financieros del periodo (rendimientos, intereses cobrados, etc.).
-- **Funcionalidad:** Contrasta con gastos financieros para computar resultado financiero neto.
-
----
-
-## Visual: Balance de situación (IdBalance)
-- **Tipo:** Tabla / informe
-- **Qué muestra:** Estructura del balance de situación según la configuración seleccionada.
-- **Funcionalidad:** Permite inspeccionar activos y pasivos por epígrafe
+## Visual: Margen bruto y acumulado (mes/año)
+- **Tipo:** Gráfico (serie temporal)
+- **Qué muestra:** Margen bruto por mes y su acumulado en el ejercicio seleccionado.
+- **Funcionalidad:** Analizar rentabilidad sobre ventas antes de gastos operativos.
+### Cálculo o lógica de la

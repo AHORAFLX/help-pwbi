@@ -1,129 +1,108 @@
----
-
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Permite filtrar el informe por *año calendario*.
-- **Funcionalidad:** Cambia el contexto temporal de todas las visualizaciones del informe para centrarlas en el año seleccionado. Se utiliza para comparar periodos o aislar datos de un año concreto.
+- **Qué muestra:** Lista de años del calendario fiscal/operativo disponibles en los datos.
+- **Funcionalidad:** Filtra todas las visualizaciones de la página por el año seleccionado, permitiendo comparar periodos anuales o aislar un año concreto para el análisis de proyectos y recursos.
 
 ---
 
 ## Visual: Selector de empleado
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *empleados* disponibles para filtrado.
-- **Funcionalidad:** Permite filtrar el resto de visualizaciones por uno o varios empleados para ver su actividad, horas y contribución a proyectos.
+- **Qué muestra:** Lista de empleados disponibles para el análisis.
+- **Funcionalidad:** Permite filtrar las visualizaciones por uno o varios empleados para analizar su actividad, horas trabajadas y métricas económicas asociadas a los proyectos en los que participan.
 
 ---
 
 ## Visual: Selector de cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *clientes* vinculados a los proyectos.
-- **Funcionalidad:** Filtra el informe para mostrar únicamente la información relacionada con los proyectos de los clientes seleccionados.
+- **Qué muestra:** Lista de clientes vinculados a los proyectos.
+- **Funcionalidad:** Filtra la página por cliente, facilitando el análisis de la carga de trabajo, facturación y rentabilidad por cliente.
 
 ---
 
 ## Visual: Selector de proyecto
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Descripciones de *proyectos* para selección.
-- **Funcionalidad:** Permite centrar el análisis en proyectos concretos; afecta a tablas y gráficos de horas, costes y facturación.
+- **Qué muestra:** Descripciones de proyectos activos o históricos.
+- **Funcionalidad:** Permite centrar el análisis en uno o varios proyectos para revisar asignaciones de personal, horas y resultados económicos por proyecto.
 
 ---
 
-## Visual: Conteo de asignaciones por empleado (gráfico o tarjeta)
-- **Tipo:** gráfico / KPI
-- **Qué muestra:** Número de *asignaciones o registros de proyecto* asociados a cada empleado.
-- **Funcionalidad:** Identifica la carga de proyectos por empleado; útil para detectar empleados con mayor número de partes o asignaciones activas.
+## Visual: Tabla resumen por empleado (Ingresos, Costes y Rentabilidad)
+- **Tipo:** tabla / matriz
+- **Qué muestra:** Para cada empleado, muestra las agregaciones económicas relacionadas con la Mano de Obra: *Ingreso por Mano de Obra (facturación)*, *Gasto por Mano de Obra (coste)* y *Rentabilidad de Mano de Obra*.
+- **Funcionalidad:** Permite comparar la contribución económica de cada empleado; identificar empleados que generan mayor facturación o margen y detectar desviaciones de coste.
 
-### Cálculo o lógica de la medida
-- **Qué expresa:** Cuenta de asignaciones de proyecto por empleado.
+### Cálculo o lógica de las medidas
+- **Qué expresa:** Valores agregados por empleado sobre las líneas de proyecto.
 - **Lógica:**
-  1. Agrupa los registros de proyecto por empleado.
-  2. Calcula el número de registros (asignaciones/partes) por empleado.
-  3. Aplica los filtros de la página (año, proyecto, cliente, etc.) para reflejar el contexto seleccionado.
+  1. *Ingreso por Mano de Obra*: suma de los importes facturados asociados a las horas/partes imputadas al empleado.
+  2. *Gasto por Mano de Obra*: suma de los costes imputados a las mismas líneas (salarios, coste hora, etc.).
+  3. *Rentabilidad de Mano de Obra*: diferencia entre ingreso y gasto (Ingreso − Gasto), expresada en importe absoluto o porcentaje según la configuración visual.
+  4. Agregación a nivel de empleado: se agrupan las líneas de proyecto por empleado para calcular las sumas anteriores.
 
 ---
 
-## Visual: Selector de mes (nombre de mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Nombres de *meses* (enero, febrero, ...).
-- **Funcionalidad:** Filtra las visualizaciones por mes natural para análisis estacional o revisión mensual de horas y facturación.
+## Visual: Selector de mes (nombre)
+- **Tipo:** selector / eje temporal
+- **Qué muestra:** Nombres de los meses (enero, febrero, ...).
+- **Funcionalidad:** Filtra o actúa como eje temporal para analizar la distribución mensual de horas, facturación y rentabilidad. Se utiliza para ver tendencias intra-anuales.
 
 ---
 
 ## Visual: Selector de tipo de proyecto
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Tipologías de *proyecto* (por ejemplo: mantenimiento, desarrollo, consultoría).
-- **Funcionalidad:** Permite segmentar el análisis por tipología para comparar rendimiento y recursos entre tipos de proyecto.
+- **Qué muestra:** Tipos o categorías de proyecto (por ejemplo: mantenimiento, desarrollo, consultoría).
+- **Funcionalidad:** Filtra la análisis por categoría de proyecto, útil para comparar rendimiento y esfuerzo entre tipos de servicio o líneas de negocio.
 
 ---
 
-## Visual: Selector de empresa
+## Visual: Selector de empresa / entidad
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas vinculadas a los proyectos (entidad legal o cliente interno).
-- **Funcionalidad:** Filtra el informe por empresa para análisis por entidad o unidad de negocio.
+- **Qué muestra:** Lista de empresas o entidades (si el modelo gestiona varias empresas/centros).
+- **Funcionalidad:** Permite segmentar el análisis por empresa o entidad legal, útil en entornos multi-empresa para aislar resultados por unidad.
 
 ---
 
 ## Visual: Horas trabajadas por tipo de hora
-- **Tipo:** gráfico (barras o columnas)
-- **Qué muestra:** Suma de *horas trabajadas* agrupadas por *tipo de hora* (p. ej. facturable, no facturable, horas extra).
-- **Funcionalidad:** Permite comparar la distribución de tiempo por tipología de hora y detectar dónde se consumen más recursos temporales. El visual tiene al menos un filtro aplicado que puede ser, por ejemplo, año o proyecto, para contextualizar la comparación.
+- **Tipo:** gráfico (columnas apiladas o barras)
+- **Qué muestra:** Distribución de las horas trabajadas agrupadas por *tipo de hora* (por ejemplo: horas facturables, no facturables, extraordinarias).
+- **Funcionalidad:** Permite comparar el peso relativo de cada tipo de hora en el total de horas trabajadas; identificar sobrecarga de horas no facturables o detectar excesos de horas extraordinarias.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total horas trabajadas por tipo de hora en el contexto seleccionado.
+- **Qué expresa:** Total de horas trabajadas por tipo de hora.
 - **Lógica:**
-  1. Filtra los registros por los slicers activos (año, empleado, proyecto, etc.).
-  2. Agrupa por tipo de hora.
-  3. Suma las horas trabajadas en cada grupo.
+  1. Se suman las horas registradas en las líneas de proyecto por cada categoría de tipo de hora.
+  2. El gráfico apila o separa las categorías para mostrar la composición del total de horas en el periodo filtrado.
+  3. Posible segmentación por empleado/proyecto si se aplican filtros adicionales en la página.
 
 ---
 
-## Visual: Tabla resumen por empleado (lista con totales)
-- **Tipo:** tabla / matriz
-- **Qué muestra:** Por *empleado* muestra el total de asignaciones, horas trabajadas, facturación de mano de obra, coste de mano de obra y rentabilidad asociada.
-- **Funcionalidad:** Sirve como visión de alto nivel por recurso para evaluar productividad (horas), generación de ingresos (facturación) y márgenes (rentabilidad) por empleado.
+## Visual: Tabla detallada de líneas de proyecto por empleado
+- **Tipo:** tabla / matriz detallada
+- **Qué muestra:** Línea a línea la información operativa y económica asociada a las imputaciones de proyecto por empleado. Incluye datos como proyecto, parte y línea de parte, fecha de la imputación, tipo de hora, horas, cliente, planta/centro, importe facturado de Mano de Obra, gasto de Mano de Obra, rentabilidad de Mano de Obra y horas trabajadas.
+- **Funcionalidad:** Proporciona el nivel más granular para auditoría y análisis: permite revisar cada imputación, trazar discrepancias, validar facturación o coste por línea, y analizar la trazabilidad temporal y por proyecto de la actividad de los empleados.
 
-### Cálculo o lógica de las medidas clave
-- **Qué expresa:** Indicadores agregados por empleado: número de asignaciones, horas totales, facturación, coste y rentabilidad.
+### Cálculo o lógica de las medidas
+- **Qué expresa:** Valores desagregados por línea de parte/proyecto.
 - **Lógica:**
-  1. Para cada empleado se agregan los registros en el periodo/filtros activos.
-  2. Se calculan:
-     - Conteo de asignaciones.
-     - Suma de horas trabajadas.
-     - Suma de importes facturados de mano de obra.
-     - Suma de costes de mano de obra.
-     - Cálculo de rentabilidad como diferencia o margen entre facturado y coste (expresado como importe o porcentaje).
-  3. Presentación ordenable para identificar empleados con mayor/menor desempeño.
+  1. Cada fila representa una línea de imputación (parte) asociada a un proyecto y a un empleado.
+  2. *Horas trabajadas*: suma por línea según la duración registrada.
+  3. *Facturación de Mano de Obra*: importe facturado asociado a la línea (tarifa × horas o importe directo).
+  4. *Gasto de Mano de Obra*: coste imputado a la línea (coste hora × horas u otro criterio de coste).
+  5. *Rentabilidad de Mano de Obra*: diferencia entre facturación y gasto en la propia línea.
+  6. Agrupaciones y totales se calculan al nivel de empleado, proyecto o cliente según la vista/matriz configurada.
 
 ---
 
-## Visual: Tabla detallada de líneas de parte / actividad
-- **Tipo:** tabla detallada
-- **Qué muestra:** Registros de detalle por línea de parte o actividad, incluyendo:
-  - Empleado responsable.
-  - Identificador de proyecto y descripción del proyecto.
-  - Identificador de parte y de línea de parte.
-  - Descripción de la línea de parte.
-  - Fecha de la línea.
-  - Tipo de hora y hora asociada.
-  - Cliente y planta (ubicación).
-  - Importes por mano de obra: *facturado*, *coste* y *rentabilidad*.
-  - Horas trabajadas por línea.
-- **Funcionalidad:** Proporciona el nivel de detalle operativo necesario para auditoría de partes, conciliación de horas y análisis de rentabilidad a nivel de línea. Permite ordenar y filtrar por cualquier columna para investigar desviaciones o revisar imputaciones concretas.
+## Visual: Conteo de asignaciones por empleado (resumen de actividad)
+- **Tipo:** indicador / tabla resumida
+- **Qué muestra:** Número de asignaciones o registros asociados a cada empleado dentro del conjunto de datos mostrado.
+- **Funcionalidad:** Indica el volumen de actividad o la carga operativa por empleado (número de partes o líneas asignadas), ayudando a identificar empleados con mayor número de imputaciones.
 
-### Cálculo o lógica de las medidas clave
-- **Qué expresa:** Valores operativos por línea de actividad: horas, importes y márgenes.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Volumen de registros/partes imputadas por empleado.
 - **Lógica:**
-  1. Muestra cada registro de parte dentro del contexto de filtros de página.
-  2. Calcula por línea:
-     - Horas imputadas.
-     - Importe facturado de mano de obra.
-     - Importe coste de mano de obra.
-     - Rentabilidad de la línea (facturado menos coste, o margen porcentual).
-  3. Permite agregar por empleado, proyecto o cliente para obtener totales en otros visuales.
+  1. Se contabiliza el número de líneas de imputación asociadas a cada empleado en el periodo filtrado.
+  2. Si se requiere que el indicador represente empleados distintos, se utiliza un conteo distinto de empleados; si representa asignaciones, se utiliza el conteo de filas.
+  3. Las agregaciones respetan los filtros de año, mes, proyecto, cliente y tipo de hora aplicados en la página.
 
 ---
-
-## Notas sobre uso global de la página
-- Los *slicers* (Año, Mes, Empleado, Cliente, Proyecto, Tipo de proyecto, Empresa, Tipo de hora) combinan su efecto para definir el contexto analítico del resto de visualizaciones.
-- Los gráficos resumen y las tablas detalladas están diseñados para usarse de forma complementaria: los KPIs y gráficos detectan tendencias y outliers; la tabla detallada permite la verificación y auditoría de registros individuales.
-- Los indicadores financieros mostrados (facturación, coste y rentabilidad de mano de obra) se deben interpretar siempre en el contexto temporal y de proyecto seleccionados por los filtros de la página.

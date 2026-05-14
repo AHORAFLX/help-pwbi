@@ -1,156 +1,190 @@
-### Resumen
-Esta página presenta el seguimiento de oportunidades gestionadas desde el CRM y su impacto en clientes y ventas. Agrupa indicadores de importe ganado, evolución temporal (mes/año/YTD), estado y tipo de oportunidad, y métricas de clientes activos y crecimiento. Los elementos permiten analizar rendimiento por cliente, empresa, periodo y probabilidad de cierre.
+## Visual: Clientes — Importe ganado por cliente
+- **Tipo:** tabla / gráfico de barras (lista por cliente)
+- **Qué muestra:** Importe total de oportunidades ganadas por cada cliente.
+- **Funcionalidad:** Permite identificar los clientes con mayor facturación procedente del CRM. Al seleccionar un cliente actúa como filtro en el resto de la página para profundizar en sus operaciones ganadas.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Suma del importe asociado a oportunidades con resultado “ganada”.
+- **Lógica:** 
+  1. Filtrar oportunidades con estado = Ganada.  
+  2. Sumar el importe de las oportunidades resultantes.  
+  3. Agrupar por cliente para mostrar el importe por cliente.
 
 ---
 
-## Visual: Importes ganados por cliente
-- **Tipo:** gráfico (tabla/matriz)
-- **Qué muestra:** *Listado de clientes* con el **importe total ganado** atribuido a cada cliente desde el CRM.
-- **Funcionalidad:** Permite identificar los clientes con mayor importe ganado. Seleccionar una fila filtra el resto de visualizaciones (interacciones cruzadas) para centrar el análisis en ese cliente.
+## Visual: Evolución mensual de operaciones ganadas
+- **Tipo:** gráfico de columnas o líneas
+- **Qué muestra:** Número de operaciones ganadas por mes (eje X = mes, eje Y = nº de operaciones).
+- **Funcionalidad:** Permite analizar la estacionalidad y la tendencia mensual de cierres ganados. Los filtros aplicados (2 filtros presentes) permiten segmentar por dimensiones adicionales (por ejemplo, año y/o equipo).
 
----
-
-## Visual: Operaciones ganadas por mes
-- **Tipo:** gráfico (columna/serie temporal)
-- **Qué muestra:** Número de **operaciones ganadas** desglosadas por *mes (nombre)* a lo largo del periodo seleccionado.
-- **Funcionalidad:** Facilita analizar la estacionalidad y detectar meses con picos o caídas en cierres. Puede usarse junto a filtros de año y YTD para comparar periodos.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Recuento de operaciones cerradas como ganadas en cada mes.
+- **Lógica:** 
+  1. Filtrar oportunidades con estado = Ganada.  
+  2. Agrupar por mes del calendario.  
+  3. Contar las oportunidades por mes (excluyendo identificadores nulos).
 
 ---
 
 ## Visual: Selector de empresa
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de **empresas** para filtrar el resto de visualizaciones por empresa.
-- **Funcionalidad:** Al seleccionar una o varias empresas, todas las métricas y gráficas del informe se actualizan para mostrar sólo los datos correspondientes a esas empresas.
+- **Tipo:** selector / filtro (lista)
+- **Qué muestra:** Listado de empresas disponibles para filtrar el informe.
+- **Funcionalidad:** Actúa como filtro global por empresa; al seleccionar una o varias empresas se actualizan las demás visualizaciones de la página para trabajar sobre el subconjunto seleccionado.
 
 ---
 
-## Visual: Comparativa importe ganado — Año anterior vs Año actual
-- **Tipo:** KPI (comparativo)
-- **Qué muestra:** **Importe ganado** del año actual frente al importe ganado del **año anterior**, mostrando la diferencia o variación.
-- **Funcionalidad:** Evaluar la evolución interanual del importe ganado. Sirve para medir crecimiento o contracción anual y para fijar objetivos de seguimiento.
+## Visual: Comparativa anual — Importe ganado año actual vs año anterior
+- **Tipo:** KPI múltiple / gráfico comparativo
+- **Qué muestra:** Importe ganado en el año actual y en el año anterior, mostrando la comparación entre ambos periodos.
+- **Funcionalidad:** Permite evaluar la evolución interanual de ingresos ganados desde el CRM y detectar variaciones de desempeño entre años.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Variación del importe ganado entre el año actual y el año anterior.
-- **Lógica:**
-  1. Sumar importes de oportunidades marcadas como ganadas para el año en curso.
-  2. Sumar importes de oportunidades ganadas para el año anterior.
-  3. Calcular la diferencia absoluta y el porcentaje de variación respecto al año anterior.
+- **Qué expresa:** Suma del importe ganado en el año seleccionado y en el año inmediatamente anterior.
+- **Lógica:** 
+  1. Filtrar oportunidades con estado = Ganada.  
+  2. Aplicar filtro de año para obtener importe del año actual.  
+  3. Aplicar filtro año-1 para obtener importe del año anterior.  
+  4. Presentar ambos totales y calcular variación porcentual si procede.
 
 ---
 
-## Visual: Filtro Year-to-date (YTD)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estado de filtro *Year-to-date* para aplicar acumulados desde el inicio del año hasta la fecha actual.
-- **Funcionalidad:** Activar/desactivar YTD para que las métricas muestren acumulado anual hasta la fecha en curso o el periodo completo según el rango de fechas seleccionado.
+## Visual: Indicador YTD (acumulado del año hasta la fecha)
+- **Tipo:** KPI / indicador
+- **Qué muestra:** Valor acumulado desde el inicio del año hasta la fecha actual (Year To Date) para la métrica aplicable (por ejemplo, importe ganado).
+- **Funcionalidad:** Permite ver el progreso acumulado en el año en curso y compararlo con objetivos o con el mismo periodo de años anteriores.
 
-### Cálculo o lógica del concepto YTD
-- **Qué expresa:** Acumulado de métricas desde el 1 de enero del año seleccionado hasta la fecha final del contexto.
-- **Lógica:**
-  1. Tomar todas las fechas desde el inicio del año (1 de enero) hasta la fecha de corte.
-  2. Agregar los importes/contadores sobre ese rango temporal.
-  3. Aplicar los mismos filtros de entidad (empresa, cliente, estado) que estén activos.
-
----
-
-## Visual: Oportunidades por estado (cantidad)
-- **Tipo:** gráfico (barra)
-- **Qué muestra:** Conteo de **oportunidades** agrupadas por *estado* (ej. abierto, en negociación, ganado, perdido).
-- **Funcionalidad:** Permite ver la distribución de oportunidades según su estado y priorizar acciones operativas. Al clicar un estado, filtra el resto del informe para analizar sólo ese subconjunto.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Acumulado desde el 1 de enero hasta la fecha de corte para la métrica seleccionada.
+- **Lógica:** 
+  1. Restringir el rango de fechas desde inicio de año hasta la fecha actual.  
+  2. Agregar la métrica (por ejemplo, importe ganado) sobre ese rango.
 
 ---
 
-## Visual: Clientes activos — periodo pasado
-- **Tipo:** KPI
-- **Qué muestra:** Número de **clientes activos** en el periodo pasado (referencia al periodo previo seleccionado).
-- **Funcionalidad:** Comparar con clientes activos actuales para medir retención y churn. Puede usarse junto al indicador de crecimiento de clientes.
+## Visual: Estado de oportunidades — Conteo por estado
+- **Tipo:** gráfico de barras / pastel
+- **Qué muestra:** Número de oportunidades por estado (ej. Abierta, Ganada, Perdida, En negociación).
+- **Funcionalidad:** Permite valorar la distribución del pipeline por estado y priorizar seguimiento según volumen. Cuenta con 1 filtro aplicado para segmentación adicional.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Conteo de oportunidades no nulas por estado.
+- **Lógica:** 
+  1. Agrupar oportunidades por estado.  
+  2. Contar identificadores de oportunidad no nulos por cada estado.
 
 ---
 
-## Visual: Distribución por tipo de oportunidad
-- **Tipo:** gráfico (torta/barra)
-- **Qué muestra:** Proporción o volumen de **oportunidades** por *tipo de oportunidad* (por ejemplo: nueva venta, renovación, upsell).
-- **Funcionalidad:** Identificar qué tipos de oportunidad aportan más volumen y orientar la estrategia comercial según el mix de oportunidades.
+## Visual: Clientes activos (periodo pasado)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Número de clientes que estuvieron activos en el periodo pasado (definición operativa de “pasado” según el filtro de periodo).
+- **Funcionalidad:** Permite comparar la base de clientes activos del periodo anterior respecto al actual y analizar retención o pérdida de clientes.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Conteo de clientes con actividad registrada en el periodo anterior.
+- **Lógica:** 
+  1. Definir periodo pasado (por ejemplo, año anterior o mes anterior según contexto).  
+  2. Identificar clientes con al menos una venta u operación en ese periodo.  
+  3. Contar clientes distintos.
+
+---
+
+## Visual: Tipos de oportunidad — Distribución por tipo
+- **Tipo:** gráfico de barras / torta
+- **Qué muestra:** Distribución de oportunidades según su tipo (por ejemplo: nueva venta, renovación, ampliación).
+- **Funcionalidad:** Facilita entender qué tipos de oportunidad predominan en el pipeline y focalizar recursos comerciales según la naturaleza de las oportunidades.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de **años** disponibles en los datos del calendario para filtrar todas las métricas por año.
-- **Funcionalidad:** Cambiar el año de análisis para comparar periodos, activar comparativas interanuales y controlar el alcance temporal de YTD y demás visualizaciones.
+- **Tipo:** selector / slicer
+- **Qué muestra:** Lista de años disponibles en el calendario para filtrar el informe.
+- **Funcionalidad:** Permite alternar el análisis entre años concretos y actualizar todas las visualizaciones en consecuencia.
 
 ---
 
-## Visual: Indicador YTD (estado activado)
-- **Tipo:** KPI
-- **Qué muestra:** Indicador que refleja si el contexto actual está aplicando el filtro **YTD** y, cuando procede, el valor agregado correspondiente en modo YTD.
-- **Funcionalidad:** Proporciona retroalimentación rápida sobre si las métricas mostradas son acumulados YTD y el valor resultante (por ejemplo, importe ganado YTD).
+## Visual: Selector de cliente (lista)
+- **Tipo:** selector / lista
+- **Qué muestra:** Listado de clientes para filtrar de forma individual o múltiple.
+- **Funcionalidad:** Actúa como filtro adicional para profundizar en métricas y gráficos relativos a los clientes seleccionados.
 
 ---
 
-## Visual: Selector de cliente
-- **Tipo:** selector (slicer)
-- **Qué muestra:** listado desplegable de **clientes** para filtrar visualizaciones por cliente.
-- **Funcionalidad:** Permite seleccionar uno o varios clientes como contexto de análisis; más específico que la tabla de importes, orientado a filtrar el resto de la página.
+## Visual: Selector de mes (nombre de mes)
+- **Tipo:** selector / eje temporal
+- **Qué muestra:** Meses del año (por nombre) para uso como eje temporal o como filtro.
+- **Funcionalidad:** Permite segmentar las visualizaciones por mes calendario y facilita la lectura de tendencias mensuales.
 
 ---
 
-## Visual: Selector de mes (nombre)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** *Meses por nombre* para filtrar las visualizaciones por mes calendario.
-- **Funcionalidad:** Utilizar para aislar meses concretos y comparar rendimiento mensual. Compatible con el selector de año para análisis por mes-año.
+## Visual: Clientes activos (periodo actual)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** Número de clientes activos en el periodo actual (definición operativa de “actual” según el filtro de periodo).
+- **Funcionalidad:** Permite comparar la base de clientes activos del periodo actual con periodos anteriores y calcular variaciones.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Conteo de clientes con actividad en el periodo actual.
+- **Lógica:** 
+  1. Definir periodo actual (mes o año en curso).  
+  2. Identificar clientes con al menos una venta u operación en ese periodo.  
+  3. Contar clientes distintos.
 
 ---
 
-## Visual: Clientes activos — periodo actual
-- **Tipo:** KPI
-- **Qué muestra:** Número de **clientes activos** en el *periodo actual* seleccionado.
-- **Funcionalidad:** Medir la base activa actual y, junto con el indicador del periodo pasado, calcular crecimiento o pérdida de clientes.
+## Visual: Importe de ofertas vs importe ganado
+- **Tipo:** gráfico de columnas apiladas o barras comparativas
+- **Qué muestra:** Comparación entre importe total de ofertas registradas y el importe efectivamente ganado.
+- **Funcionalidad:** Permite visualizar la conversión económica del pipeline: cuánto de las ofertas se materializa en ingresos ganados.
 
----
-
-## Visual: Importe de oferta vs importe ganado
-- **Tipo:** gráfico (barra apilada/columna comparativa)
-- **Qué muestra:** Comparación entre **importe ofertado** y **importe efectivamente ganado**, permitiendo ver la conversión económica de ofertas a cierres.
-- **Funcionalidad:** Evaluar la tasa de conversión económica de las ofertas y detectar desviaciones entre volumen ofertado y volumen materializado.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Totales para dos categorías: importe ofertado y importe convertido en ganancia.
+- **Lógica:** 
+  1. Sumar importes de todas las ofertas registradas (estado = Oferta).  
+  2. Sumar importes de oportunidades con estado = Ganada.  
+  3. Presentar ambos valores lado a lado para comparar.
 
 ---
 
 ## Visual: Crecimiento de clientes
-- **Tipo:** KPI (o gráfico de tendencia)
-- **Qué muestra:** **Tasa o valor de crecimiento** de la base de clientes en el periodo seleccionado (puede mostrar porcentaje o variación absoluta).
-- **Funcionalidad:** Monitorizar la evolución de la cartera de clientes para medir eficacia comercial y estrategia de retención.
+- **Tipo:** KPI / gráfico de línea
+- **Qué muestra:** Evolución del número de clientes en el tiempo y la tasa de crecimiento entre periodos.
+- **Funcionalidad:** Permite medir la captación neta de clientes y evaluar el ritmo de crecimiento comercial.
 
-### Cálculo o lógica del crecimiento de clientes
-- **Qué expresa:** Incremento o decremento en número de clientes entre dos periodos comparables.
-- **Lógica:**
-  1. Contar clientes activos en el periodo actual.
-  2. Contar clientes activos en el periodo de comparación (ej. periodo anterior o año anterior).
-  3. Calcular diferencia absoluta y porcentaje respecto al periodo de comparación.
-
----
-
-## Visual: Importe ganado por tipo de oportunidad
-- **Tipo:** gráfico (barra/columna)
-- **Qué muestra:** **Importe ganado** desglosado por *tipo de oportunidad*.
-- **Funcionalidad:** Identificar qué tipos generan más facturación y orientar recursos comerciales hacia los tipos más rentables.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Variación del número de clientes entre periodos y/o tasa de crecimiento acumulada.
+- **Lógica:** 
+  1. Calcular número de clientes en periodo actual y en periodo anterior.  
+  2. Obtener diferencia absoluta y porcentaje de crecimiento.
 
 ---
 
-## Visual: Importe probable (no ganado/perdido) vs importe con probabilidad >50%
-- **Tipo:** gráfico (columna comparativa / embudo)
+## Visual: Tipo de oportunidad vs importe ganado
+- **Tipo:** gráfico de columnas (importe por tipo)
+- **Qué muestra:** Importe ganado segmentado por tipo de oportunidad.
+- **Funcionalidad:** Identifica qué tipos de oportunidad generan mayor importe ganado, ayudando a priorizar estrategias comerciales por tipo.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Suma de importe ganado por cada tipo de oportunidad.
+- **Lógica:** 
+  1. Filtrar oportunidades con estado = Ganada.  
+  2. Agrupar por tipo de oportunidad.  
+  3. Sumar importe por cada grupo.
+
+---
+
+## Visual: Importe probable de oportunidades no ganadas/perdidas y importe con probabilidad >50%
+- **Tipo:** gráfico de embudo / columnas comparativas
 - **Qué muestra:** 
-  - **Importe de oportunidades probables** que aún no están ganadas ni perdidas.
-  - **Importe de oportunidades con probabilidad de cierre mayor al 50%**, indicativo de calidad del pipeline.
-- **Funcionalidad:** Valorar la salud del pipeline: diferencia entre lo que es simplemente probabilístico y lo que tiene alta probabilidad de concretarse. Ayuda a priorizar seguimientos comerciales.
+  - Importe asociado a oportunidades que no están ganadas ni perdidas (probable pipeline).  
+  - Importe acumulado de oportunidades cuya probabilidad de cierre es superior al 50%.
+- **Funcionalidad:** Permite valorar el tamaño del pipeline potencial y la parte del mismo con alta probabilidad de convertirse en ingresos.
 
-### Cálculo o lógica del filtro de probabilidad >50%
-- **Qué expresa:** Volumen en importe de oportunidades cuya probabilidad de cierre supera el 50%, frente a las oportunidades en estado intermedio.
-- **Lógica:**
-  1. Filtrar oportunidades que no están marcadas como ganadas ni perdidas.
-  2. Acumular importe de esas oportunidades (importe probable).
-  3. Separar las oportunidades cuya *probabilidad de cierre* es mayor al 50% y sumar su importe.
-  4. Mostrar ambas series para comparar tamaño del pipeline probable y su porción de alta probabilidad.
+### Cálculo o lógica de la medida
+- **Qué expresa:** 
+  - Importe probable: suma de importes de oportunidades abiertas (ni ganadas ni perdidas).  
+  - Importe >50%: suma de importes de oportunidades con probabilidad de cierre > 50%.
+- **Lógica:** 
+  1. Filtrar oportunidades con estado distinto de Ganada y Perdida para calcular el importe probable.  
+  2. Filtrar oportunidades con probabilidad > 50% para calcular el importe de alta probabilidad.  
+  3. Sumar importes en cada caso y presentar ambos valores para análisis del pipeline ponderado.
 
 ---
-
-Nota: Las visualizaciones interactúan entre sí mediante filtros de cliente, empresa, año, mes y estado. Activar o desactivar YTD y seleccionar año/mes modifica los acumulados y comparativas presentadas en los KPIs y gráficos.

@@ -1,131 +1,121 @@
-La página "V.MAPA" muestra la distribución geográfica y los filtros clave para analizar la facturación por país, provincia, planta y cliente. Las visualizaciones permiten seleccionar contexto temporal y dimensiones comerciales para actualizar el mapa principal y tablas de detalle.
+Esta página muestra la distribución geográfica de la actividad comercial y dispone de selectores para segmentar por fecha, cliente, planta, artículo, representante y jerarquías geográficas (país, provincia). El elemento central es un mapa que representa importes facturados por ubicaciones de planta y/o provincia del cliente, acompañado de tablas y filtros que permiten analizar la facturación por dimensión.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Permite filtrar el informe por el año calendario.
-- **Funcionalidad:** Selecciona el año que se desea analizar; condiciona las medidas temporales del resto de visualizaciones (mapas, tablas y acumulados). Al cambiar el año, se actualizan los importes y el acumulado YTD.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de años del calendario para filtrar el resto de visualizaciones por año.
+- **Funcionalidad:** Permite seleccionar uno o varios años para acotar los datos temporalmente; afecta a todos los visuales de la página que dependen del periodo.
 
 ---
 
 ## Visual: Selector de cliente
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de clientes para filtrar el análisis.
-- **Funcionalidad:** Filtra todos los visuales de la página al cliente seleccionado. Permite focalizar la vista en la facturación y ubicación de un cliente concreto.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Relación de clientes disponibles para filtrar el análisis.
+- **Funcionalidad:** Filtra el mapa, tablas y métricas por cliente o conjunto de clientes seleccionados; útil para analizar la distribución geográfica y facturación por cliente.
 
 ---
 
-## Visual: Mapa de plantas y facturación
-- **Tipo:** gráfico (mapa con puntos/burbujas)
-- **Qué muestra:** Ubicación de las plantas y su volumen de facturación (tamaño/color de burbujas según importe).
-- **Funcionalidad:** Visualiza dónde se encuentran las plantas y permite identificar las plantas con mayor importe facturado. Seleccionar una planta en el mapa filtra las demás visualizaciones por esa planta.
+## Visual: Mapa de plantas (Planta y Provincia de planta)
+- **Tipo:** *mapa/visual geográfico*
+- **Qué muestra:** Ubicación de las plantas con datos asociados de provincia y país de la planta; puede combinarse con importes facturados para dimensionar símbolos o colorear áreas.
+- **Funcionalidad:** Visualiza la concentración de actividad por planta y provincia de planta; permite identificar centros productivos con mayor facturación o densidad de clientes asociados.
 
 ### Cálculo o lógica de la medida
 - **Qué expresa:** Importes facturados asociados a cada planta.
-- **Lógica:**  
-  - Suma de las facturas vinculadas a cada planta en el periodo/filtrado activo.  
-  - La visual aplica filtros de planta, provincia y país según selección; puede contemplar una versión específica de la medida que incluye un filtro para mostrar la planta "Total" cuando procede.
+- **Lógica:** Agregación de importes por ubicación de planta, respetando los filtros de cliente, periodo, artículo y otros selectores de la página. Si hay un filtro específico de "Planta Total", se utiliza para incluir/excluir totales agregados por planta.
 
 ---
 
-## Visual: Mapa por provincia de cliente (importe facturado)
-- **Tipo:** gráfico (mapa coroplético o por provincia)
-- **Qué muestra:** Distribución del importe facturado por provincia del cliente.
-- **Funcionalidad:** Permite comparar la facturación por provincias de clientes y detectar zonas con mayor/menor facturación. Al seleccionar una provincia se filtran clientes y plantas relacionados.
+## Visual: Mapa/Gráfico por provincia de cliente y facturación total
+- **Tipo:** *mapa o gráfico geográfico con métrica*
+- **Qué muestra:** Distribución de la facturación total por provincia del cliente.
+- **Funcionalidad:** Permite comparar importes facturados entre provincias de los clientes; sirve para identificar zonas con mayor volumen de ventas y priorizar acciones comerciales.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importes totales facturados desagregados por provincia de cliente.
-- **Lógica:**  
-  - Suma del importe facturado agrupado por provincia de cliente para el periodo seleccionado.  
-  - Responde a filtros de cliente, año, mes y planta aplicados en la página.
+- **Qué expresa:** Facturación total por provincia de cliente.
+- **Lógica:** Suma de importes facturados por provincia del cliente, respetando los selectores de periodo, cliente y posibles filtros adicionales.
 
 ---
 
-## Visual: Selector de mes (nombre del mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Nombres de los meses para filtrar el análisis a un mes concreto o rango mensual.
-- **Funcionalidad:** Permite analizar periodos mensuales y comparar meses dentro del año seleccionado. Afecta mapas y tablas temporales.
+## Visual: Selector de mes (Nombre del mes)
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Meses del año en formato de nombre para filtrar temporalmente la vista.
+- **Funcionalidad:** Permite filtrar por mes o comparar meses dentro del año seleccionado; afecta a los cálculos de facturación mostrados en la página.
 
 ---
 
-## Visual: Selector de provincia
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Provincias disponibles para filtrar la vista.
-- **Funcionalidad:** Filtra mapas y tablas por provincia, tanto de clientes como de plantas, facilitando análisis regionales.
+## Visual: Selector de provincia (Provincias)
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de provincias disponibles (posible uso para clientes o plantas).
+- **Funcionalidad:** Filtra visualizaciones por provincia seleccionada, útil para análisis regionales o para centrar el mapa en áreas concretas.
 
 ---
 
-## Visual: Tabla de clientes por país/provincia (facturación)
-- **Tipo:** gráfico (tabla / matriz)
-- **Qué muestra:** Listado de clientes con su país, provincia y el importe facturado asociado.
-- **Funcionalidad:** Proporciona detalle por cliente. Permite ordenar por importe y seleccionar filas para filtrar el mapa y otras visualizaciones.
+## Visual: Tabla cliente — país y facturación
+- **Tipo:** *tabla / matriz*
+- **Qué muestra:** Relación de clientes con su país y la facturación total asociada.
+- **Funcionalidad:** Proporciona una vista detallada por cliente y país para identificar aportaciones individuales a la facturación y apoyar el análisis geográfico mostrado en el mapa.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importes facturados por cliente dentro del contexto de país/provincia.
-- **Lógica:**  
-  - Suma del importe facturado por cliente considerando filtros de país, provincia, planta y periodo.  
-  - La tabla respeta los filtros seleccionados en la página (año, mes, planta, representante, etc.).
+- **Qué expresa:** Importe total facturado por cliente.
+- **Lógica:** Agregación (suma) de importes facturados a nivel de cliente, filtrada por los selectores de la página (año, mes, planta, etc.).
 
 ---
 
 ## Visual: Selector de empresa
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas disponibles dentro del modelo para filtrar el análisis.
-- **Funcionalidad:** Permite ver la facturación y la distribución geográfica filtrada por empresa.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de empresas (razones sociales o unidades legales) disponibles en el modelo.
+- **Funcionalidad:** Permite segmentar el análisis por empresa, afectando mapas, tablas y métricas para ver la distribución geográfica por entidad empresarial.
 
 ---
 
 ## Visual: Selector de artículo
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Artículos/productos para filtrar la facturación por referencia.
-- **Funcionalidad:** Focaliza el análisis en uno o varios artículos, actualizando mapas y tablas con la facturación correspondiente.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Catálogo de artículos/productos para filtrar la facturación por referencia de producto.
+- **Funcionalidad:** Facilita el análisis de la cobertura geográfica y volumen de ventas por artículo, ayudando a identificar mercados fuertes para productos concretos.
 
 ---
 
-## Visual: Mapa/agrupación por provincia de planta (facturación)
-- **Tipo:** gráfico (mapa o gráfico por provincia)
-- **Qué muestra:** Importes facturados agregados por provincia de origen de la planta.
-- **Funcionalidad:** Muestra la contribución de cada provincia de planta a la facturación total; permite comparar provincias de origen y filtrar por ellas.
+## Visual: Mapa/Gráfico por provincia de planta y facturación
+- **Tipo:** *mapa o gráfico geográfico con métrica*
+- **Qué muestra:** Facturación total agregada por provincia de planta.
+- **Funcionalidad:** Complementa el mapa de plantas mostrando la distribución de ventas desde cada provincia de planta; útil para análisis logísticos y de proximidad entre planta y cliente.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Importes facturados por provincia de planta.
-- **Lógica:**  
-  - Suma de importes facturados vinculados a las plantas ubicadas en cada provincia.  
-  - Responde a filtros de planta específica, cliente, periodo y demás selectores de la página.
+- **Qué expresa:** Facturación total asociada a la provincia de la planta.
+- **Lógica:** Suma de importes facturados vinculados a la provincia de la planta, respetando filtros de cliente, periodo y producto.
 
 ---
 
 ## Visual: Selector de planta
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Plantas disponibles para filtrar el análisis.
-- **Funcionalidad:** Filtra mapas, tablas y medidas por la planta seleccionada; esencial para aislar la actividad de una planta concreta.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de plantas (centros productivos) disponibles para filtrar el informe.
+- **Funcionalidad:** Permite seleccionar una o varias plantas para centrar el mapa y las métricas en las ubicaciones elegidas.
 
 ---
 
 ## Visual: Selector de representante
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Representantes comerciales para filtrar ventas por responsable.
-- **Funcionalidad:** Permite analizar la facturación atribuida a cada representante y cómo se distribuye geográficamente.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de representantes comerciales.
+- **Funcionalidad:** Filtra el conjunto de datos por representante para analizar la cobertura geográfica y la facturación atribuible a cada responsable comercial.
 
 ---
 
 ## Visual: Selector de país
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Países de clientes o plantas para filtrar la visualización.
-- **Funcionalidad:** Filtrado por país que actualiza mapas y tablas para concentrar el análisis geográfico nacional o internacional.
+- **Tipo:** *selector (slicer)*
+- **Qué muestra:** Lista de países (tanto de clientes como de plantas) para filtrar la visualización geográfica.
+- **Funcionalidad:** Permite limitar el mapa y las tablas a uno o varios países, facilitando análisis por mercado nacional o internacional.
 
 ---
 
-## Visual: Acumulado año (YTD)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor acumulado de la facturación desde el inicio del año hasta la fecha seleccionada (YTD).
-- **Funcionalidad:** Indica la evolución acumulada anual; se actualiza con los filtros de año, mes y resto de selectores de la página para mostrar el rendimiento parcial del año.
+## Visual: Indicador Year-to-date (YTD)
+- **Tipo:** *KPI / indicador*
+- **Qué muestra:** Valor acumulado de facturación desde el inicio del año hasta la fecha (Year-To-Date).
+- **Funcionalidad:** Mide el rendimiento acumulado en el periodo anual vigente; se actualiza según los filtros de año, mes, cliente, planta y demás selectores de la página.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Acumulado de la facturación desde el primer día del año hasta la fecha activa según el contexto.
-- **Lógica:**  
-  - Calcula la suma acumulada del importe facturado desde el inicio del año seleccionado hasta la última fecha incluida por filtros.  
-  - Respeta filtros temporales y de dimensión (cliente, planta, provincia, artículo, representante, etc.).
+- **Qué expresa:** Acumulado de facturación desde el inicio del año hasta la fecha seleccionada.
+- **Lógica:** Suma acumulada de importes facturados dentro del rango desde el 1 de enero del año filtrado hasta la fecha final del filtro temporal aplicado; respeta los demás filtros de la página (cliente, planta, artículo, etc.).
 
 ---

@@ -1,228 +1,279 @@
 ---
 
-## Visual: Selector de mes (eje mensual)
-- **Tipo:** *selector / eje temporal*
-- **Qué muestra:** Lista de meses del calendario para seleccionar el periodo por mes.
-- **Funcionalidad:** Permite filtrar todas las visualizaciones por mes seleccionado. Sirve como eje temporal en gráficos que muestran series mensuales.
+## Visual: Evolución mensual de clientes activos (año actual) por representante
+- **Tipo:** Gráfico de líneas / serie temporal.
+- **Qué muestra:** Número de clientes activos durante el año en curso, desglosado por *representante* y por *mes*.
+- **Funcionalidad:** Permite identificar la tendencia mensual de clientes activos por cada representante, comparar comportamiento entre representantes y detectar meses con alta o baja actividad.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Clientes activos en el año actual por mes.
+- **Lógica:** Conteo de clientes marcados como activos filtrado al año en curso y agrupado por mes y representante.
 
 ---
 
-## Visual: Selector de año
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Años disponibles en el calendario.
-- **Funcionalidad:** Filtra el informe por año. Es la referencia temporal para KPIs y comparativas anuales.
+## Visual: Crecimiento en número de clientes por representante
+- **Tipo:** KPI / gráfico de variación.
+- **Qué muestra:** Variación porcentual o absoluta del número de clientes de cada representante respecto al periodo anterior (habitualmente año anterior o periodo comparable).
+- **Funcionalidad:** Permite evaluar qué representantes ganan o pierden clientes y priorizar acciones comerciales en función del crecimiento.
 
----
-
-## Visual: Selector YTD (Año hasta la fecha)
-- **Tipo:** *selector / botón de contexto temporal*
-- **Qué muestra:** Indicador para activar o desactivar la vista *Year-To-Date* (acumulado hasta la fecha del año).
-- **Funcionalidad:** Cambia el contexto temporal de medidas para mostrar valores acumulados desde inicio de año hasta la fecha seleccionada.
-
----
-
-## Visual: Selector de representante
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Lista de comerciales / representantes.
-- **Funcionalidad:** Filtra todo el informe por el representante seleccionado. Es la principal dimensión para análisis por fuerza de ventas.
-
----
-
-## Visual: Tabla/listado de representantes
-- **Tipo:** *tabla / lista*
-- **Qué muestra:** Relación de representantes disponibles (sin filtro aplicado).
-- **Funcionalidad:** Permite la selección directa de uno o varios representantes como filtro para el resto de visualizaciones.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Incremento o decrecimiento del número de clientes por representante entre periodos comparables.
+- **Lógica:** (Clientes en periodo actual − Clientes en periodo anterior) / Clientes en periodo anterior; presentado como porcentaje y/o valor absoluto.
 
 ---
 
 ## Visual: Selector de planta
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Plantas de producción o centros logísticos.
-- **Funcionalidad:** Filtra los datos por centro (planta) para analizar la actividad comercial segmentada por origen de suministro.
+- **Tipo:** Selector (slicer).
+- **Qué muestra:** Lista de plantas productivas o centros (filtro por planta).
+- **Funcionalidad:** Filtra el resto de visualizaciones del informe por la planta seleccionada, útil para segmentar ventas y actividad por centro.
+
+---
+
+## Visual: Evolución mensual de unidades vendidas (año actual) por representante
+- **Tipo:** Gráfico de columnas o de líneas.
+- **Qué muestra:** Cantidad de unidades vendidas durante el año en curso, por mes y por representante.
+- **Funcionalidad:** Analiza la estacionalidad y la contribución mensual de cada representante al volumen de ventas.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Unidades vendidas en el año actual por mes y representante.
+- **Lógica:** Suma de cantidades vendidas filtrada al año actual, agrupada por mes y representante.
+
+---
+
+## Visual: Crecimiento en número de pedidos por representante
+- **Tipo:** KPI / gráfico de variación.
+- **Qué muestra:** Cambio en el número de pedidos gestionados por cada representante respecto a un periodo anterior.
+- **Funcionalidad:** Detecta representantes con incremento o descenso en la actividad de pedidos para priorizar seguimiento operativo o comercial.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Evolución del número de pedidos por representante entre periodos.
+- **Lógica:** (Pedidos en periodo actual − Pedidos en periodo anterior) / Pedidos en periodo anterior, presentado en % y/o valor absoluto.
+
+---
+
+## Visual: Media de clientes por representante (periodo seleccionado)
+- **Tipo:** KPI / tarjeta o indicador.
+- **Qué muestra:** Número medio de clientes asociados por representante en el periodo seleccionado.
+- **Funcionalidad:** Indicador de cobertura de cartera por representante; útil para detectar desequilibrios en asignación de clientes.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de clientes por representante en el contexto del filtro aplicado.
+- **Lógica:** Total de clientes activos en el periodo / número de representantes considerados.
+
+---
+
+## Visual: Pedidos facturados por representante (rank)
+- **Tipo:** Tabla o gráfico de barras.
+- **Qué muestra:** Número de pedidos facturados desglosado por representante, con posibilidad de ordenar y filtrar.
+- **Funcionalidad:** Ranking operativo que permite identificar representantes con mayor actividad de facturación y detectar outliers o necesidades de soporte.
+
+---
+
+## Visual: Cantidad media por representante
+- **Tipo:** KPI / gráfico de barras.
+- **Qué muestra:** Media de unidades por representante (por pedido o por cliente según contexto del dato).
+- **Funcionalidad:** Evalúa eficiencia en volumen medio gestionado por cada representante y compara desempeño entre ellos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de unidades gestionadas por representante.
+- **Lógica:** Suma de unidades vendidas a un representante / número de pedidos o clientes que le corresponden (según definición de la métrica).
+
+---
+
+## Visual: Facturación total
+- **Tipo:** KPI / tarjeta.
+- **Qué muestra:** Importe total facturado en el periodo o contexto seleccionado.
+- **Funcionalidad:** Indicador principal de rendimiento comercial; sirve como referencia para comparar con objetivos y con periodos anteriores.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Importe facturado acumulado en el contexto de selección temporal y filtros.
+- **Lógica:** Suma de importe neto de facturas aplicando filtros de fecha y dimensiones seleccionadas (representante, planta, empresa, etc.).
+
+---
+
+## Visual: Cantidad (año actual) por representante (ranking)
+- **Tipo:** Gráfico de barras.
+- **Qué muestra:** Volumen de unidades vendidas durante el año en curso por representante.
+- **Funcionalidad:** Ranking anual por representantes que facilita la comparación rápida del aporte en unidades a lo largo del año.
+
+---
+
+## Visual: Media de cantidad por representante (año anterior) — KPI
+- **Tipo:** KPI.
+- **Qué muestra:** Media de unidades por representante en el año anterior (valor de referencia).
+- **Funcionalidad:** Valor de comparación para medir desviaciones respecto al año actual.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Media histórica de unidades por representante en el año anterior.
+- **Lógica:** Suma de unidades del año anterior / número de representantes en ese año.
+
+---
+
+## Visual: Media de facturación por representante (año anterior) — KPI
+- **Tipo:** KPI.
+- **Qué muestra:** Facturación media por representante correspondiente al año anterior.
+- **Funcionalidad:** Referencia para comparar la facturación media actual y evaluar evolución de cartera y eficiencia.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de facturación por representante en el año anterior.
+- **Lógica:** Suma de facturación del año anterior / número de representantes activos en ese periodo.
 
 ---
 
 ## Visual: Selector de provincia
-- **Tipo:** *selector / slicer geográfico*
-- **Qué muestra:** Provincias donde existen clientes o ventas.
-- **Funcionalidad:** Permite segmentar el análisis por área geográfica y combinarlo con el representante para ver cobertura territorial.
+- **Tipo:** Selector (slicer).
+- **Qué muestra:** Lista de provincias para filtrar los datos geográficamente.
+- **Funcionalidad:** Segmenta visualizaciones por provincia para análisis territorial de ventas y clientes.
 
 ---
 
-## Visual: Selector de empresa
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Empresas asociadas al modelo (entidades o unidades de negocio).
-- **Funcionalidad:** Filtra el informe por empresa para análisis multiempresa.
-
----
-
-## Visual: Selector de cliente
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Clientes individuales.
-- **Funcionalidad:** Permite filtrar el informe para analizar métricas a nivel de cliente concreto.
-
----
-
-## Visual: Selector de tipo de factura
-- **Tipo:** *selector / slicer*
-- **Qué muestra:** Categorías de factura (por ejemplo: factura normal, abono, proforma).
-- **Funcionalidad:** Filtra ventas según el tipo de documento, útil para separar facturación efectiva de otros documentos.
-
----
-
-## Visual: Importe facturado (KPI principal)
-- **Tipo:** *KPI*
-- **Qué muestra:** Importe total facturado en el contexto de filtros activos (periodo, representante, etc.).
-- **Funcionalidad:** Indicador principal para evaluar volumen económico. Sirve como referencia en comparativas temporales y de representante.
+## Visual: Selector de mes (selector temporal)
+- **Tipo:** Selector (slicer) / eje de tiempo.
+- **Qué muestra:** Meses del año para filtrar las visualizaciones por mes específico.
+- **Funcionalidad:** Permite analizar periodos mensuales concretos o comparar meses entre años.
 
 ---
 
 ## Visual: Facturación año actual por representante
-- **Tipo:** *gráfico de barras agrupadas*
-- **Qué muestra:** Facturación acumulada del año actual desglosada por representante.
-- **Funcionalidad:** Permite comparar el rendimiento de los comerciales en términos de facturación durante el año en curso. Al seleccionar una barra se filtran las demás visualizaciones por ese representante.
-- **Interacción:** Visual afectado por 1 filtro (contexto del informe).
+- **Tipo:** Gráfico de barras / tabla.
+- **Qué muestra:** Suma de facturación en el año en curso por representante.
+- **Funcionalidad:** Evaluación del rendimiento económico anual de cada representante y priorización de seguimiento comercial.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Facturación acumulada en el año actual para cada representante.
+- **Lógica:** Suma de importe facturado filtrado al año actual, agrupada por representante.
 
 ---
 
-## Visual: Evolución mensual de facturación por representante
-- **Tipo:** *gráfico de líneas con series por representante*
-- **Qué muestra:** Serie temporal mensual de la facturación del año actual desglosada por representante.
-- **Funcionalidad:** Muestra tendencias mensuales y estacionalidad por representante. Facilita detectar picos y caídas a lo largo del año.
-
----
-
-## Visual: Cantidad vendida (unidades) año actual por representante
-- **Tipo:** *gráfico de barras*
-- **Qué muestra:** Cantidad total de unidades vendidas en el año actual por representante.
-- **Funcionalidad:** Complementa la facturación mostrando volumen físico vendido por comercial. Ayuda a identificar diferencias entre volumen y valor.
-
----
-
-## Visual: Evolución mensual de cantidad vendida por representante
-- **Tipo:** *gráfico de líneas*
-- **Qué muestra:** Serie mensual de unidades vendidas en el año actual, desglosada por representante.
-- **Funcionalidad:** Permite analizar la evolución de volumen por mes y evaluar el impacto de campañas o acciones comerciales.
-
----
-
-## Visual: Número de pedidos facturados por representante
-- **Tipo:** *gráfico de barras / tabla*
-- **Qué muestra:** Conteo de pedidos facturados por cada representante.
-- **Funcionalidad:** Indica la actividad operativa de cada representante en términos de pedidos. Útil para medir productividad y carga de trabajo.
-- **Interacción:** Visual afectado por 1 filtro (contexto del informe).
-
----
-
-## Visual: Evolución mensual del número de pedidos por representante
-- **Tipo:** *gráfico de líneas*
-- **Qué muestra:** Serie mensual con el número de pedidos facturados por representante.
-- **Funcionalidad:** Permite detectar variaciones en la frecuencia de pedidos y relacionarlas con acciones comerciales o estacionalidad.
-
----
-
-## Visual: Clientes activos por representante (actual)
-- **Tipo:** *gráfico de barras / KPI compuesto*
-- **Qué muestra:** Número de clientes activos asignados a cada representante en el periodo actual.
-- **Funcionalidad:** Mide la base de clientes habitual por comercial. Se usa para evaluar cobertura y crecimiento de cartera.
-- **Interacción:** Visual afectado por 1 filtro (contexto del informe).
-
----
-
-## Visual: Clientes activos por mes y representante
-- **Tipo:** *gráfico de líneas o área*
-- **Qué muestra:** Evolución mensual del número de clientes activos por representante en el año en curso.
-- **Funcionalidad:** Permite ver la dinámica de activación/retención de clientes por representante a lo largo del tiempo.
-
----
-
-## Visual: Crecimiento de clientes por representante
-- **Tipo:** *gráfico de barras o KPI con variación*
-- **Qué muestra:** Variación (absoluta o porcentual) del número de clientes por representante respecto al periodo anterior.
-- **Funcionalidad:** Identifica qué comerciales han aumentado o reducido su cartera de clientes.
-
----
-
-## Visual: Crecimiento de unidades por representante
-- **Tipo:** *gráfico de barras o KPI con indicador de tendencia*
-- **Qué muestra:** Cambio en las unidades vendidas por representante respecto al periodo anterior.
-- **Funcionalidad:** Usado para evaluar ascensos/descensos en volumen por comercial y detectar drivers de negocio.
-
----
-
-## Visual: Crecimiento de pedidos por representante
-- **Tipo:** *gráfico de barras / KPI*
-- **Qué muestra:** Variación en el número de pedidos por representante respecto al periodo comparado.
-- **Funcionalidad:** Indica evolución operativa por representante y evidencia cambios en frecuencia de compra.
-
----
-
-## Visual: Crecimiento general por representante
-- **Tipo:** *gráfico combinado / KPI global*
-- **Qué muestra:** Indicador consolidado de crecimiento de la actividad del representante (puede combinar facturación, pedidos o clientes).
-- **Funcionalidad:** Permite una visión resumida del desempeño relativo de cada representante en términos de crecimiento.
-
----
-
-## Visual: Media de clientes por representante (actual)
-- **Tipo:** *KPI / tarjeta*
-- **Qué muestra:** Promedio de clientes activos por representante en el periodo actual.
-- **Funcionalidad:** Indicador de densidad de cartera por comercial para comparar cobertura entre la fuerza de ventas.
-
----
-
-## Visual: Media de clientes por representante (periodo anterior)
-- **Tipo:** *KPI / tarjeta comparativa*
-- **Qué muestra:** Promedio de clientes por representante en el periodo anterior.
-- **Funcionalidad:** Permite comparar la media actual con la pasada para evaluar la evolución de la base de clientes.
-
----
-
-## Visual: Media de pedidos por representante (actual)
-- **Tipo:** *KPI*
-- **Qué muestra:** Promedio de pedidos por representante en el periodo actual.
-- **Funcionalidad:** Indicador de actividad comercial promedio por representante.
-
----
-
-## Visual: Media de pedidos por representante (año pasado)
-- **Tipo:** *KPI*
-- **Qué muestra:** Promedio de pedidos por representante durante el año anterior.
-- **Funcionalidad:** Sirve para comparativa interanual y análisis de tendencias en frecuencia de pedido.
-
----
-
-## Visual: Media de cantidad por representante (actual)
-- **Tipo:** *KPI*
-- **Qué muestra:** Media de unidades vendidas por representante en el periodo actual.
-- **Funcionalidad:** Complementa la media de facturación para entender si variaciones en ingresos se deben a precio o volumen.
-
----
-
-## Visual: Media de cantidad por representante (año anterior)
-- **Tipo:** *KPI comparativa*
-- **Qué muestra:** Media de unidades por representante en el año anterior.
-- **Funcionalidad:** Punto de referencia histórico para evaluar la evolución en volumen por comercial.
-
----
-
-## Visual: Media de facturación por representante (actual)
-- **Tipo:** *KPI*
-- **Qué muestra:** Media de facturación por representante en el periodo actual.
-- **Funcionalidad:** Permite comparar la contribución económica promedio de cada representante.
-
----
-
-## Visual: Media de facturación por representante (año anterior)
-- **Tipo:** *KPI comparativa*
-- **Qué muestra:** Media de facturación por representante en el año anterior.
-- **Funcionalidad:** Facilita comparaciones interanuales para evaluar si el ticket medio por representante ha crecido o disminuido.
+## Visual: Selector de empresa
+- **Tipo:** Selector (slicer).
+- **Qué muestra:** Lista de empresas (entidades comerciales) para filtrar los datos.
+- **Funcionalidad:** Permite alternar el análisis por empresa filial o cliente corporativo.
 
 ---
 
 ## Visual: Distribución por tipo de factura
-- **Tipo:** *gráfico de sectores o barras apiladas*
-- **Qué muestra:** Porcentaje o importe de ventas por cada tipo de factura.
-- **Funcionalidad:** Permite ver la composición de las facturas emitidas (por ejemplo: normales vs abonos) y su impacto en la facturación total.
+- **Tipo:** Gráfico de pastel o barras.
+- **Qué muestra:** Porcentaje o importe de facturación desglosado por tipo de factura (por ejemplo: contado, crédito, rectificativa).
+- **Funcionalidad:** Identifica la composición de la facturación por tipo documental y el peso relativo de cada tipo en el negocio.
+
+---
+
+## Visual: Evolución mensual de facturación por representante
+- **Tipo:** Gráfico de líneas apiladas o múltiples series.
+- **Qué muestra:** Facturación mensual distribuida por representante a lo largo del periodo seleccionado.
+- **Funcionalidad:** Permite ver estacionalidad y comparar la contribución mensual de cada representante a la facturación total.
+
+---
+
+## Visual: Crecimiento de facturación por representante
+- **Tipo:** KPI / gráfico de variación.
+- **Qué muestra:** Variación porcentual o absoluta de la facturación de cada representante respecto a un periodo anterior.
+- **Funcionalidad:** Mide la evolución comercial de cada representante y ayuda a identificar mejoras o retrocesos en ventas.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Incremento o decrecimiento de facturación por representante entre periodos comparables.
+- **Lógica:** (Facturación periodo actual − Facturación periodo anterior) / Facturación periodo anterior, presentado en porcentaje y/o valor absoluto.
+
+---
+
+## Visual: Media de clientes por representante en periodo pasado
+- **Tipo:** KPI / tarjeta.
+- **Qué muestra:** Promedio de clientes por representante en el periodo histórico inmediato anterior (por ejemplo, año pasado).
+- **Funcionalidad:** Referencia histórica para comparar gestión de cartera entre periodos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Media histórica de clientes por representante en el periodo pasado.
+- **Lógica:** Total de clientes activos en el periodo pasado / número de representantes en ese periodo.
+
+---
+
+## Visual: Media de pedidos por representante
+- **Tipo:** KPI / gráfico.
+- **Qué muestra:** Promedio de pedidos gestionados por cada representante en el periodo seleccionado.
+- **Funcionalidad:** Indicador operativo para evaluar la carga media de pedidos por representante y dimensionar recursos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de pedidos por representante.
+- **Lógica:** Total de pedidos en el periodo / número de representantes (o por representante si se muestra detalle).
+
+---
+
+## Visual: Selector / tabla de clientes
+- **Tipo:** Tabla / selector.
+- **Qué muestra:** Listado de clientes con posibilidad de selección para filtrar el resto del informe.
+- **Funcionalidad:** Facilita segmentar el análisis a clientes concretos y explorar ventas o pedidos por cliente.
+
+---
+
+## Visual: Evolución mensual de pedidos facturados por representante
+- **Tipo:** Gráfico de líneas.
+- **Qué muestra:** Número de pedidos facturados por mes y por representante.
+- **Funcionalidad:** Permite analizar tendencias de actividad por representante y detectar picos o caídas en gestión de pedidos.
+
+---
+
+## Visual: Selector de representante
+- **Tipo:** Selector (slicer).
+- **Qué muestra:** Lista de representantes comerciales para filtrar el informe por persona.
+- **Funcionalidad:** Permite enfocar el análisis en un representante concreto o comparar varios seleccionados.
+
+---
+
+## Visual: Media de pedidos por representante (año pasado)
+- **Tipo:** KPI.
+- **Qué muestra:** Promedio de pedidos por representante correspondiente al año pasado.
+- **Funcionalidad:** Punto de referencia para comparar la actividad actual frente al año anterior.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de pedidos por representante en el año pasado.
+- **Lógica:** Total de pedidos del año pasado / número de representantes activos en ese año.
+
+---
+
+## Visual: Media de facturación por representante
+- **Tipo:** KPI / gráfico.
+- **Qué muestra:** Facturación media atribuida a cada representante en el periodo seleccionado.
+- **Funcionalidad:** Indicador de productividad económica por representante, útil para establecer comparativas y objetivos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Promedio de facturación por representante.
+- **Lógica:** Facturación total en el periodo / número de representantes considerados.
+
+---
+
+## Visual: Crecimiento de clientes por representante
+- **Tipo:** KPI / gráfico de variación.
+- **Qué muestra:** Variación en el número de clientes por representante entre periodos (por ejemplo, YoY).
+- **Funcionalidad:** Valor para entender expansión o contracción de cartera por representante y priorizar acciones comerciales.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Cambio porcentual/absoluto en clientes por representante entre periodos.
+- **Lógica:** (Clientes periodo actual − Clientes periodo anterior) / Clientes periodo anterior.
+
+---
+
+## Visual: Selector de año
+- **Tipo:** Selector (slicer).
+- **Qué muestra:** Años disponibles en el modelo para filtrar análisis temporal.
+- **Funcionalidad:** Cambia el contexto temporal de todas las visualizaciones al año seleccionado.
+
+---
+
+## Visual: Clientes activos por representante (instantáneo)
+- **Tipo:** Tabla o tarjeta por representante.
+- **Qué muestra:** Número de clientes activos por representante en el contexto de filtros aplicados.
+- **Funcionalidad:** Permite ver la distribución actual de clientes activos entre representantes y detectar cargas desiguales.
+
+---
+
+## Visual: YTD (Año hasta la fecha)
+- **Tipo:** Selector / indicador temporal (YTD).
+- **Qué muestra:** Marco temporal de acumulado "Year To Date" aplicado a las medidas (acumulado desde inicio de año hasta la fecha seleccionada).
+- **Funcionalidad:** Activa o indica que las medidas presentadas están calculadas como acumulado YTD, útil para comparar rendimiento acumulado frente a periodos completos.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Acumulado desde el inicio del año hasta la fecha de corte.
+- **Lógica:** Suma acumulada de la métrica (facturación, pedidos, unidades, etc.) desde 1 de enero hasta la fecha seleccionada dentro del mismo año.
 
 ---

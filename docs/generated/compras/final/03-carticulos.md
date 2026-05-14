@@ -1,167 +1,215 @@
-## Visual: Listado de artículos por proveedor
-- **Tipo:** gráfico (tabla/matriz)
-- **Qué muestra:** Relación entre proveedores y artículos, permitiendo ver qué proveedor está asociado a cada artículo y metadatos clave del artículo (como código y fecha de última compra).
-- **Funcionalidad:** Navegar y localizar artículos por proveedor; sirve como base para filtrar el resto de visualizaciones por proveedor o por artículo seleccionado.
+## Visual: Relación artículo – proveedor (tabla/matriz)
+
+- **Tipo:** gráfico (tabla/matriz)  
+- **Qué muestra:** Listado de artículos con su proveedor asignado y métricas de compra asociadas (fechas de última compra, indicador de compra en el último año y cantidades compradas en periodos relevantes).  
+- **Funcionalidad:** Permite identificar qué proveedor suministra cada artículo, revisar la actividad de compras por artículo y detectar artículos sin compras recientes. Sirve para filtrar y seleccionar artículos o proveedores y para priorizar acciones de abastecimiento.
+
+### Cálculo o lógica de las columnas clave
+- **Qué expresa:**
+  - *Fecha de última compra:* la última fecha en la que se registró una compra del artículo.  
+  - *Comprado en el último año:* indicador booleano que muestra si hubo al menos una compra en los últimos 12 meses.  
+  - *Cantidades compradas (periodos):* sumatorio de unidades compradas en los distintos periodos mostrados (p. ej. año actual, año anterior, acumulados).
+- **Lógica:**
+  1. La fecha de última compra se obtiene tomando la máxima fecha de movimiento de compra por artículo.  
+  2. El indicador de comprado en el último año evalúa si existe al menos una línea de compra con fecha >= fecha actual - 12 meses.  
+  3. Las cantidades son sumatorios de unidades en el periodo filtrado por el calendario seleccionado (por ejemplo, año actual o rangos personalizados).
 
 ---
 
-## Visual: Filtro — Estado de la compra (cabecera)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados posibles de la orden de compra en su cabecera (por ejemplo: pendiente, recepcionada, anulada).
-- **Funcionalidad:** Permite acotar el análisis a compras con un determinado estado a nivel de cabecera, afectando tablas y cálculos de compras del informe.
+## Visual: Filtro estado de pedidos (cabecera)
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Estados de cabecera de pedido (p. ej. abierto, recibido, cancelado).  
+- **Funcionalidad:** Filtra todas las visualizaciones de la página según el estado de los pedidos a nivel de cabecera para analizar únicamente pedidos en el estado de interés.
 
 ---
 
-## Visual: Filtro — Año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Años disponibles en el calendario fiscal/temporal del modelo.
-- **Funcionalidad:** Cambia el periodo temporal para todas las visualizaciones de la página; permite comparar años o seleccionar un año concreto para análisis.
+## Visual: Selector de año
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Años disponibles en el calendario del modelo.  
+- **Funcionalidad:** Permite alternar el contexto temporal de las métricas de la página (año concreto, comparaciones año a año, etc.). Afecta a cálculos de facturación, compras y promedios.
 
 ---
 
-## Visual: Filtro — Empresa
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Empresa o razón social seleccionable dentro del grupo o dataset.
-- **Funcionalidad:** Limita los datos a la empresa escogida, útil en entornos multiempresa para aislar compras, stock y facturación por entidad.
+## Visual: Selector de empresa
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Empresas o unidades legales presentes en el modelo.  
+- **Funcionalidad:** Filtra la información de la página por la empresa seleccionada, útil para entornos multiempresa o multientidad.
 
 ---
 
-## Visual: Análisis ABC por artículo (facturación acumulada)
-- **Tipo:** gráfico
-- **Qué muestra:** Clasificación acumulada de facturación por artículo, mostrando el porcentaje acumulado de facturación y la clasificación ABC resultante.
-- **Funcionalidad:** Identificar artículos estratégicos (A/B/C) según su contribución acumulada a la facturación; prioritizar gestión de compras y stock en artículos "A".
+## Visual: Rendimiento acumulado y clasificación por artículo
+
+- **Tipo:** gráfico (tabla/matriz con métricas)  
+- **Qué muestra:** Para cada artículo, la facturación acumulada (ventas), la contribución porcentual acumulada y la clasificación ABC basada en compras.  
+- **Funcionalidad:** Identifica los artículos más relevantes por facturación y su clasificación ABC para priorizar gestión de inventario y compras.
+
+### Cálculo o lógica de las medidas relacionadas
+- **Qué expresa:**
+  - *Facturación acumulada:* importe total facturado por el artículo en el periodo seleccionado.  
+  - *Contribución porcentual acumulada:* porcentaje que representa la facturación del artículo respecto al total y su acumulado ordenado descendente.  
+  - *Clasificación ABC compras:* agrupación de artículos en categorías A/B/C según su impacto en importe o unidades compradas.
+- **Lógica:**
+  1. Calcular la facturación por artículo en el periodo filtrado.  
+  2. Ordenar artículos por facturación descendente y calcular la contribución acumulada porcentual.  
+  3. Asignar categorías A/B/C según tramos de acumulado (por ejemplo, A = primeros ~70% de impacto, B = siguiente ~20%, C = resto), aplicable sobre importe de compras o unidades.
+
+---
+
+## Visual: Catálogo de artículos con familias, stock y compras
+
+- **Tipo:** gráfico (tabla/matriz)  
+- **Qué muestra:** Ficha ampliada por artículo con niveles de familia (nivel 1 y 2), si se ha comprado en el último año, fecha de última compra, cantidades compradas en distintos periodos, clave de almacén, stock actual y marca.  
+- **Funcionalidad:** Proporciona una vista operativa del artículo para decisiones de compra y logística: revisar stock por almacén, histórico de compras por familia o marca y preparar reposiciones.
+
+### Cálculo o lógica de columnas operativas
+- **Qué expresa:**
+  - *Stock por almacén:* cantidad disponible del artículo en el almacén indicado.  
+  - *Compra en periodos:* sumatorio de unidades compradas en periodos relevantes (actual, anterior, acumulados).  
+- **Lógica:**
+  1. El stock por almacén se calcula como la suma de existencias registradas para la combinación artículo–almacén.  
+  2. Las cantidades de compra por periodo se agregan sobre las líneas de compra filtradas por rango de fechas del calendario.  
+  3. La pertenencia a familia y marca se toma de la jerarquía maestra de artículos para permitir segmentaciones.
+
+---
+
+## Visual: Media de importe de compra por artículo (año anterior)
+
+- **Tipo:** KPI  
+- **Qué muestra:** Media del importe de compra por artículo correspondiente al año anterior.  
+- **Funcionalidad:** Indica el coste medio histórico por artículo para detectar variaciones de precio respecto al periodo actual y valorar negociaciones con proveedores.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** El porcentaje acumulado de facturación por artículo y la asignación a la categoría A/B/C.
-- **Lógica:** 
-  1. Ordenar artículos por facturación descendente.
-  2. Calcular facturación acumulada sobre el total.
-  3. Derivar el porcentaje acumulado y asignar categorías según umbrales predefinidos (por ejemplo: A = top 70%, B = siguiente 20%, C = restante 10%).
+- **Qué expresa:** Promedio del importe de las compras por unidad o por línea del artículo en el año anterior.  
+- **Lógica:**
+  1. Agregar el importe total de compras del artículo en el año anterior.  
+  2. Dividir por la métrica de referencia (p. ej. unidades compradas o número de facturas) según la definición deseada; normalmente importe total / unidades totales = precio medio ponderado.
 
 ---
 
-## Visual: Detalle de artículo — familias, compras y stock
-- **Tipo:** gráfico (tabla/matriz)
-- **Qué muestra:** Información por artículo incluyendo familia a dos niveles, cantidad comprada en periodos comparativos, fecha de última compra, ubicación de almacén, stock actual y marca.
-- **Funcionalidad:** Proporciona una vista operativa del artículo para decisiones de reposición, análisis de consumo por familia y control de inventario por almacén.
+## Visual: Selector de artículo
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Lista de nombres de artículos disponibles en el catálogo.  
+- **Funcionalidad:** Filtra la página para centrar el análisis en un artículo concreto o en un grupo de artículos seleccionados.
 
 ---
 
-## Visual: Media de importe de compra por artículo — año anterior
-- **Tipo:** KPI
-- **Qué muestra:** Media del importe facturado por artículo en el año anterior.
-- **Funcionalidad:** Permite comparar el coste medio histórico por artículo frente al año actual para detectar variaciones en precio o mix de compra.
+## Visual: Media de importe de compra por artículo (año actual)
+
+- **Tipo:** KPI  
+- **Qué muestra:** Media del importe de compra por artículo correspondiente al año en curso.  
+- **Funcionalidad:** Permite comparar el coste medio actual con el histórico y detectar desviaciones o tendencias de precio.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** El valor medio pagado por artículo en compras realizadas durante el año anterior.
-- **Lógica:** 
-  1. Filtrar las líneas de compra al año anterior.
-  2. Sumar importes de compra por artículo.
-  3. Dividir por el número de registros o por unidades (según la definición del negocio) para obtener la media.
+- **Qué expresa:** Precio medio de compra del artículo en el periodo actual.  
+- **Lógica:**
+  1. Sumar el importe de compras del artículo en el periodo actual.  
+  2. Dividir por las unidades totales compradas en el mismo periodo para obtener un precio medio ponderado.
 
 ---
 
-## Visual: Selector de artículo (nombre)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista desplegable de artículos por su nombre descriptivo.
-- **Funcionalidad:** Elegir uno o varios artículos para filtrar el resto de las visualizaciones y focalizar el análisis.
+## Visual: Indicador acumulado año a fecha (YTD)
 
----
-
-## Visual: Media de importe de compra por artículo — año actual
-- **Tipo:** KPI
-- **Qué muestra:** Media del importe facturado por artículo en el año en curso.
-- **Funcionalidad:** Comparar con la media del año anterior para monitorizar variaciones de coste por artículo y evaluar tendencias de precios.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** El valor medio pagado por artículo en compras del año actual.
-- **Lógica:** 
-  1. Filtrar las líneas de compra al año en curso.
-  2. Sumar importes de compra por artículo.
-  3. Dividir por el denominador aplicable (registros o unidades) para obtener la media.
-
----
-
-## Visual: Toggle — Periodo acumulado (YTD)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estado de acumulado hasta la fecha (YTD) para activar/desactivar cálculos acumulados del año.
-- **Funcionalidad:** Cambiar entre valores acumulados hasta la fecha y valores por periodo concreto; afecta métricas acumuladas de facturación y compras.
+- **Tipo:** selector / indicador (slicer o KPI contextual)  
+- **Qué muestra:** Contexto o flag que activa el cálculo acumulado año a fecha sobre las métricas temporales.  
+- **Funcionalidad:** Permite alternar entre ver valores totales del periodo seleccionado o acumulados desde inicio de año hasta la fecha seleccionada (YTD), afectando a ventas, compras y promedios.
 
 ---
 
 ## Visual: Selector de mes (nombre)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Meses del año por nombre (ej. Enero, Febrero).
-- **Funcionalidad:** Filtrar el análisis por mes para ver tendencias mensuales o comparar meses concretos.
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Nombres de los meses disponibles en el calendario.  
+- **Funcionalidad:** Filtra la información por mes natural, útil para análisis estacional o comparaciones mensuales.
 
 ---
 
-## Visual: Selector — Almacén
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de almacenes disponibles.
-- **Funcionalidad:** Restringe las métricas de stock y movimientos de artículo al almacén seleccionado, útil para gestionar inventarios por ubicación.
+## Visual: Selector de almacén
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Almacenes físicos o ubicaciones logísticas del modelo.  
+- **Funcionalidad:** Filtra stock, movimientos y compras por almacén para análisis por ubicación y toma de decisiones sobre reposición.
 
 ---
 
-## Visual: Filtro — Estado de la línea de compra
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Estados aplicables a las líneas de compra (por ejemplo: recibida, pendiente, anulada).
-- **Funcionalidad:** Permite analizar datos a nivel de línea (diferente del estado de cabecera), útil para controles operativos y seguimiento de entregas parciales.
+## Visual: Filtro estado de línea de compra
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Estados a nivel de línea de compra (p. ej. pendiente, en tránsito, recibida, anulada).  
+- **Funcionalidad:** Permite aislar líneas con estados específicos y analizar situaciones operativas o discrepancias de recepción.
 
 ---
 
-## Visual: Media de unidades compradas por artículo — año anterior
-- **Tipo:** KPI
-- **Qué muestra:** Promedio de unidades compradas por artículo durante el año anterior.
-- **Funcionalidad:** Evaluar consumo histórico en unidades y detectar cambios en volumen de pedido respecto al año actual.
+## Visual: Media de unidades compradas por artículo (año anterior)
+
+- **Tipo:** KPI  
+- **Qué muestra:** Promedio de unidades adquiridas por evento de compra para cada artículo en el año anterior.  
+- **Funcionalidad:** Ayuda a evaluar el tamaño medio de pedido por artículo y detectar cambios en cantidad solicitada respecto a periodos previos.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** La media de unidades adquiridas por artículo en el periodo del año anterior.
-- **Lógica:** 
-  1. Filtrar las compras al año anterior.
-  2. Sumar unidades compradas por artículo.
-  3. Dividir por el número de pedidos o por una unidad definitoria para obtener la media.
+- **Qué expresa:** Número medio de unidades compradas por compra o por línea en el período anterior.  
+- **Lógica:**
+  1. Sumar unidades compradas del artículo en el año anterior.  
+  2. Dividir por el número de eventos de compra relevantes (facturas o líneas) para obtener la media.
 
 ---
 
-## Visual: Filtro — Proveedor
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de proveedores.
-- **Funcionalidad:** Filtra todas las visualizaciones por proveedor seleccionado, permitiendo análisis por suministrador.
+## Visual: Selector de proveedor
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Lista de proveedores.  
+- **Funcionalidad:** Filtra datos de compras y artículos por proveedor para analizar rendimiento, histórico y negociación con cada proveedor.
 
 ---
 
-## Visual: Filtro — Empleado
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Empleados implicados en el proceso (responsables de compras, comerciales, etc.).
-- **Funcionalidad:** Permite segmentar datos por responsable para análisis de rendimiento o control interno.
+## Visual: Selector de empleado
+
+- **Tipo:** selector (slicer)  
+- **Qué muestra:** Empleados implicados en procesos de compra/venta (p. ej. compradores, responsables).  
+- **Funcionalidad:** Filtra por responsable para medir rendimiento por persona o equipo, y analizar decisiones de compra asignadas.
 
 ---
 
-## Visual: Facturación por artículo — año actual (compras)
-- **Tipo:** gráfico
-- **Qué muestra:** Importe facturado relacionado con compras por artículo durante el año actual.
-- **Funcionalidad:** Comparar la contribución de cada artículo a la facturación de compras en el periodo actual; identificar artículos con mayor impacto en gasto.
+## Visual: Facturación de compras año actual por artículo (gráfico)
+
+- **Tipo:** gráfico (barra o columna)  
+- **Qué muestra:** Importe facturado en compras durante el año actual por artículo.  
+- **Funcionalidad:** Visualiza qué artículos concentran mayor gasto en compras durante el año en curso, útil para priorizar renegociaciones o control presupuestario.
+
+### Cálculo o lógica de la métrica
+- **Qué expresa:** Suma del importe facturado en compras por artículo dentro del año actual.  
+- **Lógica:**
+  1. Filtrar líneas de compra por el año en curso.  
+  2. Agregar el importe facturado por artículo en ese periodo.
 
 ---
 
-## Visual: Media de unidades compradas por artículo — año actual
-- **Tipo:** KPI
-- **Qué muestra:** Promedio de unidades compradas por artículo en el año en curso.
-- **Funcionalidad:** Monitorizar el volumen medio de compra actual y compararlo con periodos anteriores para detectar variaciones de demanda.
+## Visual: Media de unidades compras por artículo (año actual)
+
+- **Tipo:** KPI  
+- **Qué muestra:** Promedio de unidades compradas por evento de compra para cada artículo en el año actual.  
+- **Funcionalidad:** Facilita la comparación del tamaño de pedido actual frente al histórico y la detección de cambios en política de compras.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** La media de unidades adquiridas por artículo en el año actual.
-- **Lógica:** 
-  1. Filtrar las compras al año en curso.
-  2. Sumar unidades por artículo.
-  3. Normalizar dividiendo por el número de pedidos o por la unidad de análisis establecida.
+- **Qué expresa:** Número medio de unidades adquiridas por compra o línea en el periodo actual.  
+- **Lógica:**
+  1. Sumar unidades compradas en el año actual.  
+  2. Dividir por el número de eventos de compra contabilizados en ese periodo.
 
 ---
 
-## Visual: Unidades compradas actuales por artículo
-- **Tipo:** gráfico
-- **Qué muestra:** Cantidad de unidades compradas en el periodo actual por artículo.
-- **Funcionalidad:** Visualizar volumen de compra por artículo en el periodo actual para ajustar reposiciones y planificar inventario.
+## Visual: Unidades compradas año actual por artículo (gráfico)
+
+- **Tipo:** gráfico (barra/columna o tabla)  
+- **Qué muestra:** Volumen de unidades compradas por artículo en el año actual.  
+- **Funcionalidad:** Permite identificar artículos con mayor consumo de unidades en el periodo, apoyar planificación de stock y negociación de volumen con proveedores.
+
+### Cálculo o lógica de la métrica
+- **Qué expresa:** Total de unidades compradas por artículo durante el año actual.  
+- **Lógica:**
+  1. Agregar las cantidades de todas las líneas de compra filtradas por el año en curso para cada artículo.
 
 ---

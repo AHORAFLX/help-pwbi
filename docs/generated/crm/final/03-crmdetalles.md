@@ -1,107 +1,98 @@
-## Visual: Selector "Año hasta la fecha" (YTD)
+---
+
+## Visual: Selector "Año hasta la fecha" (YTD) — instancia 1
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Activa o desactiva el filtro "Año hasta la fecha" para el periodo seleccionado.
-- **Funcionalidad:** Permite limitar el análisis al rango acumulado desde el inicio del año hasta la fecha actual. Al activar este control, todos los gráficos y tablas del informe se actualizan para mostrar métricas YTD.
+- **Qué muestra:** Control para activar/desactivar la vista *Año hasta la fecha* que limita los datos al periodo transcurrido del año en curso.
+- **Funcionalidad:** Permite alternar el contexto temporal del resto de visualizaciones entre ver todo el historial disponible o centrarse únicamente en los datos acumulados desde el inicio del año hasta la fecha actual. Se usa para comparar rendimiento acumulado anual frente a periodos completos.
 
 ---
 
 ## Visual: Selector "Tipo de oportunidad"
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de tipos de oportunidad disponibles en el CRM (por ejemplo: nueva venta, renovación, venta cruzada).
-- **Funcionalidad:** Filtra todas las visualizaciones del informe por el tipo de oportunidad seleccionado, permitiendo comparar composición y evolución de pipeline por tipo.
+- **Qué muestra:** Lista de tipos de oportunidad (categorías comerciales) disponibles en el CRM.
+- **Funcionalidad:** Filtra todas las visualizaciones del informe por el tipo de oportunidad seleccionado, habilitando análisis segmentados por categoría comercial (por ejemplo: nuevo negocio, upsell, renovación).
 
 ---
 
-## Visual: Selector "Año hasta la fecha" (duplicado)
+## Visual: Selector "Año hasta la fecha" (YTD) — instancia 2
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Idéntico al selector YTD anterior; ofrece la misma funcionalidad de filtro sobre el año hasta la fecha.
-- **Funcionalidad:** Proporciona un punto de control adicional en la disposición de la página para aplicar el filtro YTD sin desplazarse.
+- **Qué muestra:** Mismo control de *Año hasta la fecha* para aplicar el filtro YTD.
+- **Funcionalidad:** Proporciona la misma capacidad de filtrado temporal que la instancia previa; puede estar colocada en otra zona de la página para accesibilidad o para sincronizar con un panel concreto.
 
 ---
 
 ## Visual: Selector "Cliente"
 - **Tipo:** selector (slicer)
 - **Qué muestra:** Listado de clientes registrados en el CRM.
-- **Funcionalidad:** Filtra el resto de visualizaciones para focalizar el análisis en uno o varios clientes, útil para revisar pipeline, importe probable y operaciones ganadas por cliente.
+- **Funcionalidad:** Filtra el análisis por cliente, permitiendo revisar oportunidades, importes probables y operaciones ganadas para uno o varios clientes concretos.
 
 ---
 
-## Visual: Evolución mensual del importe probable y operaciones ganadas
-- **Tipo:** gráfico (serie temporal / columnas combinadas)
-- **Qué muestra:** Evolución por año y mes del *importe probable* agregado y del número de *operaciones ganadas*.
-- **Funcionalidad:** Permite analizar la tendencia temporal del pipeline estimado frente a las operaciones cerradas con éxito. Se puede segmentar por tipo de oportunidad, estado, cliente o responsable para identificar patrones estacionales o el impacto de campañas.
+## Visual: Evolución mensual de importe probable y operaciones ganadas (con desgloses)
+- **Tipo:** gráfico (serie temporal: columnas o líneas combinadas)
+- **Qué muestra:** Serie temporal por *año* y *mes* del **importe probable** estimado de las oportunidades y del **número de operaciones ganadas**, con posibilidad de desagregar por tipo de oportunidad, estado, cliente, empleado y probabilidad de éxito.
+- **Funcionalidad:** 
+  - Visualiza la tendencia mensual del pipeline y de la conversión a operaciones ganadas.
+  - Permite identificar meses con mayor importe probable y evaluar si esos meses con mayor importe se transforman en operaciones reales ganadas.
+  - Incorpora 2 filtros a nivel de visual (aplicados sobre la visualización específica) que restringen la vista según condiciones predefinidas (por ejemplo, periodo o estado), manteniendo el resto del informe intacto.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:**
-  - *Importe probable agregado:* valor estimado de las oportunidades en ese periodo.
-  - *Operaciones ganadas (conteo):* número de oportunidades cuyo estado indica cierre exitoso.
+- **Qué expresa:** El *importe probable* representa la suma del valor estimado de las oportunidades en pipeline; *operaciones ganadas* es el conteo de oportunidades cuya situación se considera ganada.
 - **Lógica:**
-  1. Agrupación por año y mes.
-  2. Suma del importe probable por periodo.
-  3. Conteo de oportunidades con estado "ganada" por periodo.
-  4. Aplicación de los filtros de página (tipo, cliente, empleado, estado).
+  1. Se agregan los importes estimados de cada oportunidad por mes y año.
+  2. Se cuenta el número de oportunidades cuyo estado es "ganada" por mes y año.
+  3. La *probabilidad de éxito* puede utilizarse como factor para calcular un *importe esperado* (importe probable × probabilidad de éxito) si se requiere una estimación ponderada del pipeline.
 
 ---
 
-## Visual: Oportunidades ganadas por mes
-- **Tipo:** gráfico (columnas)
-- **Qué muestra:** Número mensual de oportunidades que se han cerrado como ganadas, desglosado por año y mes.
-- **Funcionalidad:** Facilita el seguimiento de la conversión efectiva del pipeline a ventas reales en periodo mensual; permite comparar años y evaluar la estacionalidad o efectos de iniciativas comerciales.
+## Visual: Comparativa mensual de operaciones ganadas e importe probable
+- **Tipo:** gráfico (serie temporal)
+- **Qué muestra:** Tendencia mensual por año del importe probable y del total de oportunidades ganadas, con posibilidad de filtrar por cliente, empleado y estado.
+- **Funcionalidad:** Facilita la comparación entre el valor del pipeline y la materialización de ventas ganadas en cada mes. Útil para validar conversión y estacionalidad en ventas.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de oportunidades cuyo estado corresponde a cierre ganado.
+- **Qué expresa:** Refleja la relación entre pipeline estimado y resultados cerrados.
 - **Lógica:**
-  1. Filtrado de registros por estado = ganado.
-  2. Agrupación por año y nombre de mes.
-  3. Conteo de registros por grupo.
+  1. Sumar importes probables por mes.
+  2. Contar oportunidades con estado "ganada" por mes.
+  3. Mostrar ambas series conjuntamente para detectar divergencias.
 
 ---
 
 ## Visual: Selector "Empresa"
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de las empresas (entidades legales o unidades de negocio) asociadas a las oportunidades.
-- **Funcionalidad:** Filtra el informe por empresa para analizar pipeline y resultados a nivel de entidad empresarial.
+- **Qué muestra:** Lista de empresas (entidades legales o unidades de negocio) relacionadas con las oportunidades.
+- **Funcionalidad:** Filtra el informe por empresa, permitiendo segmentar el pipeline y resultados por la entidad comercial responsable.
 
 ---
 
-## Visual: Selector "Mes" (nombre del mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de nombres de mes (enero, febrero, …) para filtrar por mes del periodo.
-- **Funcionalidad:** Permite enfocar las visualizaciones en meses concretos, útil para análisis comparativos mensuales o para seleccionar meses específicos en combinación con el año.
+## Visual: Selector "Mes"
+- **Tipo:** selector (slicer) / eje temporal
+- **Qué muestra:** Meses del año (nombre del mes) para seleccionar un periodo mensual específico.
+- **Funcionalidad:** Filtra las visualizaciones por mes concreto; útil para centrarse en el análisis mensual sin alterar el filtro de año o YTD.
 
 ---
 
-## Visual: Pipeline mensual por cliente / tipo / probabilidad
-- **Tipo:** gráfico (serie temporal con desagregación / área o columnas apiladas)
-- **Qué muestra:** Distribución del importe probable por mes y año, desglosado por cliente, tipo de oportunidad y estado, con referencia a la probabilidad de éxito de cada oportunidad.
-- **Funcionalidad:** Ayuda a evaluar la calidad del pipeline (importe vs probabilidad) y a priorizar acciones comerciales por cliente o tipo. Permite visualizar cuánta parte del importe probable tiene mayor probabilidad de convertirse en venta.
+## Visual: Detalle temporal del pipeline por cliente/tipo/estado/empleado
+- **Tipo:** gráfico o tabla detallada (serie temporal con desgloses)
+- **Qué muestra:** Evolución por año y mes del pipeline (importe probable) y de las oportunidades ganadas, con capacidad de detalle por cliente, tipo de oportunidad, estado, empleado y probabilidad de éxito.
+- **Funcionalidad:** Permite un análisis granular del pipeline por dimisiones comerciales y operativas, facilitando:
+  - Identificar responsables y clientes con mayor contribución al importe probable.
+  - Filtrar por estado y probabilidad para priorización de acciones comerciales.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Valores del pipeline ponderado y no ponderado por probabilidad, y su desagregación por dimensiones de cliente, tipo y estado.
+- **Qué expresa:** Muestra el pipeline real y su potencial de cierre según probabilidades asignadas.
 - **Lógica:**
-  1. Suma del importe probable por mes y dimensionamiento por cliente/tipo/estado.
-  2. Cálculo de métricas complementarias basadas en la probabilidad de éxito (por ejemplo, importe ponderado = importe probable * probabilidad de éxito).
-  3. Representación acumulada o apilada según la configuración visual.
+  1. Agrupación por año y mes.
+  2. Suma de importes probables.
+  3. Opcionalmente, cálculo de importe esperado usando probabilidad de éxito como factor de ponderación.
+  4. Conteo de oportunidades marcadas como ganadas para comparativa.
 
 ---
 
 ## Visual: Selector "Año"
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de años del calendario disponible en el modelo.
-- **Funcionalidad:** Filtra todas las visualizaciones para consultar periodos concretos por año o comparar varios años.
-
----
-
-## Visual: Tabla detallada de oportunidades (estado, cliente, responsable)
-- **Tipo:** tabla / matriz
-- **Qué muestra:** Listado detallado de oportunidades con desglose por estado, cliente y responsable, incluyendo campos clave como importe probable, probabilidad de éxito y estado de la oportunidad.
-- **Funcionalidad:** Sirve para inspección operativa: revisar atributos de cada oportunidad, identificar responsables, y navegar desde el resumen (gráficos) hasta el detalle operativo para acciones comerciales.
-
-### Cálculo o lógica de la medida
-- **Qué expresa:** Valores detallados por oportunidad y agregados por grupo cuando procede.
-- **Lógica:**
-  1. Filtrado por las selecciones activas de año/mes/tipo/cliente/empresa.
-  2. Presentación de columnas clave: cliente, responsable, estado, importe probable, probabilidad de éxito y fecha.
-  3. Posibilidad de ordenar y explorar para seguimiento comercial.
+- **Qué muestra:** Años disponibles en el calendario del modelo.
+- **Funcionalidad:** Filtra todo el informe por año seleccionado, permitiendo análisis anuales y comparación interanual cuando se cambian los valores.
 
 ---

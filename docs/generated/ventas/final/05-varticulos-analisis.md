@@ -1,125 +1,126 @@
-## Visual: Clientes y comportamiento de compra (segmentación A/B)
-- **Tipo:** gráfico (tabla/matriz)
-- **Qué muestra:** listado de clientes junto con su clasificación según comportamiento de compra: *compran solo A*, *compran solo B* o *compran A y B*.
-- **Funcionalidad:** permite identificar y segmentar clientes por su patrón de compra entre dos conjuntos de artículos (A vs B). Se utiliza para filtrar el resto del informe sobre clientes concretos según su comportamiento y para analizar si determinadas familias o artículos generan clientes exclusivos o compartidos.
+## Visual: Clientes por patrón de compra
+- **Tipo:** visual (tabla o matriz con segmentación)
+- **Qué muestra:** Lista de clientes con su clasificación según patrón de compra: compran solo A, solo B, compran A y B, u otros estados.  
+- **Funcionalidad:** Permite identificar y filtrar clientes por comportamiento de compra para comparar su impacto en ventas. La selección en este visual aplica un filtro al resto de la página.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** clasificación binaria de relación cliente–artículo (exclusivo A, exclusivo B, ambos).
-- **Lógica:**
-  1. Evaluar, por cliente, la existencia de compras en el conjunto A y en el conjunto B.
-  2. Asignar categoría:
-     - *Compran A no B* si hay compras en A y ninguna en B.
-     - *Compran B no A* si hay compras en B y ninguna en A.
-     - *Compran A y B* si existen compras en ambos conjuntos.
+- **Qué expresa:** Clasificación categórica del cliente en función de si ha comprado producto/conjunto A, B, ambos o ninguno.
+- **Lógica:**  
+  1. Evaluar la presencia de ventas del conjunto A por cliente.  
+  2. Evaluar la presencia de ventas del conjunto B por cliente.  
+  3. Asignar la etiqueta correspondiente: *Solo A*, *Solo B*, *A y B* o *Sin compras*.
 
 ---
 
 ## Visual: Tipo de factura
 - **Tipo:** selector (slicer)
-- **Qué muestra:** los distintos tipos de factura disponibles (por ejemplo: factura, abono, proforma) para filtrar los datos de ventas.
-- **Funcionalidad:** controlar el alcance del análisis configurando qué tipos de documento se consideran en los cálculos de importe y cantidad. Útil para excluir abonos o incluir solo facturas cerradas.
+- **Qué muestra:** Lista de tipos de documento comercial (por ejemplo: factura, abono, rectificativa).
+- **Funcionalidad:** Filtra todas las visualizaciones de la página según el tipo de documento seleccionado, permitiendo analizar exclusivamente facturación o documentos específicos.
 
 ---
 
-## Visual: Filtro A — Niveles de familia (Familia A)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** jerarquía de familias de producto (nivel 1 a nivel 5) para la selección del conjunto A.
-- **Funcionalidad:** permite definir el conjunto A de productos mediante selección por niveles de familia, desde el nivel más general hasta categorías muy concretas. Afecta comparaciones y segmentaciones basadas en la selección A.
+## Visual: Filtro A — Familias (nivel 1–5)
+- **Tipo:** selector jerárquico (slicer)
+- **Qué muestra:** Niveles de familia de artículos (desde Nivel 1 hasta Nivel 5) para el conjunto A.
+- **Funcionalidad:** Define el conjunto A de productos sobre el que se centra el análisis comparativo. Permite seleccionar una o varias familias en distintos niveles jerárquicos para filtrar datos de ventas y análisis por familia.
 
 ---
 
-## Visual: Filtro A — Artículo (Artículo A)
+## Visual: Filtro A — Artículo
 - **Tipo:** selector (slicer)
-- **Qué muestra:** listado de artículos disponibles para asignar al conjunto A.
-- **Funcionalidad:** seleccionar uno o varios artículos concretos que constituyen el subconjunto A para comparar frente al subconjunto B o para filtrar métricas de ventas por artículo.
+- **Qué muestra:** Lista de artículos individuales pertenecientes al conjunto A.
+- **Funcionalidad:** Permite afinar la selección del conjunto A hasta el nivel de artículo para comparar venta de artículos concretos entre conjuntos.
 
 ---
 
-## Visual: Selector de clientes (lista de clientes)
+## Visual: Selector de cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** listado completo de clientes para filtrar el análisis.
-- **Funcionalidad:** limitar el informe a clientes concretos para análisis individual o a grupos de clientes seleccionados manualmente.
+- **Qué muestra:** Lista de clientes para filtrar análisis a nivel de cliente.
+- **Funcionalidad:** Permite centrar el análisis en uno o varios clientes, afectando todas las visualizaciones de la página.
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** años disponibles en el calendario de ventas.
-- **Funcionalidad:** seleccionar el año o años a analizar. Afecta a todas las medidas temporales del informe (importe facturado, cantidad, comparativas YTD, etc.).
+- **Qué muestra:** Años disponibles en el calendario de ventas.
+- **Funcionalidad:** Filtra los datos por año, habilitando comparativas anuales y activando cálculos de acumulado por año cuando proceda.
 
 ---
 
 ## Visual: Selector de representante
 - **Tipo:** selector (slicer)
-- **Qué muestra:** lista de representantes comerciales.
-- **Funcionalidad:** filtrar datos por representante para analizar desempeño por fuerza comercial o para comparar territorios y carteras de clientes.
+- **Qué muestra:** Lista de representantes comerciales.
+- **Funcionalidad:** Filtra ventas y métricas por representante para analizar rendimiento por agente comercial.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** empresas o sociedades del grupo.
-- **Funcionalidad:** seleccionar la unidad legal o empresa para aislar análisis por entidad y comparar comportamiento entre empresas.
+- **Qué muestra:** Empresas del grupo o entidades analizadas.
+- **Funcionalidad:** Permite filtrar el informe por la entidad jurídica o centro de facturación relevante.
 
 ---
 
-## Visual: Filtro B — Niveles de familia (Familia B)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** jerarquía de familias de producto (nivel 1 a nivel 5) para la selección del conjunto B.
-- **Funcionalidad:** permite definir el conjunto B de productos mediante selección por niveles de familia, usado en comparativas A vs B y en análisis de solapamiento de clientes.
+## Visual: Filtro B — Familias (nivel 1–5)
+- **Tipo:** selector jerárquico (slicer)
+- **Qué muestra:** Niveles de familia de artículos (desde Nivel 1 hasta Nivel 5) para el conjunto B.
+- **Funcionalidad:** Define el conjunto B de productos para realizar comparativas frente al conjunto A. Permite seleccionar familias en distintos niveles para comparar rendimiento por grupo de producto.
 
 ---
 
 ## Visual: Selector de planta
 - **Tipo:** selector (slicer)
-- **Qué muestra:** listado de plantas o centros productivos/logísticos.
-- **Funcionalidad:** filtrar las ventas y disponibilidad por planta para analizar origen de suministro o rendimiento por centro.
+- **Qué muestra:** Plantas o centros productivos/logísticos.
+- **Funcionalidad:** Filtra las ventas y el inventario por planta para analizar origen o destino físico de las operaciones.
 
 ---
 
-## Visual: Filtro B — Artículo (Artículo B)
+## Visual: Filtro B — Artículo
 - **Tipo:** selector (slicer)
-- **Qué muestra:** listado de artículos disponibles para asignar al conjunto B.
-- **Funcionalidad:** seleccionar artículos que forman el subconjunto B para comparativas directas con el subconjunto A.
+- **Qué muestra:** Lista de artículos individuales pertenecientes al conjunto B.
+- **Funcionalidad:** Permite afinar la selección del conjunto B hasta el nivel de artículo para comparativas detalladas entre artículos de A y B.
 
 ---
 
-## Visual: Selector de mes (Nombre de mes)
+## Visual: Selector de mes (nombre)
 - **Tipo:** selector (slicer)
-- **Qué muestra:** nombres de los meses para filtrar por período mensual.
-- **Funcionalidad:** acotar el análisis a meses concretos para comparar estacionalidad, campañas o periodos de promoción.
+- **Qué muestra:** Meses del año por su nombre (enero, febrero, ...).
+- **Funcionalidad:** Filtra datos por mes natural para análisis temporal por mes. Se usa en conjunto con el selector de año y con el indicador YTD para ver períodos específicos.
 
 ---
 
 ## Visual: Selector de provincia
 - **Tipo:** selector (slicer)
-- **Qué muestra:** provincias geográficas de clientes o entregas.
-- **Funcionalidad:** segmentar ventas por área geográfica para análisis territorial y detección de zonas con mayor penetración de A/B.
+- **Qué muestra:** Provincias de entrega o facturación.
+- **Funcionalidad:** Filtra los datos geográficamente para comparar rendimiento por zona administrativa.
 
 ---
 
-## Visual: Estado de facturación (Facturada)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** estado de las líneas/ documentos indicando si están facturados o no.
-- **Funcionalidad:** incluir o excluir del análisis solo las transacciones efectivamente facturadas, evitando considerar documentos en curso o no facturados.
+## Visual: Filtro facturada (sí/no)
+- **Tipo:** selector (slicer / interruptor)
+- **Qué muestra:** Estado de facturación de las líneas (facturada / no facturada).
+- **Funcionalidad:** Permite incluir o excluir operaciones ya facturadas, facilitando análisis de facturación real frente a pedidos o albaranes pendientes.
 
 ---
 
-## Visual: Ventas por familia (Importe y cantidad)
-- **Tipo:** gráfico (barra/columna con líneas auxiliares)
-- **Qué muestra:** comparación del *importe total facturado* y de la *cantidad total vendida* por *familia de artículos (nivel 1)*.
-- **Funcionalidad:** identificar qué familias generan mayor facturación y volumen. Sirve para priorizar familias, detectar mix de producto y comparar rendimiento en importe vs unidades.
+## Visual: Facturación por familia de artículo
+- **Tipo:** gráfico (barra / columna agrupada)
+- **Qué muestra:** Importe total facturado por familia de artículo (Nivel 1) y la cantidad total vendida por cada familia.
+- **Funcionalidad:** Identifica las familias con mayor contribución a la facturación y muestra volumen comercial. Se utiliza para priorizar familias, detectar oportunidades y comparar conjuntos A vs B cuando se aplican sus filtros.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** magnitudes agregadas de ventas por familia.
-- **Lógica:**
-  1. *Importe total facturado*: suma del importe de las líneas de venta que cumplen los filtros de fecha, tipo de documento y estado (facturado).
-  2. *Cantidad total*: suma de unidades vendidas en las mismas líneas consideradas.
-  3. Las series se segmentan por familia de nivel 1 y respetan las selecciones de filtros A y B, cliente, representante y periodo.
+- **Qué expresa:** Agregados de negocio para *Importe facturado* y *Cantidad vendida* por familia.
+- **Lógica:**  
+  1. Filtrar transacciones aplicando los slicers activos (familias A/B, cliente, región, año, mes, tipo de factura, etc.).  
+  2. Sumar el importe neto facturado por familia para obtener *Importe total facturado*.  
+  3. Sumar las unidades vendidas por familia para obtener *Cantidad total*.  
+  4. Presentar ambos valores en el mismo gráfico (por ejemplo, barras para importe y línea o etiqueta para cantidad) para facilitar la comparación relativa.
 
 ---
 
-## Visual: Toggle YTD (Acumulado año hasta la fecha)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** opción para activar o desactivar el cálculo *Year-To-Date* (acumulado desde inicio de año hasta la fecha seleccionada).
-- **Funcionalidad:** alternar entre valores periódicos (mes, año completo) y valores acumulados YTD para comparar rendimiento acumulado versus periodo equivalente. Cuando está activo, las métricas se muestran acumuladas desde el inicio del año seleccionado hasta la fecha final del periodo.
+## Visual: Indicador Año a la Fecha (YTD)
+- **Tipo:** visual (KPI / switch)
+- **Qué muestra:** Indicador de acumulado del año hasta la fecha (YTD) aplicado a la métrica principal (facturación o cantidad).
+- **Funcionalidad:** Permite alternar o visualizar los valores acumulados hasta la fecha en contraste con valores por periodo completo. Influye en cómo se interpretan los totales mostrados en la página.
+
+---

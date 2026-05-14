@@ -1,428 +1,468 @@
 ## Visual: Resultado antes de impuestos
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe del resultado antes de impuestos del periodo seleccionado.
-- **Funcionalidad:** Permite evaluar la rentabilidad previa a impuestos y comparar rápidamente la evolución entre ejercicios o meses usando los filtros de periodo.
+- **Tipo:** KPI
+- **Qué muestra:** Importe neto del resultado antes de impuestos para el periodo seleccionado.
+- **Funcionalidad:** Permite monitorizar la rentabilidad previa a impuestos; se utiliza como indicador principal para análisis de beneficios y comparación entre periodos.
 
 ---
 
-## Visual: Balance de situación (IdBalance)
-- **Tipo:** Tabla o matriz
-- **Qué muestra:** Estructura del balance de situación según epígrafes (activo, pasivo y patrimonio) para el balance seleccionado.
-- **Funcionalidad:** Navegar por las secciones del balance y expandir epígrafes para ver valores desagregados por subcuenta o clave contable.
+## Visual: Balance de situación (selector de balance)
+- **Tipo:** selector (slicer) / filtro de dimensión
+- **Qué muestra:** Permite seleccionar el balance o la versión del balance (Id de balance) a analizar.
+- **Funcionalidad:** Filtra todas las visualizaciones de la página para mostrar los datos del balance seleccionado.
 
 ---
 
 ## Visual: Subcuentas financieras
-- **Tipo:** Tabla o lista
-- **Qué muestra:** Listado de subcuentas contables con sus importes asociados en el periodo activo.
-- **Funcionalidad:** Filtrar y localizar partidas contables concretas dentro del balance para análisis detallado.
+- **Tipo:** tabla / detalle
+- **Qué muestra:** Listado de subcuentas contables con sus importes asociados.
+- **Funcionalidad:** Desglosa el balance por subcuenta para análisis de detalle y conciliación contable.
 
 ---
 
 ## Visual: Patrimonio neto
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor del patrimonio neto de la entidad en el periodo seleccionado.
-- **Funcionalidad:** Indica la solvencia patrimonial y sirve como referencia para ratios y análisis de estructura financiera.
+- **Qué muestra:** Valor total del patrimonio neto en el periodo o ejercicio seleccionado.
+- **Funcionalidad:** Indicador clave de la situación patrimonial de la entidad; sirve para evaluar solvencia y composición del pasivo.
 
 ---
 
 ## Visual: Compras
-- **Tipo:** KPI / gráfico de barras (interpretado)
-- **Qué muestra:** Total de compras registradas en el periodo activo.
-- **Funcionalidad:** Analizar la magnitud de las compras en el tiempo y su impacto en el resultado operativo o circulante.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de compras registradas en el periodo seleccionado.
+- **Funcionalidad:** Utilizado para controlar coste de aprovisionamiento y analizar variaciones de compras por periodo.
 
 ---
 
-## Visual: Recursos a corto plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de recursos o obligaciones a corto plazo (pasivo corriente).
-- **Funcionalidad:** Evaluar necesidades de financiación a corto plazo y comparar con tesorería o activo corriente.
+## Visual: Deudas a corto plazo (Proveedores / pasivo C/P)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Importe de obligaciones financieras o pasivos a corto plazo.
+- **Funcionalidad:** Indica la carga de deuda inmediata y ayuda en la gestión de liquidez.
 
 ---
 
 ## Visual: Activo corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Suma del activo corriente (efectivo, clientes, existencias, etc.) en el periodo seleccionado.
-- **Funcionalidad:** Valorar la capacidad de la empresa para atender sus obligaciones a corto plazo.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total del activo corriente disponible en el periodo seleccionado.
+- **Funcionalidad:** Sirve para análisis de liquidez y cálculo de ratios cortoplacistas.
 
 ---
 
 ## Visual: Gastos financieros
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de gastos financieros soportados en el periodo.
-- **Funcionalidad:** Medir el coste financiero y su efecto sobre el resultado financiero y neto.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Importe de gastos financieros (intereses y costes asociados a financiación).
+- **Funcionalidad:** Permite evaluar coste de la deuda y su impacto en la cuenta de resultados.
 
 ---
 
-## Visual: Patrimonio neto (alternativa)
-- **Tipo:** Gráfico / tarjeta
-- **Qué muestra:** Representación adicional del patrimonio neto (posible desglose o comparación).
-- **Funcionalidad:** Permitir comparativas entre periodos y mostrar la evolución acumulada del patrimonio.
+## Visual: Patrimonio Neto (detalle combinado)
+- **Tipo:** tabla / métrica
+- **Qué muestra:** Desglose o valor combinado del patrimonio neto por dimensión relevante.
+- **Funcionalidad:** Facilita ver la composición del patrimonio e identificar variaciones por centro o entidad.
 
 ---
 
-## Visual: Calendario por año y mes — Pasivo total
-- **Tipo:** Gráfico de línea o área (serie temporal)
-- **Qué muestra:** Evolución mensual y anual del pasivo total y su acumulado.
-- **Funcionalidad:** Analizar tendencias de endeudamiento a lo largo del año y comparar años.
+## Visual: Evolución Pasivo Total por mes/año
+- **Tipo:** gráfico de líneas / barras temporal
+- **Qué muestra:** Serie temporal del pasivo total y su acumulado por mes y año.
+- **Funcionalidad:** Permite analizar la tendencia de las obligaciones totales y comparar valores acumulados a lo largo del año.
 
 ---
 
-## Visual: Clientes
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Saldo de clientes (cuentas por cobrar) en el periodo.
-- **Funcionalidad:** Controlar la exposición a crédito comercial y su evolución.
+## Visual: Clientes (saldo / impacto)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de cartera de clientes o saldo de clientes en el periodo seleccionado.
+- **Funcionalidad:** Control de exposición comercial y análisis de impagados o ventas a crédito.
 
 ---
 
-## Visual: Pasivo total acumulado por mes/año
-- **Tipo:** Gráfico de columnas o área acumulada
-- **Qué muestra:** Pasivo total acumulado por mes dentro del año seleccionado.
-- **Funcionalidad:** Visualizar cómo se acumulan las obligaciones a lo largo del ejercicio para detectar picos comprometedores.
+## Visual: Pasivo Total acumulado por mes
+- **Tipo:** gráfico de columnas acumuladas / área
+- **Qué muestra:** Acumulado del pasivo total a lo largo de los meses del año.
+- **Funcionalidad:** Visualiza cómo se concentra la deuda a lo largo del ejercicio y facilita comparativas mensuales.
 
 ---
 
 ## Visual: Resultado del ejercicio
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado neto del ejercicio tras impuestos y ajustes.
-- **Funcionalidad:** Indicador clave de rentabilidad final; sirve como base para análisis de resultados y reservas.
+- **Qué muestra:** Resultado neto del ejercicio después de impuestos.
+- **Funcionalidad:** Indicador final de rentabilidad; base para análisis de distribución de beneficios y reservas.
 
 ---
 
 ## Visual: Gastos de personal
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de gastos de personal en el periodo.
-- **Funcionalidad:** Evaluar peso de la nómina sobre la cuenta de resultados y su evolución temporal.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de gastos de personal contabilizados en el periodo.
+- **Funcionalidad:** Permite controlar la masa salarial como componente clave de costes fijos.
 
 ---
 
-## Visual: Proveedores — evolución por año y mes
-- **Tipo:** Gráfico de series temporales
-- **Qué muestra:** Importe de proveedores por mes y año (posible comparación interanual).
-- **Funcionalidad:** Controlar pagos a proveedores y detectar variaciones estacionales o problemas de liquidez.
+## Visual: Proveedores (serie temporal)
+- **Tipo:** gráfico temporal por mes/año
+- **Qué muestra:** Evolución del saldo de proveedores por mes y año.
+- **Funcionalidad:** Analiza comportamiento de pagos a proveedores y necesidades de tesorería operativa.
 
 ---
 
-## Visual: Mes (selector o eje)
-- **Tipo:** Selector (slicer) o eje del gráfico
-- **Qué muestra:** Meses del año para filtrar o agrupar datos por periodo mensual.
-- **Funcionalidad:** Permitir filtrar visualizaciones por mes o usarlo como dimensión temporal en gráficos.
+## Visual: Mes (selector)
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Selector de mes por nombre de mes.
+- **Funcionalidad:** Filtra las visualizaciones temporales y KPIs al mes elegido.
 
 ---
 
-## Visual: Variación por ejercicio y epígrafe
-- **Tipo:** Gráfico combinado / matriz con variación
-- **Qué muestra:** Variación anual de epígrafes del balance, con posible desglose por subcuenta y fechas.
-- **Funcionalidad:** Identificar partidas que más han variado entre ejercicios y aislar causas por subcuenta o periodo.
+## Visual: Variación por ejercicio y epígrafe (matriz temporal)
+- **Tipo:** matriz / tabla dinámica con jerarquía temporal
+- **Qué muestra:** Variación anual por epígrafe de balance con detalle por fecha y subcuenta.
+- **Funcionalidad:** Facilita comparar epígrafes de balance entre ejercicios y detectar partidas con cambios significativos.
+### Cálculo o lógica de la medida
+- **Qué expresa:** Variación interanual o entre ejercicios de cada epígrafe.
+- **Lógica:** 
+  - Agrupa por ejercicio (año) y epígrafe.
+  - Calcula importe por epígrafe en el ejercicio actual y en el anterior.
+  - Obtiene diferencia absoluta y porcentaje de variación.
 
 ---
 
 ## Visual: Pasivo corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total del pasivo corriente (deudas y obligaciones a corto plazo).
-- **Funcionalidad:** Evaluar vencimientos próximos y comparar con activos corrientes para medir riesgo de liquidez.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total del pasivo corriente (obligaciones a corto plazo).
+- **Funcionalidad:** Indicador clave para evaluar la necesidad de financiación a corto plazo.
 
 ---
 
-## Visual: Patrimonio neto acumulado por mes/año
-- **Tipo:** Gráfico de área acumulada
-- **Qué muestra:** Evolución acumulada del patrimonio neto a lo largo del año.
-- **Funcionalidad:** Visualizar la creación o erosión de patrimonio durante el ejercicio.
+## Visual: Patrimonio Neto Acumulado por periodo
+- **Tipo:** gráfico temporal acumulado
+- **Qué muestra:** Evolución acumulada del patrimonio neto por mes y año.
+- **Funcionalidad:** Permite observar la formación de capital propio a lo largo del ejercicio.
 
 ---
 
-## Visual: Selección de cuentas de resultados (IdBalance)
-- **Tipo:** Filtro o matriz
-- **Qué muestra:** Identificador o lista de balances relacionados con la cuenta de resultados.
-- **Funcionalidad:** Seleccionar el balance que alimenta la vista de resultados para análisis contextual.
+## Visual: Selector de cuentas de resultados (IdBalance)
+- **Tipo:** selector / filtro
+- **Qué muestra:** Permite seleccionar la configuración de cuenta de resultados asociada a un IdBalance.
+- **Funcionalidad:** Filtra las visualizaciones relacionadas con cuenta de resultados para el IdBalance elegido.
 
 ---
 
-## Visual: Recursos a largo plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de recursos financieros a largo plazo (deuda no corriente).
-- **Funcionalidad:** Evaluar estructura de financiación a largo plazo y su efecto en la solvencia.
+## Visual: Deudas largo plazo
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de deudas y obligaciones a largo plazo.
+- **Funcionalidad:** Evalúa la estructura de financiación a largo plazo y su impacto en la solvencia.
 
 ---
 
 ## Visual: Otros resultados
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de partidas extraordinarias u otros resultados no operativos.
-- **Funcionalidad:** Distinguir efectos no recurrentes sobre el resultado del ejercicio.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de resultados no recurrentes o clasificables como “otros”.
+- **Funcionalidad:** Identificar impactos extraordinarios que afectan al resultado neto.
 
 ---
 
-## Visual: Pasivo corriente (detalle)
-- **Tipo:** Tabla o tarjeta
-- **Qué muestra:** Desglose del pasivo corriente por epígrafes o subcuentas.
-- **Funcionalidad:** Identificar componentes del pasivo a corto plazo y su peso relativo.
+## Visual: Pasivo corriente (detalle por epígrafe)
+- **Tipo:** tabla / desglose
+- **Qué muestra:** Desglose del pasivo corriente por partidas o epígrafes.
+- **Funcionalidad:** Permite identificar componentes del pasivo corriente y priorizar su gestión.
 
 ---
 
 ## Visual: Existencias
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Valor de existencias o inventario en el periodo.
-- **Funcionalidad:** Control de stock y su impacto en el activo corriente y necesidades de financiación.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Valor de las existencias o inventarios en el periodo seleccionado.
+- **Funcionalidad:** Control de inventario y análisis de rotación de stock.
 
 ---
 
 ## Visual: Selector de ejercicio
-- **Tipo:** Selector (slicer)
-- **Qué muestra:** Ejercicios contables disponibles para filtrar todas las visualizaciones.
-- **Funcionalidad:** Cambiar el contexto temporal del informe entre ejercicios completos.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Lista de ejercicios disponibles para filtrar el informe.
+- **Funcionalidad:** Cambia el contexto temporal de todas las visualizaciones a un ejercicio concreto.
 
 ---
 
-## Visual: Clientes acumulado por mes/año
-- **Tipo:** Gráfico de línea acumulada
-- **Qué muestra:** Evolución acumulada del importe de clientes a lo largo del periodo.
-- **Funcionalidad:** Monitorizar la acumulación de cartera comercial y su repercusión sobre la liquidez.
+## Visual: Clientes por periodo y acumulado
+- **Tipo:** gráfico de líneas / columnas temporal
+- **Qué muestra:** Serie temporal del saldo de clientes y su acumulado por mes y año.
+- **Funcionalidad:** Analizar comportamiento comercial y evolución de las cuentas por cobrar.
 
 ---
 
 ## Visual: Ventas
-- **Tipo:** KPI / tarjeta
+- **Tipo:** KPI / métrica
 - **Qué muestra:** Total de ventas registradas en el periodo seleccionado.
-- **Funcionalidad:** Medir la actividad comercial y servir como referencia para márgenes y ratios.
+- **Funcionalidad:** Indicador principal de ingresos operativos; base para margenes y análisis comercial.
 
 ---
 
 ## Visual: Resultado operaciones continuadas
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado procedente de operaciones continuadas antes de elementos no recurrentes.
-- **Funcionalidad:** Evaluar rendimiento operativo núcleo de la actividad empresarial.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Resultado atribuible a operaciones continuadas antes de resultados extraordinarios.
+- **Funcionalidad:** Ayuda a diferenciar la rentabilidad operativa recurrente de la no recurrente.
 
 ---
 
 ## Visual: Ingresos de explotación
-- **Tipo:** KPI / tarjeta
+- **Tipo:** KPI / métrica
 - **Qué muestra:** Total de ingresos derivados de la actividad principal de la empresa.
-- **Funcionalidad:** Medir la capacidad de generación de ingresos operativos.
+- **Funcionalidad:** Base para cálculo de margen bruto y análisis de la capacidad generadora de ingresos.
 
 ---
 
-## Visual: Clientes (acumulado) por mes/año
-- **Tipo:** Gráfico de tendencia acumulada
-- **Qué muestra:** Serie temporal del acumulado de clientes por mes y año.
-- **Funcionalidad:** Analizar cobros pendientes y la tendencia de la cartera a lo largo del ejercicio.
+## Visual: Clientes acumulado (serie mensual)
+- **Tipo:** gráfico temporal acumulado
+- **Qué muestra:** Clientes (o saldo de clientes) en formato acumulado por mes.
+- **Funcionalidad:** Visualiza la evolución acumulada de la cartera comercial a lo largo del ejercicio.
 
 ---
 
-## Visual: Centros de coste
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Listado de centros de coste disponibles para filtrar el análisis.
-- **Funcionalidad:** Permitir segmentar resultados por unidad organizativa o centro de responsabilidad.
+## Visual: Centros de coste (selector)
+- **Tipo:** selector / filtro
+- **Qué muestra:** Lista de centros de coste para filtrar por unidad organizativa.
+- **Funcionalidad:** Permite segmentar KPIs y balances por centro de coste para análisis por unidad.
 
 ---
 
 ## Visual: Empresa (selector)
-- **Tipo:** Selector (slicer)
-- **Qué muestra:** Entidades o empresas disponibles en el modelo.
-- **Funcionalidad:** Cambiar el contexto del informe para analizar datos por empresa.
+- **Tipo:** selector / filtro
+- **Qué muestra:** Selector de empresa o entidad consolidada.
+- **Funcionalidad:** Filtra el informe por empresa para análisis por compañía dentro del grupo.
 
 ---
 
 ## Visual: Amortizaciones
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de amortizaciones registradas en el periodo.
-- **Funcionalidad:** Valorar el coste de desgaste de activos y su impacto en el resultado operativo.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de amortizaciones contabilizadas en el periodo.
+- **Funcionalidad:** Control del gasto no monetario por depreciación de activos y su impacto en resultados.
 
 ---
 
-## Visual: Solvencia (ratio)
-- **Tipo:** KPI / indicador financiero
-- **Qué muestra:** Indicador de solvencia general de la empresa.
-- **Funcionalidad:** Evaluar capacidad de la empresa para hacer frente a sus obligaciones totales con sus activos.
-
+## Visual: Solvencia
+- **Tipo:** KPI / ratio
+- **Qué muestra:** Indicador de solvencia global que relaciona activo y pasivo.
+- **Funcionalidad:** Evaluación rápida de la capacidad de la empresa para cumplir con sus obligaciones a largo plazo.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Nivel de cobertura de pasivos por activos (capacidad global de pago).
-- **Lógica:**
-  1. Se compara el total de activos frente al total de pasivos.
-  2. Fórmula funcional: *Activos totales / Pasivos totales*.
-  3. Valores >1 indican solvencia, valores <1 indican déficit patrimonial relativo.
+- **Qué expresa:** Grado de cobertura del pasivo por el activo total.
+- **Lógica:** 
+  - Divide el activo total entre el pasivo total.
+  - Resultado mayor que 1 indica que el activo cubre completamente el pasivo.
 
 ---
 
-## Visual: Variación por ejercicio — Patrimonio
-- **Tipo:** Gráfico de variación anual
-- **Qué muestra:** Cambios en epígrafes de patrimonio entre ejercicios con detalle por subcuenta.
-- **Funcionalidad:** Detectar aumentos o reducciones de patrimonio y sus componentes.
+## Visual: Variación patrimonial por ejercicio y epígrafe
+- **Tipo:** matriz / análisis temporal
+- **Qué muestra:** Variación anual de los epígrafes vinculados a patrimonio neto y pasivo.
+- **Funcionalidad:** Identificar cambios en la estructura de patrimonio y pasivo entre ejercicios.
 
 ---
 
-## Visual: Activo total acumulado por mes/año
-- **Tipo:** Gráfico de área acumulada
-- **Qué muestra:** Evolución acumulada del activo total durante el ejercicio.
-- **Funcionalidad:** Visualizar cómo se incrementa o reduce el activo a lo largo del año.
+## Visual: Activo total acumulado por mes
+- **Tipo:** gráfico temporal acumulado
+- **Qué muestra:** Evolución acumulada del activo total por mes y año.
+- **Funcionalidad:** Control de crecimiento o reducción de activos a lo largo del ejercicio.
 
 ---
 
-## Visual: Deudas a largo plazo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe de deudas a largo plazo registradas.
-- **Funcionalidad:** Evaluar la carga financiera a largo plazo y su impacto en la estructura de pasivo.
+## Visual: Deudas largo plazo (detalle)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Importe de deudas a largo plazo desagregado o total.
+- **Funcionalidad:** Permite analizar la estructura de pasivo a largo plazo.
 
 ---
 
 ## Visual: Ratio de endeudamiento
-- **Tipo:** KPI / ratio financiero
-- **Qué muestra:** Proporción de financiación ajena respecto al conjunto de recursos.
-- **Funcionalidad:** Medir el grado de apalancamiento financiero de la empresa.
-
+- **Tipo:** KPI / ratio
+- **Qué muestra:** Proporción entre deuda total y fondos propios.
+- **Funcionalidad:** Mide el apalancamiento financiero y el riesgo asociado a la deuda.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Grado en que la empresa está financiada por terceros.
-- **Lógica:**
-  1. Se compara la deuda total con los fondos propios o con el activo total.
-  2. Fórmula funcional habitual: *Pasivos totales / Patrimonio neto* o alternativamente *Pasivos totales / Activos totales* según la interpretación.
-  3. Permite identificar niveles de riesgo financiero y dependencia de terceros.
+- **Qué expresa:** Nivel de deuda en relación al patrimonio neto.
+- **Lógica:** 
+  - Divide el pasivo total entre el patrimonio neto.
+  - Proporciona una lectura de cuántas unidades de deuda hay por unidad de capital propio.
 
 ---
 
-## Visual: Empleados
-- **Tipo:** Selector (slicer) / lista
-- **Qué muestra:** Listado de empleados para filtrar datos por persona.
-- **Funcionalidad:** Segmentar costes o asignaciones por empleado si el modelo contiene esa granularidad.
+## Visual: Empleados (selector)
+- **Tipo:** selector / filtro
+- **Qué muestra:** Lista de empleados o número de empleados según dimensión.
+- **Funcionalidad:** Filtra o segmenta indicadores por responsables u recursos humanos.
 
 ---
 
 ## Visual: Total activo
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe del total del activo en el balance.
-- **Funcionalidad:** Referencia para construcción de ratios y análisis de estructura del balance.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total del activo en el balance.
+- **Funcionalidad:** Indicador clave de la dimensión patrimonial de la empresa.
 
 ---
 
 ## Visual: Liquidez
-- **Tipo:** KPI / ratio financiero
-- **Qué muestra:** Indicador de capacidad para hacer frente a obligaciones a corto plazo.
-- **Funcionalidad:** Valorar cobertura inmediata de pasivos corrientes con activos líquidos.
-
+- **Tipo:** KPI / ratio
+- **Qué muestra:** Indicador de capacidad de cubrir obligaciones a corto plazo.
+- **Funcionalidad:** Uso para evaluar solvencia inmediata y necesidades de tesorería.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Capacidad de pago a corto plazo.
-- **Lógica:**
-  1. Comparación entre activos líquidos y pasivos corrientes.
-  2. Fórmula funcional típica: *Activos corrientes / Pasivos corrientes* o *Activo corriente excluyendo existencias / Pasivo corriente* según la definición usada.
-  3. Valores >1 indican cobertura suficiente; valores <1 indican riesgo de liquidez.
+- **Qué expresa:** Relación entre activos corrientes y pasivos corrientes.
+- **Lógica:** 
+  - Divide activo corriente entre pasivo corriente.
+  - Un valor superior a 1 indica cobertura de obligaciones a corto plazo.
 
 ---
 
 ## Visual: Otros gastos de explotación
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de otros gastos operativos no clasificados en partidas principales.
-- **Funcionalidad:** Analizar elementos que afectan al resultado operativo y detectar costes extraordinarios.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de gastos operativos distintos a personal y amortizaciones.
+- **Funcionalidad:** Permite controlar costes operativos variables y evaluar eficiencia.
 
 ---
 
-## Visual: Activo total y detalle por mes/año
-- **Tipo:** Gráfico de series temporales
-- **Qué muestra:** Activo total (y su variante ActivoTotal2) por mes y año con acumulados.
-- **Funcionalidad:** Rastrear la evolución del activo y sus acumulados para análisis temporal.
+## Visual: Activo total y sus desagregados por mes/año
+- **Tipo:** gráfico temporal / combinación
+- **Qué muestra:** Serie temporal del activo total y desgloses acumulados por mes y año.
+- **Funcionalidad:** Analizar la dinámica del balance y la concentración de activos.
 
 ---
 
-## Visual: Tesorería 2 por mes/año
-- **Tipo:** Gráfico de línea acumulada
-- **Qué muestra:** Evolución de tesorería (flujo de caja o saldos) por mes y su acumulado.
-- **Funcionalidad:** Supervisar capacidad de caja y detectar picos de disponibilidad o tensiones de efectivo.
+## Visual: Tesorería (serie y acumulado)
+- **Tipo:** gráfico temporal / acumulado
+- **Qué muestra:** Tesorería disponible y su acumulado por mes y año.
+- **Funcionalidad:** Seguimiento de caja y equivalentes; esencial para gestión de liquidez operativa.
 
 ---
 
 ## Visual: Activo no corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Suma del activo no corriente (inmovilizado, inversiones a largo plazo).
-- **Funcionalidad:** Evaluar inversión en activos a largo plazo y su impacto en la estructura patrimonial.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de activos no corrientes (inmovilizado).
+- **Funcionalidad:** Analizar inversión en activos a largo plazo y su depreciación prevista.
 
 ---
 
 ## Visual: Activo corriente (detalle)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de activo corriente (variante funcional).
-- **Funcionalidad:** Medida adicional para contrastar con pasivo corriente y tesorería.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total del activo corriente con posible desglose.
+- **Funcionalidad:** Evaluación de recursos a corto plazo disponibles para la operativa.
 
 ---
 
-## Visual: Proveedores — serie por mes/año
-- **Tipo:** Gráfico de serie temporal
-- **Qué muestra:** Importe de proveedores desglosado por mes y año.
-- **Funcionalidad:** Seguimiento de cuentas a pagar y planificación de tesorería.
+## Visual: Proveedores por mes (serie)
+- **Tipo:** gráfico temporal por mes/año
+- **Qué muestra:** Evolución del saldo de proveedores por mes y año.
+- **Funcionalidad:** Seguimiento de pagos y plazo medio a proveedores.
 
 ---
 
 ## Visual: Fondo de maniobra
-- **Tipo:** KPI / ratio financiero
-- **Qué muestra:** Diferencia entre activo corriente y pasivo corriente (capacidad de financiación a corto plazo).
-- **Funcionalidad:** Evaluar la suficiencia del capital circulante para operar sin problemas de liquidez.
-
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Diferencia entre activo corriente y pasivo corriente.
+- **Funcionalidad:** Indicador de estabilidad operativa a corto plazo; muestra exceso o déficit de circulante.
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Exceso (o déficit) de activos corrientes sobre pasivos corrientes.
-- **Lógica:**
-  1. *Activo corriente − Pasivo corriente*.
-  2. Un valor positivo indica margen de maniobra; uno negativo indica necesidad de financiación a corto plazo.
+- **Qué expresa:** Capacidad para financiar la operativa con recursos corrientes.
+- **Lógica:** 
+  - Resta pasivo corriente al activo corriente.
+  - Resultado positivo indica disponibilidad neta a corto plazo.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** Selector (slicer)
-- **Qué muestra:** Años disponibles en el calendario para filtrar el informe.
-- **Funcionalidad:** Cambiar el contexto temporal al análisis por año fiscal.
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Selector por año del calendario.
+- **Funcionalidad:** Filtra todas las visualizaciones por año fiscal.
 
 ---
 
-## Visual: Proveedores (detalle)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de proveedores en el periodo.
-- **Funcionalidad:** Controlar importe pendiente a proveedores y su evolución.
+## Visual: Proveedores (total)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de obligaciones con proveedores.
+- **Funcionalidad:** Control del pasivo comercial y análisis de necesidades de pago.
 
 ---
 
 ## Visual: Activo no corriente (detalle)
-- **Tipo:** Tabla o tarjeta
-- **Qué muestra:** Desglose del activo no corriente por epígrafe.
-- **Funcionalidad:** Identificar componentes de la inversión a largo plazo.
+- **Tipo:** tabla / desglose
+- **Qué muestra:** Desglose del inmovilizado por epígrafes o subcuentas.
+- **Funcionalidad:** Permite identificar partidas significativas de inversión a largo plazo.
 
 ---
 
 ## Visual: Impuestos / beneficios
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe neto de impuestos y beneficios fiscales del periodo.
-- **Funcionalidad:** Ver impacto fiscal sobre el resultado del ejercicio.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Importe de impuestos sobre beneficios o cargas fiscales del periodo.
+- **Funcionalidad:** Evaluación del impacto fiscal en el resultado del ejercicio.
 
 ---
 
-## Visual: Disponible (tesorería disponible)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Saldos disponibles en cuentas líquidas (efectivo y equivalentes).
-- **Funcionalidad:** Indicador inmediato de liquidez disponible para operaciones.
+## Visual: Disponible (tesorería líquida)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Tesorería inmediata disponible (efectivo y equivalentes).
+- **Funcionalidad:** Indicador de liquidez inmediata para pagos urgentes.
 
 ---
 
 ## Visual: Pasivo no corriente
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Total de pasivo no corriente (deudas a largo plazo).
-- **Funcionalidad:** Evaluar estructura de deuda con vencimiento a largo plazo.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total del pasivo no corriente (deudas y obligaciones a largo plazo).
+- **Funcionalidad:** Análisis de la estructura financiera a largo plazo y riesgos asociados.
 
 ---
 
 ## Visual: Resultado de explotación
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Resultado operativo antes de elementos financieros y extraordinarios.
-- **Funcionalidad:** Medir eficacia operativa del negocio.
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Resultado operativo antes de resultados financieros y extraordinarios.
+- **Funcionalidad:** Medida de la rentabilidad de la actividad principal de la empresa.
 
 ---
 
-## Visual: Patrimonio neto 2 por mes/año
-- **Tipo:** Gráfico de tendencia acumulada
-- **Qué muestra:** Evolución alternativa o complementaria del patrimonio neto por mes y año.
-- **Funcionalidad:** Ofrecer otra perspectiva temporal del patrimonio y comprobar consistencia con otras series.
+## Visual: Patrimonio Neto (serie y acumulado)
+- **Tipo:** gráfico temporal acumulado
+- **Qué muestra:** Evolución del patrimonio neto y su acumulado por mes y año.
+- **Funcionalidad:** Visualiza la creación de recursos propios y su evolución dentro del ejercicio.
 
 ---
 
-## Visual: Tesorería acumulada por mes/año
-- **Tipo:** Gráfico de área acumulada
-- **Qué muestra:** Acumulado de tesorería 2 a lo largo del ejercicio.
-- **Funcionalidad:** Analizar tendencia de caja neta acumulada y planificar necesidades de liquidez.
+## Visual: Tesorería acumulada por mes
+- **Tipo:** gráfico temporal acumulado
+- **Qué muestra:** Tesorería acumulada por mes, mostrando tendencia de caja.
+- **Funcionalidad:** Ayuda a prever necesidades de liquidez y planificar pagos.
 
 ---
 
 ## Visual: Total PN y Pasivo
-- **
+- **Tipo:** KPI / métrica combinada
+- **Qué muestra:** Suma del patrimonio neto más pasivo (pasivo total + patrimonio).
+- **Funcionalidad:** Verifica que el total de pasivos y patrimonio iguala al activo total; control de equilibrio contable.
+
+---
+
+## Visual: Ingresos financieros
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de ingresos financieros (rendimientos, intereses cobrados).
+- **Funcionalidad:** Complemento del resultado financiero para análisis de resultados no operativos.
+
+---
+
+## Visual: Deudas corto plazo
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Total de deudas a corto plazo (obligaciones vencibles en el periodo próximo).
+- **Funcionalidad:** Control de vencimientos próximos y planificación de tesorería.
+
+---
+
+## Visual: Selector por trimestre
+- **Tipo:** selector (slicer)
+- **Qué muestra:** Selector del trimestre del calendario.
+- **Funcionalidad:** Filtra visualizaciones por trimestre para análisis estacional.
+
+---
+
+## Visual: Variación en provisiones
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Cambio en las provisiones registradas en el periodo.
+- **Funcionalidad:** Evaluación de ajustes por contingencias y su impacto en resultados.
+
+---
+
+## Visual: Tesorería (métrica)
+- **Tipo:** KPI / métrica
+- **Qué muestra:** Valor de tesorería operativa en el periodo seleccionado.
+- **Funcionalidad:** Control puntual de la caja disponible.
+
+---
+
+## Visual:

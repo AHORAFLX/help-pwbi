@@ -1,126 +1,125 @@
----
-
-## Visual: Evolución mensual de salidas de stock
-- **Tipo:** gráfico (serie temporal por mes)
-- **Qué muestra:** Volumen mensual de salidas de stock a lo largo del año, agrupado por *mes*.
-- **Funcionalidad:** Permite analizar tendencias de consumo/salida de producto mes a mes para identificar picos estacionales, caídas o patrones recurrentes. Se utiliza como eje temporal para comparar periodos y detectar necesidades de reposición.
+## Visual: Salidas de stock por mes
+- **Tipo:** gráfico
+- **Qué muestra:** Volumen de salidas de stock agrupado por mes cronológico.
+- **Funcionalidad:** Permite analizar la evolución mensual de las salidas de inventario para identificar picos de consumo, estacionalidad y tendencias. Sirve como eje temporal para comparar con entradas y valorar ritmo de rotación.
 
 ---
 
 ## Visual: Selector de proveedor
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de proveedores disponibles para filtrar el resto del informe.
-- **Funcionalidad:** Filtra todas las visualizaciones del informe por proveedor seleccionado, útil para aislar movimientos, pedidos y valoración de stock relacionados con un proveedor concreto.
+- **Qué muestra:** Lista de proveedores para filtrar el resto del informe.
+- **Funcionalidad:** Filtra todas las visualizaciones del informe por proveedor seleccionado, facilitando análisis de stock y movimientos por proveedor y permitiendo localizar rápidamente artículos y adquisiciones asociadas.
 
 ---
 
 ## Visual: Selector de estado de línea de compra
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Estado de las líneas de compra (por ejemplo: pendiente, recepcionada, anulada).
-- **Funcionalidad:** Permite filtrar movimientos y cantidades asociadas a líneas de compra según su estado operativo, facilitando el análisis de líneas abiertas o problemáticas.
+- **Qué muestra:** Estados de la línea de compra (por ejemplo: pendiente, recibido, cancelado).
+- **Funcionalidad:** Filtra las visualizaciones relacionadas con compras y movimientos de stock por el estado de cada línea, útil para aislar partidas pendientes de entrada o verificar líneas ya servidas.
 
 ---
 
-## Visual: Selector de mes (nombre del mes)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Nombres de los meses para seleccionar periodos mensuales.
-- **Funcionalidad:** Filtra todas las visualizaciones por mes seleccionado; se utiliza junto a la serie temporal para enfocarse en un mes concreto.
+## Visual: Selector de mes
+- **Tipo:** selector (slicer) / eje temporal
+- **Qué muestra:** Meses del calendario para filtrar o servir como eje temporal.
+- **Funcionalidad:** Permite acotar el análisis a meses concretos; se usa conjuntamente con los gráficos de entradas y salidas para comparar periodos concretos.
 
 ---
 
-## Visual: Evolución mensual de entradas de stock
-- **Tipo:** gráfico (serie temporal por mes)
-- **Qué muestra:** Volumen mensual de entradas de stock, agrupado por *mes*.
-- **Funcionalidad:** Permite analizar la recepción de mercancía a lo largo del tiempo para comprobar cadencias de suministro y comparar con las salidas de stock.
+## Visual: Entradas de stock por mes
+- **Tipo:** gráfico
+- **Qué muestra:** Volumen de entradas de stock agrupado por mes cronológico.
+- **Funcionalidad:** Muestra la evolución mensual de las recepciones de mercancía. Es clave para detectar variaciones en aprovisionamiento y para comparar con las salidas y con compras realizadas.
 
 ---
 
 ## Visual: Selector de empleado
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de empleados responsables o implicados en movimientos o compras.
-- **Funcionalidad:** Filtra el informe por empleado para atribuir movimientos o procesos operativos a responsables concretos (recepciones, pedidos, ajustes).
+- **Qué muestra:** Lista de empleados vinculados a movimientos o procesos de gestión de stock.
+- **Funcionalidad:** Filtra movimientos y registros por empleado responsable, útil para auditoría de operaciones y revisión de actividades por usuario.
 
 ---
 
 ## Visual: Selector de estado de cabecera de compra
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Estado de la cabecera del documento de compra (por ejemplo: abierto, cerrado, recibido).
-- **Funcionalidad:** Permite filtrar por estados a nivel de cabecera para ver sólo órdenes en un estado concreto y su impacto en el stock.
+- **Qué muestra:** Estados de la cabecera de compra (por ejemplo: borrador, confirmado, cerrado).
+- **Funcionalidad:** Permite filtrar por estado global de la compra, ayudando a distinguir entre pedidos gestionados y pedidos en proceso.
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Años disponibles en el periodo histórico del sistema.
-- **Funcionalidad:** Filtra todas las visualizaciones por año, permitiendo análisis interanuales o comparaciones por ejercicio.
+- **Qué muestra:** Años del calendario disponibles en el modelo.
+- **Funcionalidad:** Restringe el análisis a un año concreto para comparar periodos anuales o para activar cálculos YTD y comparativas anuales.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Empresas o sociedades gestionadas en el sistema.
-- **Funcionalidad:** Filtra todas las visualizaciones por empresa, obligatorio en entornos multiempresa para segmentar datos de stock y compras por entidad.
+- **Qué muestra:** Empresas o entidades del grupo para segmentar datos.
+- **Funcionalidad:** Filtra todo el informe por la empresa seleccionada, permitiendo análisis por unidad legal o por área de negocio.
 
 ---
 
-## Visual: Selector de almacén (global)
+## Visual: Selector de almacén
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de almacenes disponibles.
-- **Funcionalidad:** Filtra las visualizaciones por almacén seleccionado; sirve para aislar inventario, movimientos y valoración por ubicación física.
+- **Qué muestra:** Almacenes disponibles en el sistema.
+- **Funcionalidad:** Filtra los datos de stock, movimientos y valoraciones por almacén seleccionado, imprescindible para análisis por ubicación física o centro logístico.
 
 ---
 
-## Visual: Indicador YTD (año hasta la fecha)
+## Visual: Indicador YTD (Año hasta la fecha)
 - **Tipo:** KPI / selector
-- **Qué muestra:** Indicador de selección o flag *Year To Date* que permite limitar cálculos al acumulado del año en curso.
-- **Funcionalidad:** Activa o desactiva el modo acumulado YTD en medidas temporales, útil para comparar acumulados contra periodos anteriores.
+- **Qué muestra:** Indicador Year-to-Date del periodo activo (utilizado para activar o mostrar acumulados hasta la fecha).
+- **Funcionalidad:** Permite alternar o visualizar datos acumulados desde inicio de año hasta la fecha actual del filtro, facilitando comparaciones acumuladas y metas anuales.
 
 ---
 
-## Visual: Detalle de artículos por almacén (stock y valoración)
-- **Tipo:** tabla / gráfico tabular
-- **Qué muestra:** Listado de artículos por almacén con las siguientes métricas agregadas: stock disponible, stock reservado, stock en pedido, fechas de última entrada y última salida, y valoración de stock según coste y precio (tanto actuales como medios).
-- **Funcionalidad:** Sirve como vista operativa y de control patrimonial del inventario a nivel artículo-almacén. Permite:
-  - Identificar artículos obsoletos o con baja rotación por la ausencia de últimas entradas/salidas.
-  - Comprobar discrepancias entre stock físico y stock reservado/pedido.
-  - Valorar el stock a coste y a precio para análisis contable y de margen.
+## Visual: Detalle de stock por artículo y almacén
+- **Tipo:** tabla detallada
+- **Qué muestra:** Para cada artículo en cada almacén muestra:
+  - Cantidad total en stock.
+  - Cantidad reservada.
+  - Cantidad en pedido.
+  - Cantidad disponible para venta.
+  - Valoración del stock por coste actual y coste medio.
+  - Valoración del stock por precio actual y precio medio.
+  - Fechas de última entrada y última salida.
+- **Funcionalidad:** Proporciona la vista operativa principal para gestión de inventario y valoración económica. Facilita decisiones de reposición, control de stock comprometido y análisis de impacto económico del inventario por artículo y por ubicación.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Agregaciones de cantidades y valoración económica del inventario por artículo y almacén.
+- **Qué expresa:**
+  - *Stock* expresa la cantidad física total en el almacén para el artículo.
+  - *Stock reservado* expresa la cantidad comprometida para pedidos o producción.
+  - *Stock pedido* expresa la cantidad solicitada a proveedores pendiente de recepción.
+  - *Stock disponible* expresa la cantidad utilizable para venta/producción (stock menos reservado, ajustado por pedidos según política).
+  - *Valoraciones* expresan la valoración económica del inventario multiplicando unidades por los diferentes costes o precios indicados (coste actual, coste medio, precio actual, precio medio).
 - **Lógica:**
-  1. *Stock total* = suma de las unidades físicas registradas en el almacén.
-  2. *Stock reservado* = suma de unidades comprometidas para pedidos/ventas que no están disponibles para venta inmediata.
-  3. *Stock en pedido* = suma de unidades pedidas a proveedores pendientes de recepción.
-  4. *Stock disponible* = stock total menos stock reservado (representa la cantidad real disponible para servir pedidos).
-  5. *Valoración a coste actual* = suma por artículo de (unidades en stock * coste unitario actual).
-  6. *Valoración a coste medio* = suma por artículo de (unidades en stock * coste medio histórico).
-  7. *Valoración a precio actual/medio* = análogo a las valoraciones por coste, pero usando los precios de venta actuales o medios.
-  8. Las fechas de última entrada/salida se obtienen tomando el último registro de movimiento de entrada/salida por artículo y almacén.
+  1. Se agregan las cantidades por artículo y almacén sumando las existencias registradas.
+  2. El stock reservado se suma por las reservas activas asociadas al artículo.
+  3. El stock pedido suma las líneas de compra pendientes vinculadas al artículo.
+  4. La disponibilidad se calcula a nivel de presentación como: disponibilidad = stock - stock reservado (+/- tratamiento de stock pedido según política operativa).
+  5. Las valoraciones se calculan multiplicando las unidades relevantes por el coste o precio unitario correspondiente y sumando por artículo/almacén.
 
 ---
 
-## Visual: Historial de movimientos por artículo y almacén (movimiento y efecto)
-- **Tipo:** tabla de movimientos (ledger)
-- **Qué muestra:** Registro de movimientos de stock por fecha, tipo de movimiento y efecto (entrada/salida), con agregación de cantidades de compra cuando procede.
-- **Funcionalidad:** Proporciona trazabilidad detallada de cada movimiento de inventario por artículo y almacén. Permite reconstruir el historial para auditoría, conciliación de inventario y análisis de la procedencia de variaciones de stock.
+## Visual: Historial de movimientos y compras por artículo y almacén
+- **Tipo:** tabla de movimientos / ledger
+- **Qué muestra:** Registro histórico de movimientos de stock por fecha, indicando tipo de movimiento, efecto (entrada/salida) y la cantidad asociada; incluye la cantidad de compra asociada cuando procede.
+- **Funcionalidad:** Permite trazar el origen y destino de las variaciones de inventario a nivel de artículo y almacén. Es la herramienta principal para auditoría de movimientos, conciliación entre compras y entradas físicas y análisis de origen de salidas.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de cantidades asociadas a movimientos y su relación con compras.
+- **Qué expresa:**
+  - Cada fila expresa un evento de movimiento con fecha, tipo y efecto sobre el stock, y la cantidad de compra asociada cuando corresponde.
 - **Lógica:**
-  1. Se agrupan los movimientos por fecha y tipo para mostrar el flujo cronológico.
-  2. *Efecto* indica si el movimiento aumenta (entrada) o disminuye (salida) el stock.
-  3. Cuando el movimiento está relacionado con una compra, se agrega la cantidad de compra asociada para contrastar recepción vs. cantidad facturada/pedida.
-  4. Las cantidades presentadas son agregados por artículo/almacén y período seleccionado.
+  1. Se ordenan los movimientos por fecha dentro del contexto de artículo y almacén.
+  2. El *efecto* categoriza el movimiento como entrada (+) o salida (−) sobre el stock.
+  3. Para movimientos vinculados a compras, se agrega la cantidad remitida por la compra para facilitar la reconciliación.
+  4. Las cantidades se agregan por agrupación de las mismas claves (fecha, tipo, artículo, almacén) cuando procede.
 
 ---
 
-## Visual: Selector de artículo
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de artículos/productos disponibles para filtrar tablas y gráficos.
-- **Funcionalidad:** Permite centrar el análisis en un artículo concreto, útil para investigar rotación, valoración y movimientos históricos de un SKU específico.
-
----
-
-Notas operativas:
-- Los selectores de *mes*, *año*, *YTD*, *empresa*, *almacén*, *proveedor*, *empleado*, *estado de línea* y *estado de cabecera* funcionan como filtros globales que condicionan las tablas de stock y el histórico de movimientos.
-- No hay medidas DAX documentadas en el modelo proporcionado; las lógicas de cálculo anteriores se derivan de nombres funcionales de campos y del uso habitual en reporting de inventario.
+## Visual: Selector de artículo (búsqueda)
+- **Tipo:** selector (slicer) / buscador
+- **Qué muestra:** Listado o buscador de artículos para filtrar por producto.
+- **Funcionalidad:** Filtra todas las visualizaciones por artículo seleccionado, permitiendo focalizar análisis de stock, movimientos históricos y valoraciones a nivel de producto concreto.

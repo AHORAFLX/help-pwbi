@@ -1,233 +1,234 @@
----
-
-## Visual: Selección de tipo de factura
+## Visual: Selector de tipo de factura
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de los distintos *tipos de factura* disponibles en el modelo (por ejemplo: factura normal, factura rectificativa, proforma) para filtrar el resto del informe.
-- **Funcionalidad:** Permite segmentar todas las visualizaciones de la página por el tipo de documento facturado; actúa como filtro global para analizar sólo las facturas de interés.
+- **Qué muestra:** Permite filtrar el informe por el tipo de factura (por ejemplo: factura, nota de crédito, proforma).
+- **Funcionalidad:** Al seleccionar uno o varios tipos de factura se actualizan todas las visualizaciones de la página para analizar la facturación, número de facturas y métricas asociadas sólo para los tipos elegidos.
 
 ---
 
-## Visual: Facturación año anterior (KPI)
+## Visual: KPI — Facturación año anterior
 - **Tipo:** KPI
-- **Qué muestra:** Importe total facturado correspondiente al *año anterior* respecto al periodo seleccionado.
-- **Funcionalidad:** Indicador rápido para comparar el rendimiento del año anterior con el actual y servir de referencia para el análisis de evolución temporal.
+- **Qué muestra:** Importe total facturado en el año anterior.
+- **Funcionalidad:** Indicador rápido para comparar el desempeño histórico frente al año actual y como referencia en cálculos de variación interanual.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de facturación agregada en el periodo que corresponde al año natural anterior.
-- **Lógica:** 
-  1. Sumar los importes de facturación dentro del intervalo de fechas que comprende el año anterior al año activo en el contexto.
-  2. Respetar los filtros aplicados en la página (cliente, representante, planta, etc.).
+- **Qué expresa:** Total de facturación acumulada correspondiente al año anterior al seleccionado.
+- **Lógica:**  
+  1. Sumar los importes de facturación correspondientes al periodo anual anterior.  
+  2. Respetar los filtros de entidad aplicados (cliente, representante, planta, tipo de factura).
 
 ---
 
-## Visual: Facturación (total periodo seleccionado)
-- **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe facturado acumulado para el *periodo actualmente seleccionado* en el informe.
-- **Funcionalidad:** Valor principal de referencia para el análisis financiero; se utiliza como base para comparativas y cálculos de variación.
+## Visual: KPI — Facturación total (actual)
+- **Tipo:** KPI
+- **Qué muestra:** Importe total facturado en el periodo actualmente seleccionado (por defecto año en curso).
+- **Funcionalidad:** Valor principal del informe para medir ventas en el periodo seleccionado y comparar con objetivos o años previos.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de todos los importes facturados en el contexto de filtros activo.
-- **Lógica:** Sumar los importes de las facturas filtradas por las selecciones de usuario (fecha, cliente, empresa, etc.).
+- **Qué expresa:** Total de ventas facturadas en el periodo activo del informe.
+- **Lógica:**  
+  1. Sumar los importes de las facturas dentro del rango temporal seleccionado.  
+  2. Aplicar los filtros de segmento (cliente, empresa, etc.) definidos por el usuario.
 
 ---
 
-## Visual: Selector de representante
+## Visual: Selector de representante comercial
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *representantes comerciales* para filtrar los datos.
-- **Funcionalidad:** Permite segmentar ventas y KPIs por responsable comercial, facilitando análisis por cartera o desempeño individual.
+- **Qué muestra:** Lista de representantes comerciales para filtrar datos por vendedor.
+- **Funcionalidad:** Permite analizar facturación, pedidos y clientes por responsable comercial. Seleccionar un representante limita todas las visualizaciones al ámbito de ese vendedor.
 
 ---
 
 ## Visual: Selector de planta
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *plantas* (centros de producción/almacen) disponibles en el modelo.
-- **Funcionalidad:** Filtra todas las visualizaciones para analizar la facturación, pedidos y rentabilidad por planta.
+- **Qué muestra:** Plantas o centros logísticos para filtrar la información por origen de la venta.
+- **Funcionalidad:** Útil para desglosar facturación y rentabilidad por ubicación de producción o envío.
 
 ---
 
-## Visual: Crecimiento de facturación (porcentaje)
-- **Tipo:** KPI / indicador de cambio
-- **Qué muestra:** Porcentaje de *crecimiento o decrecimiento* de la facturación respecto al periodo de comparación (normalmente año anterior).
-- **Funcionalidad:** Mide la variación relativa de facturación; usado para detectar tendencias y valorar objetivos comerciales.
+## Visual: KPI — Crecimiento de facturación
+- **Tipo:** KPI (porcentaje)
+- **Qué muestra:** Variación porcentual de la facturación respecto al periodo de comparación (normalmente interanual).
+- **Funcionalidad:** Mide la evolución de las ventas en términos relativos y destaca tendencias de crecimiento o contracción.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Tasa de variación porcentual entre la facturación del periodo actual y la del periodo de comparación.
-- **Lógica:** 
-  1. Obtener facturación del periodo actual.
-  2. Obtener facturación del periodo de comparación (habitualmente año anterior).
-  3. Calcular ((Actual - Comparación) / Comparación) * 100.
-  4. Manejar casos de comparación cero para evitar divisiones por cero.
+- **Qué expresa:** Porcentaje de variación entre la facturación del periodo seleccionado y la facturación del periodo de referencia (p. ej. año anterior).
+- **Lógica:**  
+  1. Calcular facturación del periodo actual.  
+  2. Calcular facturación del periodo de comparación.  
+  3. Aplicar fórmula: (Facturación actual - Facturación comparación) / Facturación comparación.  
+  4. Mostrar con formato porcentual y, opcionalmente, con semáforo de variación.
 
 ---
 
-## Visual: Facturación año actual (KPI)
+## Visual: KPI — Facturación este año
 - **Tipo:** KPI
-- **Qué muestra:** Importe total facturado durante el *año en curso* (según la selección de año/periodo).
-- **Funcionalidad:** Indicador de rendimiento acumulado del año vigente para seguimiento de objetivos y comparativas.
+- **Qué muestra:** Total facturado en el año en curso hasta la fecha o hasta el filtro temporal activo.
+- **Funcionalidad:** Permite seguir la evolución acumulada del año y sirve como base para comparativas YTD y objetivos.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de importes facturados dentro del año natural activo.
-- **Lógica:** Sumar importes facturados filtrados al año en curso y demás filtros aplicados en la página.
+- **Qué expresa:** Sumatorio de la facturación para el año corriente según el calendario seleccionado.
+- **Lógica:**  
+  1. Filtrar datos al año corriente.  
+  2. Sumar importes de facturación respetando filtros adicionales.
 
 ---
 
-## Visual: Clientes activos (año actual) — KPI
+## Visual: KPI — Clientes activos (año actual)
 - **Tipo:** KPI
-- **Qué muestra:** Número de *clientes activos* en el año actual (clientes con al menos una operación/sale en el periodo).
-- **Funcionalidad:** Indicador de alcance comercial y base de clientes que han generado actividad en el año vigente.
+- **Qué muestra:** Número de clientes con actividad (facturación o pedidos) en el periodo del año actual.
+- **Funcionalidad:** Métrica de base para evaluar penetración comercial y retención en el periodo vigente.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de clientes con operaciones registradas en el periodo del año actual.
-- **Lógica:** 
-  1. Identificar clientes con facturación/pedidos en el año en curso.
-  2. Contar clientes distintos dentro de ese conjunto.
-  3. Respetar segmentaciones aplicadas (empresa, representante, provincia, etc.).
+- **Qué expresa:** Conteo de clientes únicos que han generado al menos una transacción en el año actual.
+- **Lógica:**  
+  1. Identificar transacciones dentro del año actual.  
+  2. Contar clientes distintos asociados a esas transacciones.
 
 ---
 
-## Visual: Rentabilidad mensual — Actual vs Anterior
+## Visual: Gráfico comparativo mensualmente — Rentabilidad (año actual vs año anterior)
 - **Tipo:** gráfico (líneas/columnas comparativas)
-- **Qué muestra:** Evolución mensual de la *rentabilidad* para el año actual frente al año anterior, con eje de meses.
-- **Funcionalidad:** Permite comparar mes a mes la rentabilidad entre años para identificar estacionalidad y meses con mejor/mayor margen.
+- **Qué muestra:** Evolución mensual de la rentabilidad para el año actual comparada con el año anterior.
+- **Funcionalidad:** Permite analizar la estacionalidad y comparar la eficiencia (margen/rentabilidad) mes a mes entre ambos años. El visual contiene 1 filtro activo (probablemente selección de rango de meses o YTD).
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Margen o rentabilidad (normalmente en porcentaje) calculada para cada mes del año.
-- **Lógica:** 
-  1. Calcular rentabilidad como relación entre resultado (beneficio) y facturación para cada mes.
-  2. Agregar por mes separando año actual y año anterior.
-  3. Mostrar ambas series en el mismo eje temporal para comparación.
-  4. La visual cuenta con un filtro de año para controlar el periodo mostrado.
+- **Qué expresa:** Rentabilidad mensual calculada por periodo para cada año.
+- **Lógica:**  
+  1. Calcular margen o ratio de rentabilidad por mes (p. ej. margen bruto / facturación).  
+  2. Mostrar series separadas para año actual y año anterior.  
+  3. Respetar el filtro de meses o acumulado aplicado.
 
 ---
 
 ## Visual: Selector de empresa
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *empresas* (entidades legales/centros) dentro del grupo.
-- **Funcionalidad:** Filtra el informe para analizar ventas, rentabilidad y clientes por empresa.
+- **Qué muestra:** Lista de empresas o unidades de negocio para filtrar los datos.
+- **Funcionalidad:** Cambiar el alcance del análisis al seleccionar una o varias empresas, actualizando todas las métricas y gráficos.
 
 ---
 
-## Visual: Evolución mensual de facturación — Actual vs Anterior
+## Visual: Gráfico comparativo mensualmente — Facturación (año actual vs año anterior)
 - **Tipo:** gráfico (líneas/columnas comparativas)
-- **Qué muestra:** Facturación por mes del *año actual* frente al *año anterior*, con eje de meses.
-- **Funcionalidad:** Visual de comparación temporal para detectar tendencias, estacionalidad y desviaciones entre años.
+- **Qué muestra:** Evolución mensual de la facturación del año actual frente al año anterior.
+- **Funcionalidad:** Permite visualizar tendencias de ventas, identificar meses de mayor actividad y comparar desempeño anual. El visual tiene 1 filtro activo (p. ej. selección de meses o acumulado).
 
 ### Cálculo o lógica de la medida
 - **Qué expresa:** Importe facturado por mes para cada año comparado.
-- **Lógica:** 
-  1. Agrupar la facturación por mes.
-  2. Separar series por año (actual y anterior).
-  3. Respetar filtros de contexto (empresa, planta, representante).  
-  4. La visual dispone de al menos un filtro de contexto activo (por ejemplo, selección de año).
+- **Lógica:**  
+  1. Agrupar facturación por mes y año.  
+  2. Mostrar dos series: año actual y año anterior.  
+  3. Aplicar filtros de selección de periodo o YTD según corresponda.
 
 ---
 
-## Visual: Clientes nuevos este año (KPI)
+## Visual: KPI — Clientes nuevos (año actual)
 - **Tipo:** KPI
-- **Qué muestra:** Número de *clientes nuevos* que han hecho su primera compra durante el año actual.
-- **Funcionalidad:** Indicador de captación que muestra la eficacia comercial en incorporación de nuevos clientes durante el ejercicio.
+- **Qué muestra:** Número de clientes que han realizado su primera compra en el año actual.
+- **Funcionalidad:** Indicador de captación que ayuda a medir la eficacia comercial y de marketing en el periodo.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de clientes cuya primera fecha de operación coincide con el año en curso.
-- **Lógica:** 
-  1. Identificar la fecha de primera operación por cliente.
-  2. Contar los clientes cuya primera operación cae dentro del año en curso.
-  3. Considerar filtros de segmento si se aplican.
+- **Qué expresa:** Conteo de clientes cuya primera transacción registrada corresponde al año actual.
+- **Lógica:**  
+  1. Determinar la fecha de primera transacción por cliente.  
+  2. Contar aquellos cuya fecha inicial cae en el año actual.
 
 ---
 
-## Visual: Selector de tipo de acumulado (YTD)
+## Visual: Selector acumulado año (YTD)
 - **Tipo:** selector (slicer / toggle)
-- **Qué muestra:** Opción para alternar la vista entre valores acumulados *Year-to-Date* y valores por periodo completo.
-- **Funcionalidad:** Cambia el comportamiento temporal de las medidas para mostrar acumulados hasta la fecha o valores periódicos.
+- **Qué muestra:** Opción para activar o desactivar el cálculo acumulado hasta la fecha (Year To Date).
+- **Funcionalidad:** Al activar YTD, varias visualizaciones cambian a mostrar valores acumulados desde inicio de año hasta la fecha seleccionada; si está desactivado, muestran valores por periodo (por ejemplo, mes).
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Selección que controla si las medidas se calculan como acumulado desde el inicio del año.
+- **Lógica:**  
+  1. Si YTD activo, sumar valores desde 1 de enero hasta la fecha seleccionada.  
+  2. Si YTD inactivo, mostrar valores del periodo exacto seleccionado (p. ej. mes).
 
 ---
 
 ## Visual: Selector de año
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *años* disponibles en el calendario para filtrar el análisis.
-- **Funcionalidad:** Determina el año en contexto para las medidas (KPI y series temporales) y para las comparativas interanuales.
+- **Qué muestra:** Años disponibles en el calendario para filtrar los datos.
+- **Funcionalidad:** Cambiar el año de análisis para todas las métricas y comparativas interanuales.
 
 ---
 
 ## Visual: Selector de cliente
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *clientes* para filtrar los datos.
-- **Funcionalidad:** Permite focalizar el análisis en un cliente concreto o en un conjunto de clientes seleccionados.
+- **Qué muestra:** Lista de clientes para filtrar el informe por cliente específico.
+- **Funcionalidad:** Permite analizar facturación, rentabilidad y pedidos a nivel de cliente. Al seleccionar un cliente, se actualizan las tablas y KPI relacionados.
 
 ---
 
-## Visual: Selector de mes
+## Visual: Selector de mes (por nombre)
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *meses* para filtrar las visualizaciones por periodo mensual.
-- **Funcionalidad:** Filtra gráficos y KPIs al mes seleccionado, útil para análisis puntual o comparaciones mensuales.
+- **Qué muestra:** Meses del año por su nombre para filtrar visualizaciones mensuales.
+- **Funcionalidad:** Filtrar análisis por mes concreto o por rango de meses para comparar periodos dentro del año.
 
 ---
 
-## Visual: Pedidos totales (último periodo)
+## Visual: KPI — Pedidos totales (último periodo)
 - **Tipo:** KPI
-- **Qué muestra:** Número total de *pedidos* registrados en el *último periodo* definido (por ejemplo, último mes o última semana según configuración).
-- **Funcionalidad:** Indicador operativo para seguimiento inmediato del volumen de pedidos en el periodo más reciente.
+- **Qué muestra:** Número total de pedidos registrados en el último periodo disponible o en el periodo seleccionado.
+- **Funcionalidad:** Indica la carga operativa reciente y sirve como referencia para correlacionar con facturación. El visual tiene 1 filtro activo (probablemente ligado a la selección temporal o a un segmento específico).
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de pedidos en el último periodo de referencia.
-- **Lógica:** 
-  1. Determinar el último periodo completo en el calendario (definido por la configuración del informe).
-  2. Contar pedidos asociados a ese periodo.
-  3. Aplicar filtros contextuales activos.
+- **Qué expresa:** Conteo de pedidos en el último periodo definido por el informe.
+- **Lógica:**  
+  1. Identificar el periodo más reciente o el periodo seleccionado.  
+  2. Contar todas las órdenes/pedidos emitidos en ese periodo.
 
 ---
 
-## Visual: Tabla / gráfico de facturación por cliente (año actual)
-- **Tipo:** tabla o gráfico (lista/ranking)
-- **Qué muestra:** Facturación del *año actual* desglosada por cliente, mostrando importes por cliente en el periodo.
-- **Funcionalidad:** Permite identificar clientes con mayor volumen de facturación, ordenar, y profundizar para análisis de cartera y gestión comercial.
+## Visual: Tabla — Clientes y facturación del año actual
+- **Tipo:** tabla (detalle)
+- **Qué muestra:** Lista de clientes con su importe facturado en el año actual.
+- **Funcionalidad:** Permite analizar contribución por cliente, ordenar por importe y detectar grandes cuentas o clientes con facturación baja. Es útil para exportar o profundizar en la cartera.
 
 ---
 
 ## Visual: Selector de provincia
 - **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de *provincias* para segmentación geográfica.
-- **Funcionalidad:** Filtra las métricas y series por ubicación geográfica del cliente o punto de venta.
+- **Qué muestra:** Provincias para filtrar los datos geográficamente.
+- **Funcionalidad:** Analizar facturación y clientes por área geográfica, útil para distribución y logística.
 
 ---
 
-## Visual: Número de facturas este año (KPI)
+## Visual: KPI — Número de facturas este año
 - **Tipo:** KPI
-- **Qué muestra:** Cantidad total de *facturas emitidas* durante el año en curso.
-- **Funcionalidad:** Métrica de actividad operativa que complementa la facturación económica con el volumen de documentos emitidos.
+- **Qué muestra:** Cantidad de facturas emitidas en el año en curso (o en el periodo seleccionado).
+- **Funcionalidad:** Métrica operativa para evaluar volumen de transacciones y definir ratios promedio por factura.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de facturas registradas en el año natural actual.
-- **Lógica:** 
-  1. Contar facturas cuyo fecha de emisión pertenezca al año en curso.
-  2. Respetar filtros (empresa, planta, tipo de factura).
+- **Qué expresa:** Conteo de documentos de facturación emitidos en el año actual.
+- **Lógica:**  
+  1. Filtrar registros de facturas por el año en curso.  
+  2. Contar las facturas válidas según criterios de negocio (p. ej. excluir anuladas).
 
 ---
 
-## Visual: Crecimiento de clientes (índice escalado)
-- **Tipo:** KPI / indicador de crecimiento
-- **Qué muestra:** Variación o crecimiento del *número de clientes* en formato escalado o índice (por ejemplo, puntos o porcentaje).
-- **Funcionalidad:** Monitorea la evolución de la base de clientes y facilita la comparación de crecimiento en periodos consecutivos.
+## Visual: KPI — Crecimiento de clientes (escala)
+- **Tipo:** KPI (porcentaje)
+- **Qué muestra:** Variación porcentual del número de clientes respecto al periodo de comparación, con posible escalado/segmentación.
+- **Funcionalidad:** Mide la evolución de la base de clientes y permite identificar tasas de crecimiento o pérdida por segmentación.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Tasa o índice de crecimiento de la base de clientes entre dos periodos comparados.
-- **Lógica:** 
-  1. Calcular número de clientes en periodo actual y periodo de referencia.
-  2. Calcular la variación absoluta y/o porcentual.
-  3. Aplicar escala o normalización si es necesario para la visualización.
+- **Qué expresa:** Porcentaje de cambio en el número de clientes entre dos periodos comparados.
+- **Lógica:**  
+  1. Contar clientes en periodo actual.  
+  2. Contar clientes en periodo de comparación.  
+  3. Calcular (Actual - Comparación) / Comparación y aplicar formato porcentual.
 
 ---
 
-## Visual: Clientes activos (año anterior) — KPI
+## Visual: KPI — Clientes activos (año anterior)
 - **Tipo:** KPI
-- **Qué muestra:** Número de *clientes activos* durante el año anterior.
-- **Funcionalidad:** Referencia histórica que permite comparar la base de clientes activos año contra año.
+- **Qué muestra:** Número de clientes con actividad en el año anterior.
+- **Funcionalidad:** Referencia histórica para comparar retención y actividad con respecto al año actual. El visual dispone de 1 filtro activo (por ejemplo, segmentación por tipo de cliente).
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de clientes con actividad en el año anterior.
-- **Lógica:** 
-  1. Identificar clientes con operaciones en el año natural anterior.
-  2. Contar clientes distintos y aplicar los filtros de contexto.
-
----
+- **Qué expresa:** Conteo de clientes activos en el año precedente al seleccionado.
+- **Lógica:**  
+  1. Filtrar transacciones al año anterior.  
+  2. Contar clientes únicos con transacciones en ese periodo.

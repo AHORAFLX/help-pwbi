@@ -1,185 +1,205 @@
-## Visual: Pedidos retrasados — año anterior
+## Visual: Número de pedidos retrasados (año anterior)
 - **Tipo:** KPI
-- **Qué muestra:** Cuenta de pedidos que estuvieron retrasados durante el año anterior.
-- **Funcionalidad:** Permite comparar el volumen de pedidos con retraso del año pasado frente a periodos actuales o segmentaciones aplicadas en la página. Actúa como referencia histórica para evaluar la evolución de la puntualidad en la entrega.
+- **Qué muestra:** *Conteo de pedidos que resultaron con retraso en el año anterior.*
+- **Funcionalidad:** Sirve para comparar el volumen de pedidos con incidencias de entrega entre el año anterior y el periodo actual o seleccionado. Permite identificar tendencias en cumplimiento logístico año a año.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Número total de pedidos considerados "retrasados" dentro del periodo del año anterior.
+- **Qué expresa:** Número total de pedidos con retraso en el periodo correspondiente al año precedente.
 - **Lógica:** 
-  1. Filtrar pedidos por fecha dentro del rango del año anterior.
-  2. Aplicar la condición que clasifica un pedido como retrasado (p. ej. fecha real de entrega > fecha compromiso).
-  3. Contar los pedidos que cumplen la condición.
+  1. Filtrar pedidos cuya fecha de compromiso pertenezca al año anterior.
+  2. Contar pedidos que cumplen la condición de retraso (fecha de entrega real > fecha comprometida o indicador de retraso activo).
+  3. Devolver el total agregado.
 
 ---
 
 ## Visual: Selector de mes
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de meses para filtrar la información del informe por mes natural.
-- **Funcionalidad:** Al seleccionar uno o varios meses, actualiza todas las visualizaciones de la página para mostrar datos sólo del/los mes(es) elegido(s). Es la principal palanca temporal para análisis mensuales.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de meses del calendario por nombre (enero, febrero, ...).*
+- **Funcionalidad:** Permite filtrar todas las visualizaciones de la página por mes. Al seleccionar uno o varios meses, las métricas y gráficos se recalculan para el periodo elegido.
 
 ---
 
 ## Visual: Selector de año
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de años disponibles en el calendario del modelo.
-- **Funcionalidad:** Filtra el informe por año natural. Se utiliza para comparar años completos o para activar cálculos temporales (año actual, año pasado, YTD).
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de años disponibles en el modelo.*
+- **Funcionalidad:** Filtra el resto de visualizaciones por año. Útil para comparar periodos anuales y revisar métricas históricas.
 
 ---
 
-## Visual: Pedidos retrasados — periodo actual
+## Visual: Número de pedidos retrasados (periodo actual)
 - **Tipo:** KPI
-- **Qué muestra:** Número de pedidos retrasados en el periodo actualmente seleccionado (mes/año/filtros aplicados).
-- **Funcionalidad:** Indicador operativo para monitorizar la puntualidad en el periodo en curso y detectar aumentos o mejoras en los retrasos.
+- **Qué muestra:** *Conteo de pedidos con retraso en el periodo actualmente seleccionado.*
+- **Funcionalidad:** Indica la magnitud del problema de entregas para el periodo en curso o seleccionado mediante los selectores de fecha.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de pedidos con estado de retraso dentro del contexto actual de filtros.
+- **Qué expresa:** Total de pedidos en estado de retraso dentro del contexto temporal activo.
 - **Lógica:** 
-  1. Aplicar filtros de página (fecha, cliente, planta, etc.).
-  2. Identificar pedidos con condición de retraso.
-  3. Contar los pedidos resultantes.
+  1. Aplicar los filtros de calendario activos.
+  2. Contar pedidos cuya condición de retraso sea verdadera.
+  3. Mostrar el total resultante.
 
 ---
 
 ## Visual: Selector de provincia
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de provincias de envío o facturación.
-- **Funcionalidad:** Permite segmentar el análisis por ámbito geográfico (provincia). Al aplicar una provincia, las métricas (retrasos, facturación, número de pedidos) se recalculan para esa región.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de provincias geográficas asociadas a pedidos o clientes.*
+- **Funcionalidad:** Filtra las visualizaciones por zona geográfica, permitiendo analizar retrasos, volúmenes y facturación por provincia.
 
 ---
 
-## Visual: Detalle de pedidos (tabla con fecha, cliente, planta, importe, representante, días de retraso)
-- **Tipo:** tabla / listado detallado
-- **Qué muestra:** Lista de líneas de pedido con columnas clave: identificador/serie de pedido, fecha del pedido, cliente, planta, importe por línea, descripción del pedido, representante y días de retraso por línea.
-- **Funcionalidad:** Herramienta de análisis transaccional para revisar casos concretos de pedidos y sus líneas. Permite ordenar, filtrar y exportar registros para investigarlos en detalle. Indica qué pedidos y líneas generan retrasos y su impacto económico.
+## Visual: Tabla detallada de pedidos
+- **Tipo:** Tabla / tabla expandida
+- **Qué muestra:** *Listado de pedidos con columnas de fecha de pedido, cliente, planta, importe por línea, descripción del pedido, representante y días de retraso por línea. Incluye identificación de pedido y serie.*
+- **Funcionalidad:** Permite explorar el detalle de cada pedido y sus líneas, identificar qué pedidos y líneas presentan retraso, revisar importes y responsables comerciales o plantas implicadas. Facilita la trazabilidad y análisis de excepciones.
 
-### Detalle funcional
-- **Filtros aplicados:** Este visual tiene 2 filtros específicos activos a nivel visual (se usan para acotar la tabla según criterios operativos).
-- **Interacciones habituales:** Seleccionar una fila para cruzar con otras visualizaciones, ordenar por días de retraso o por importe, exportar a CSV para auditoría.
+### Columnas principales incluidas (interpretadas)
+- Fecha del pedido
+- Cliente
+- Planta
+- Importe por línea
+- Descripción del pedido
+- Representante
+- Días de retraso por línea
+- Identificador y serie del pedido
 
 ---
 
-## Visual: Pedidos totales — último periodo
-- **Tipo:** KPI
-- **Qué muestra:** Total de pedidos en el último periodo comparativo (p. ej. mes anterior o último periodo completo según configuración).
-- **Funcionalidad:** Permite medir la actividad comercial reciente y compararla con periodos anteriores o con objetivos.
+## Visual: Pedidos totales (último periodo)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** *Número total de pedidos en el último periodo definido (por ejemplo, último mes o último año según contexto del informe).*
+- **Funcionalidad:** Proporciona una visión rápida del volumen reciente de pedidos para comparar con periodos anteriores.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Total de pedidos contabilizados en el periodo "último" definido en el modelo.
+- **Qué expresa:** Volumen agregado de pedidos en el periodo inmediato anterior o más reciente.
 - **Lógica:** 
-  1. Determinar el periodo "último" según la lógica temporal del informe (p. ej. mes anterior).
-  2. Contar pedidos cuya fecha cae en ese periodo.
+  1. Determinar el periodo “último” según la lógica del modelo (último mes, última semana, último año).
+  2. Contar todos los pedidos cuya fecha cae en ese periodo.
+  3. Mostrar el resultado como KPI.
 
 ---
 
 ## Visual: Importe facturado
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Importe total facturado en el contexto de filtros aplicados.
-- **Funcionalidad:** Indicador económico principal para seguimiento de facturación. Sirve para medir ingresos realizados y comparar con objetivos o periodos anteriores.
+- **Qué muestra:** *Importe total facturado en el periodo seleccionado.*
+- **Funcionalidad:** Indica la facturación asociada a pedidos en el contexto temporal y de filtros actuales; sirve para relacionar retrasos con impacto económico.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Suma de importes asociados a facturas o a líneas facturadas dentro del contexto seleccionado.
+- **Qué expresa:** Suma de importes facturados para los pedidos incluidos por los filtros activos.
 - **Lógica:** 
-  1. Filtrar registros marcados como facturados.
-  2. Sumar el importe de factura o importe de línea correspondiente.
+  1. Filtrar pedidos facturados en el periodo.
+  2. Sumar el importe neto de las líneas o facturas asociadas.
+  3. Presentar el total.
 
 ---
 
-## Visual: Media de días de preparación de pedidos (por pedido)
+## Visual: Media de días de preparación de pedidos
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Media aritmética de los días que se tardan en preparar un pedido desde su registro hasta su preparación lista.
-- **Funcionalidad:** Indicador operativo para controlar la eficiencia en la preparación de pedidos y detectar variaciones por planta, representante o cliente.
+- **Qué muestra:** *Promedio de días necesarios para preparar pedidos antes del envío.*
+- **Funcionalidad:** Permite monitorizar la eficiencia del proceso de preparación. Un valor alto indica cuellos de botella en almacén o preparación de pedidos.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Tiempo medio (en días) de preparación por pedido.
+- **Qué expresa:** Tiempo medio (en días) desde inicio de preparación hasta que el pedido está listo para envío.
 - **Lógica:** 
-  1. Para cada pedido calcular la diferencia en días entre fechas relevantes (registro -> preparado).
-  2. Calcular la media de esas diferencias en el conjunto filtrado.
+  1. Para cada pedido, calcular días de preparación (fecha fin preparación − fecha inicio).
+  2. Agregar por media aritmética en el contexto filtrado.
+  3. Mostrar la media resultante.
 
 ---
 
 ## Visual: Selector de empresa
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de empresas del grupo o unidades jurídicas disponibles en el modelo.
-- **Funcionalidad:** Permite aislar datos por empresa para análisis por unidad legal o filial.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Lista de empresas o entidades comerciales del grupo.*
+- **Funcionalidad:** Filtra los datos por empresa, útil cuando el modelo contiene múltiples empresas o unidades de negocio.
 
 ---
 
 ## Visual: Selector de tipo de factura
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Tipos de factura (p. ej. factura normal, rectificativa, proforma) según el catálogo del modelo.
-- **Funcionalidad:** Filtra el análisis por naturaleza de la factura, útil para separar facturación real de documentos informativos o de ajuste.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Tipos de factura disponibles (por ejemplo, proforma, crédito, normal).*
+- **Funcionalidad:** Permite segmentar métricas y tablas por tipo de documento fiscal, facilitando análisis de facturación y control administrativo.
 
 ---
 
 ## Visual: Selector de cliente (slicer global)
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de clientes para filtrar el informe.
-- **Funcionalidad:** Permite focalizar el análisis en uno o varios clientes y recalcular métricas de pedidos, retrasos y facturación específicamente para ellos.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de clientes.*
+- **Funcionalidad:** Filtra el resto de visualizaciones por cliente, para analizar pedidos, retrasos y facturación por cliente concreto.
 
 ---
 
-## Visual: Pedidos totales — periodo anterior
-- **Tipo:** KPI
-- **Qué muestra:** Total de pedidos en el periodo anterior al actualmente comparado (por ejemplo, año anterior o mes anterior).
-- **Funcionalidad:** Sirve como referencia histórica para comparar actividad comercial y tendencias.
+## Visual: Pedidos totales (periodo pasado)
+- **Tipo:** KPI / tarjeta
+- **Qué muestra:** *Número total de pedidos en el periodo equivalente al comparativo (p. ej. periodo pasado o mismo periodo del año anterior).*
+- **Funcionalidad:** Facilita comparativas temporales (actual vs pasado) para detectar variaciones en volumen de pedidos.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Número total de pedidos en el periodo previo definido en la comparación.
+- **Qué expresa:** Conteo de pedidos en el periodo histórico seleccionado para comparación.
 - **Lógica:** 
-  1. Identificar el periodo anterior correspondiente al actual.
-  2. Contar pedidos con fecha en ese periodo.
+  1. Determinar el periodo de referencia pasado (mes anterior, mismo periodo año anterior, etc.).
+  2. Contar pedidos con fecha dentro del periodo de comparación.
+  3. Devolver el resultado agregado.
 
 ---
 
-## Visual: Acumulado año (YTD)
-- **Tipo:** selector / indicador temporal
-- **Qué muestra:** Estado de acumulado del año (YTD) o filtro que activa cálculos acumulados desde inicio de año hasta la fecha seleccionada.
-- **Funcionalidad:** Al activarlo, varias métricas pasan a mostrarse como acumulado del año, facilitando comparativas YTD frente a objetivos o al año anterior.
+## Visual: Selector YTD (Año hasta la fecha)
+- **Tipo:** Selector / indicador temporal
+- **Qué muestra:** *Opción para aplicar el filtro "Año hasta la fecha" (YTD) sobre las fechas.*
+- **Funcionalidad:** Activa el contexto temporal acumulado desde el inicio del año hasta la fecha seleccionada, útil para métricas acumuladas y comparativas YTD.
 
 ---
 
-## Visual: Retrasos por cliente (clientes vs pedidos retrasados)
-- **Tipo:** gráfico (barra)
-- **Qué muestra:** Número de pedidos con retraso desglosado por cliente.
-- **Funcionalidad:** Identifica clientes con mayor incidencia de pedidos retrasados, permitiendo priorizar acciones comerciales u operativas para reducir incidencias.
+## Visual: Cliente vs. número de pedidos retrasados
+- **Tipo:** Gráfico (barra / columna)
+- **Qué muestra:** *Número de pedidos retrasados segmentado por cliente.*
+- **Funcionalidad:** Permite identificar clientes con mayor incidencia de retrasos, priorizar investigaciones y acciones comerciales o logísticas.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Conteo de pedidos retrasados agrupado por cliente.
+- **Qué expresa:** Para cada cliente, el total de pedidos con retraso en el contexto filtrado.
 - **Lógica:** 
-  1. Aplicar contexto de página.
-  2. Filtrar pedidos retrasados.
-  3. Agrupar por cliente y contar para cada grupo.
+  1. Agrupar pedidos por cliente.
+  2. Contar los pedidos considerados retrasados en cada grupo.
+  3. Ordenar o destacar clientes con mayor número de incidencias.
 
 ---
 
-## Visual: Volumen de pedidos por cliente (número de pedidos por cliente)
-- **Tipo:** gráfico (barra)
-- **Qué muestra:** Número total de pedidos desglosado por cliente.
-- **Funcionalidad:** Permite comparar la actividad por cliente, detectar clientes con alto volumen de pedidos y cruzar con la métrica de retrasos para evaluar impacto relativo.
+## Visual: Cliente vs. número total de pedidos
+- **Tipo:** Gráfico (barra / columna)
+- **Qué muestra:** *Número total de pedidos por cliente.*
+- **Funcionalidad:** Muestra el peso de cada cliente en el volumen de pedidos; se usa junto al gráfico de retrasos para calcular tasas de retraso por cliente.
+
+### Cálculo o lógica de la medida
+- **Qué expresa:** Conteo de pedidos por cliente en el contexto activo.
+- **Lógica:** 
+  1. Agrupar pedidos por cliente.
+  2. Contar pedidos por grupo.
+  3. Mostrar valores absolutos y permitir comparativa con pedidos retrasados.
 
 ---
 
-## Visual: Selector de representante
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Lista de representantes comerciales.
-- **Funcionalidad:** Filtra el informe por representante para analizar su cartera, número de pedidos, retrasos y facturación atribuida.
+## Visual: Selector de representante comercial
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de representantes o comerciales.*
+- **Funcionalidad:** Filtra los datos por responsable comercial, facilitando análisis de desempeño y relación entre gestión comercial y cumplimiento de pedidos.
 
 ---
 
 ## Visual: Media de días de preparación por línea
 - **Tipo:** KPI / tarjeta
-- **Qué muestra:** Tiempo medio en días para preparar una línea de pedido.
-- **Funcionalidad:** Complementa la media por pedido mostrando eficiencia a nivel de línea; útil cuando las líneas tienen tiempos de preparación heterogéneos.
+- **Qué muestra:** *Promedio de días de preparación calculado a nivel de línea de pedido.*
+- **Funcionalidad:** Complementa la media por pedido, permitiendo identificar si determinadas líneas o productos incrementan el tiempo de preparación.
 
 ### Cálculo o lógica de la medida
-- **Qué expresa:** Media de días de preparación calculada sobre cada línea de pedido.
+- **Qué expresa:** Tiempo medio de preparación medido por línea de pedido.
 - **Lógica:** 
-  1. Para cada línea calcular diferencia de fechas (registro -> preparada).
-  2. Calcular la media de esas diferencias en el conjunto filtrado.
+  1. Para cada línea, calcular días de preparación.
+  2. Realizar media aritmética sobre todas las líneas en el contexto filtrado.
+  3. Presentar el valor promedio.
 
 ---
 
 ## Visual: Selector de planta
-- **Tipo:** selector (slicer)
-- **Qué muestra:** Listado de plantas o centros productivos.
-- **Funcionalidad:** Permite segmentar los análisis por centro logístico/producción para evaluar desempeño operativo y retrasos por ubicación.
+- **Tipo:** Selector (slicer)
+- **Qué muestra:** *Listado de plantas o centros productivos/logísticos.*
+- **Funcionalidad:** Filtra las visualizaciones por planta para analizar desempeño operativo (preparación, retrasos, volumen) por centro.
+
+---
