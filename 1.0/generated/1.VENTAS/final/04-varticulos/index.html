@@ -1,0 +1,3063 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../03-vclientes/">
+      
+      
+        <link rel="next" href="../05-varticulos-an%C3%A1lisis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>V.ARTICULOS - Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/custom-colors.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/base.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/code-highlighting.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/css-class-components.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/404-error.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-modal.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-copy.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-namepropagator.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-versions.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flags/flags.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flexygo/utils.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flexygo/flexygo-icons.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pagina-varticulos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../../../../material/chart-bar" alt="logo">
+
+      Docs
+    </a>
+    <fh-versions></fh-versions>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+      </div>
+    </div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="darkmode" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8m0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0M8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0M3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8m13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8m-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13m3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061M2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+    <div class="fh-sidebar md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+      <div class="fh-sidebarheader">
+        <a href="../../../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+          
+  <img src="../../../../material/chart-bar" alt="logo">
+
+          Docs
+        </a>
+        <fh-versions></fh-versions>
+      </div>
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+    
+    <ul class="md-nav__list" data-md-scrollfix="">
+        
+            
+            
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+        
+            
+            
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.VENTAS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.VENTAS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-ventas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VENTAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-vmapa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.MAPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-vclientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facturación total
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.ARTICULOS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.ARTICULOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#pagina-varticulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Página: V.ARTICULOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-comparativa-de-ventas-por-articulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Comparativa de ventas por artículo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-provincia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de provincia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-ventas-por-subfamilia-nivel-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Ventas por subfamilia (Nivel 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-articulos-en-catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de artículos en catálogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-planta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de planta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-ano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de año
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-filtro-por-tipo-de-documento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Filtro por tipo de documento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-top-articulos-por-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Top artículos por ventas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-representante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de representante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de mes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-jerarquia-de-familias-y-articulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Jerarquía de familias y artículos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-facturacion-ano-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Facturación — año actual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Facturación — año actual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-empresa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de empresa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-ytd-ano-a-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector YTD (Año a fecha)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Selector YTD (Año a fecha)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida-modo-ytd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida (modo YTD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-subfamilias-vendidas-nivel-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de subfamilias vendidas (Nivel 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-familias-vendidas-nivel-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de familias vendidas (Nivel 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-facturacion-ano-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Facturación — año anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Facturación — año anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-ventas-por-familia-nivel-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Ventas por familia (Nivel 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-filtro-de-ventas-facturadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Filtro de ventas facturadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-varticulos-an%C3%A1lisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.ARTICULOS ANÁLISIS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-vpedidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.PEDIDOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-vrepresentantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-vrentabilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.RENTABILIDAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-vrentabilidad-gr%C3%A1ficos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.RENTABILIDAD GRÁFICOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-vgenerador-informes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.GENERADOR INFORMES — Generador de informes (Autoservicio BI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.COMPRAS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.COMPRAS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2">
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/01-compras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COMPRAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/02-cproveedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.PROVEEDORES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/03-carticulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.ARTICULOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/04-cdetalles-pedidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.DETALLES PEDIDOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/05-cfacturaci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.FACTURACIÓN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/06-cstocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.STOCKS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/07-cpendientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.PENDIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/08-cgenerador-informes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.GENERADOR INFORMES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.CRM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3.CRM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../3.CRM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2">
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../3.CRM/final/01-crm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../3.CRM/final/02-crmradiografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.RADIOGRAFIA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../3.CRM/final/03-crmdetalles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.DETALLES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../3.CRM/final/04-crmoportunidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.OPORTUNIDADES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.FINANCIERO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.FINANCIERO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/01-financiero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FINANCIERO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/02-finbalance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.BALANCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/03-fincta-resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.CTA RESULTADOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/04-findiario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.DIARIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/05-finagin-clientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.AGIN CLIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/06-finagin-proveedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.AGIN PROVEEDORES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/07-finconfiguraci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.CONFIGURACIÓN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5.PROYECTOS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2">
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/01-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/02-proy-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/03-proy-detalle-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. DETALLE PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/04-proy-clientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. CLIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/05-proy-empleados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. EMPLEADOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+    </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+  
+  <div class="fh-maincontainer">
+    
+      <div class="md-content" data-md-component="content">
+        <article class="md-content__inner md-typeset">
+          
+            
+
+
+
+  <h1>V.ARTICULOS</h1>
+
+<h2 id="pagina-varticulos">Página: V.ARTICULOS<a class="headerlink" href="#pagina-varticulos" title="Permanent link">¶</a></h2>
+<h2 id="visual-comparativa-de-ventas-por-articulo">Visual: Comparativa de ventas por artículo<a class="headerlink" href="#visual-comparativa-de-ventas-por-articulo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (ranking / barras)</li>
+<li><strong>Qué muestra:</strong> Volumen de ventas por artículo en valor y unidades, permitiendo comparar el comportamiento entre artículos.</li>
+<li><strong>Funcionalidad:</strong> Identificar los artículos con mayor y menor contribución a la facturación y al número de unidades; sirve para priorizar análisis de gama, márgenes o rotación. Posible interacción con seleccionadores para filtrar por periodo, provincia, planta, representante o cliente.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-provincia">Visual: Selector de provincia<a class="headerlink" href="#visual-selector-de-provincia" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de provincias disponibles en los datos.</li>
+<li><strong>Funcionalidad:</strong> Filtrar todo el informe por provincia seleccionada, permitiendo segmentar las métricas de ventas y catálogo por ámbito geográfico.</li>
+</ul>
+<hr>
+<h2 id="visual-ventas-por-subfamilia-nivel-2">Visual: Ventas por subfamilia (Nivel 2)<a class="headerlink" href="#visual-ventas-por-subfamilia-nivel-2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (barra / tabla agregada)</li>
+<li><strong>Qué muestra:</strong> Facturación total y unidades vendidas desglosadas por <em>subfamilia</em> de artículo (familia nivel 2).</li>
+<li><strong>Funcionalidad:</strong> Comparar rendimiento comercial entre subfamilias; detectar subfamilias con mayor facturación o con mayor número de unidades vendidas. Permite drilling up/down hacia familias superiores o filtrar otros visuales al seleccionar una subfamilia.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-articulos-en-catalogo">Visual: Número de artículos en catálogo<a class="headerlink" href="#visual-numero-de-articulos-en-catalogo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Cuenta de artículos presentes en el catálogo (artículos activos o registrados).</li>
+<li><strong>Funcionalidad:</strong> Indicador de tamaño del catálogo; útil para medir cobertura de producto y comparar evolución temporal o por segmento (provincia, planta, empresa).</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-planta">Visual: Selector de planta<a class="headerlink" href="#visual-selector-de-planta" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de plantas (centros) disponibles en los datos.</li>
+<li><strong>Funcionalidad:</strong> Filtrar el informe por planta para analizar ventas y catálogo por centro productivo o logístico.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-ano">Visual: Selector de año<a class="headerlink" href="#visual-selector-de-ano" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Años disponibles en el calendario de datos.</li>
+<li><strong>Funcionalidad:</strong> Cambiar el contexto temporal del informe; seleccionar un año para ver facturación, unidades y desgloses correspondientes.</li>
+</ul>
+<hr>
+<h2 id="visual-filtro-por-tipo-de-documento">Visual: Filtro por tipo de documento<a class="headerlink" href="#visual-filtro-por-tipo-de-documento" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Tipos de documento comercial (por ejemplo factura, abono, nota de entrega).</li>
+<li><strong>Funcionalidad:</strong> Incluir o excluir tipos de documento para analizar solo facturas, todas las transacciones o situaciones específicas (devoluciones, abonos).</li>
+</ul>
+<hr>
+<h2 id="visual-top-articulos-por-ventas">Visual: Top artículos por ventas<a class="headerlink" href="#visual-top-articulos-por-ventas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> tabla / gráfico de barras</li>
+<li><strong>Qué muestra:</strong> Listado de artículos con su facturación total y unidades vendidas, ordenado por su contribución a la venta.</li>
+<li><strong>Funcionalidad:</strong> Identificar los artículos más vendidos por valor o unidades; permite seleccionar un artículo para filtrar el resto del informe y profundizar en su comportamiento.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-representante">Visual: Selector de representante<a class="headerlink" href="#visual-selector-de-representante" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de representantes comerciales.</li>
+<li><strong>Funcionalidad:</strong> Filtrar análisis por representante para evaluar cartera, rendimientos y cobertura comercial.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-mes">Visual: Selector de mes<a class="headerlink" href="#visual-selector-de-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Meses del año según el calendario.</li>
+<li><strong>Funcionalidad:</strong> Filtrar visualizaciones por mes concreto o por rango de meses para análisis estacional y comparaciones mensuales.</li>
+</ul>
+<hr>
+<h2 id="visual-jerarquia-de-familias-y-articulos">Visual: Jerarquía de familias y artículos<a class="headerlink" href="#visual-jerarquia-de-familias-y-articulos" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> matriz / gráfico jerárquico</li>
+<li><strong>Qué muestra:</strong> Desglose jerárquico desde <em>familia nivel 1</em> a <em>familia nivel 2</em> y artículo, incluyendo clientes asociados y métricas de facturación y unidades.</li>
+<li><strong>Funcionalidad:</strong> Navegar por la estructura de producto para analizar aportación por niveles de familia; permite identificar qué familias y subfamilias empujan la facturación y cómo se distribuye por clientes.</li>
+</ul>
+<hr>
+<h2 id="visual-facturacion-ano-actual">Visual: Facturación — año actual<a class="headerlink" href="#visual-facturacion-ano-actual" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Total de facturación acumulada del año en curso.</li>
+<li><strong>Funcionalidad:</strong> Medir el rendimiento comercial en el periodo corriente; sirve como referencia frente al año anterior y para cálculos de variación o cumplimiento de objetivos.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes facturados correspondientes al año en curso.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Filtrar las transacciones por el año actual según el calendario.</li>
+<li>Agregar el importe de las transacciones consideradas facturadas.</li>
+<li>Mostrar el resultado como KPI acumulado.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-empresa">Visual: Selector de empresa<a class="headerlink" href="#visual-selector-de-empresa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de empresas o sociedades del grupo.</li>
+<li><strong>Funcionalidad:</strong> Filtrar datos por empresa para análisis por entidad legal o por línea de negocio.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-ytd-ano-a-fecha">Visual: Selector YTD (Año a fecha)<a class="headerlink" href="#visual-selector-ytd-ano-a-fecha" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector / conmutador (slicer)</li>
+<li><strong>Qué muestra:</strong> Opción para limitar los cálculos a <em>Año a Fecha</em> o al periodo completo seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Activar o desactivar la lógica de acumulado hasta la fecha vigente para comparar valores YTD frente a totales de periodos completos.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida-modo-ytd">Cálculo o lógica de la medida (modo YTD)<a class="headerlink" href="#calculo-o-logica-de-la-medida-modo-ytd" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Agregación acumulada desde inicio de año hasta la fecha final seleccionada.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Determinar la fecha final del contexto de filtro.</li>
+<li>Acumular las ventas desde 1 de enero del año hasta esa fecha.</li>
+<li>Aplicar filtros adicionales (cliente, provincia, familia) si proceden.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-cliente">Visual: Selector de cliente<a class="headerlink" href="#visual-selector-de-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de clientes registrados en el sistema.</li>
+<li><strong>Funcionalidad:</strong> Filtrar el informe por cliente para analizar ventas, artículos comprados y comportamiento por cliente.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-subfamilias-vendidas-nivel-2">Visual: Número de subfamilias vendidas (Nivel 2)<a class="headerlink" href="#visual-numero-de-subfamilias-vendidas-nivel-2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Conteo de familias de nivel 2 con ventas en el contexto seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Indica la amplitud comercial por subfamilias efectivamente vendidas en el periodo; útil para medir diversificación de ventas.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-familias-vendidas-nivel-1">Visual: Número de familias vendidas (Nivel 1)<a class="headerlink" href="#visual-numero-de-familias-vendidas-nivel-1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Conteo de familias de nivel 1 con ventas en el contexto seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Medir la cobertura por familias principales en el periodo analizado; sirve para comparaciones de amplitud de catálogo activo.</li>
+</ul>
+<hr>
+<h2 id="visual-facturacion-ano-anterior">Visual: Facturación — año anterior<a class="headerlink" href="#visual-facturacion-ano-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Total de facturación del año anterior al seleccionado o al año natural anterior.</li>
+<li><strong>Funcionalidad:</strong> Base de comparación para calcular variaciones año contra año y entender tendencias.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_1">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes facturados correspondientes al año inmediatamente anterior.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Determinar el año anterior al contexto temporal activo.</li>
+<li>Agregar la facturación de ese año aplicando los mismos filtros que en el año actual.</li>
+<li>Presentar como KPI para cálculo de variación.</li>
+</ul>
+<hr>
+<h2 id="visual-ventas-por-familia-nivel-1">Visual: Ventas por familia (Nivel 1)<a class="headerlink" href="#visual-ventas-por-familia-nivel-1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (barra / dona / treemap)</li>
+<li><strong>Qué muestra:</strong> Facturación y unidades vendidas desglosadas por familia de nivel 1.</li>
+<li><strong>Funcionalidad:</strong> Comparar aportación económica de cada familia principal; identificar familias estratégicas y evaluar la necesidad de acciones comerciales o de producto por familia.</li>
+</ul>
+<hr>
+<h2 id="visual-filtro-de-ventas-facturadas">Visual: Filtro de ventas facturadas<a class="headerlink" href="#visual-filtro-de-ventas-facturadas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / indicador booleano</li>
+<li><strong>Qué muestra:</strong> Estado de facturación de las transacciones (facturada / no facturada).</li>
+<li><strong>Funcionalidad:</strong> Incluir únicamente las ventas realmente facturadas o, alternativamente, analizar también pedidos no facturados; permite limpiar la comparativa de ingresos reales frente a movimientos administrativos.</li>
+</ul>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </article>
+      </div>
+    
+    
+      
+      <div class="fh-rightsidebar md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+        <div class="md-sidebar__scrollwrap">
+          <div class="md-sidebar__inner">
+            
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#pagina-varticulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Página: V.ARTICULOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-comparativa-de-ventas-por-articulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Comparativa de ventas por artículo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-provincia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de provincia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-ventas-por-subfamilia-nivel-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Ventas por subfamilia (Nivel 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-articulos-en-catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de artículos en catálogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-planta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de planta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-ano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de año
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-filtro-por-tipo-de-documento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Filtro por tipo de documento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-top-articulos-por-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Top artículos por ventas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-representante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de representante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de mes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-jerarquia-de-familias-y-articulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Jerarquía de familias y artículos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-facturacion-ano-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Facturación — año actual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Facturación — año actual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-empresa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de empresa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-ytd-ano-a-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector YTD (Año a fecha)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Selector YTD (Año a fecha)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida-modo-ytd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida (modo YTD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-subfamilias-vendidas-nivel-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de subfamilias vendidas (Nivel 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-numero-de-familias-vendidas-nivel-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Número de familias vendidas (Nivel 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-facturacion-ano-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Facturación — año anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Facturación — año anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-ventas-por-familia-nivel-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Ventas por familia (Nivel 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-filtro-de-ventas-facturadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Filtro de ventas facturadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+
+          
+      <div class="md-content" data-md-component="content">
+        <article class="md-content__inner md-typeset">
+          
+            
+
+
+
+  <h1>V.ARTICULOS</h1>
+
+<h2 id="pagina-varticulos">Página: V.ARTICULOS<a class="headerlink" href="#pagina-varticulos" title="Permanent link">¶</a></h2>
+<h2 id="visual-comparativa-de-ventas-por-articulo">Visual: Comparativa de ventas por artículo<a class="headerlink" href="#visual-comparativa-de-ventas-por-articulo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (ranking / barras)</li>
+<li><strong>Qué muestra:</strong> Volumen de ventas por artículo en valor y unidades, permitiendo comparar el comportamiento entre artículos.</li>
+<li><strong>Funcionalidad:</strong> Identificar los artículos con mayor y menor contribución a la facturación y al número de unidades; sirve para priorizar análisis de gama, márgenes o rotación. Posible interacción con seleccionadores para filtrar por periodo, provincia, planta, representante o cliente.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-provincia">Visual: Selector de provincia<a class="headerlink" href="#visual-selector-de-provincia" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de provincias disponibles en los datos.</li>
+<li><strong>Funcionalidad:</strong> Filtrar todo el informe por provincia seleccionada, permitiendo segmentar las métricas de ventas y catálogo por ámbito geográfico.</li>
+</ul>
+<hr>
+<h2 id="visual-ventas-por-subfamilia-nivel-2">Visual: Ventas por subfamilia (Nivel 2)<a class="headerlink" href="#visual-ventas-por-subfamilia-nivel-2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (barra / tabla agregada)</li>
+<li><strong>Qué muestra:</strong> Facturación total y unidades vendidas desglosadas por <em>subfamilia</em> de artículo (familia nivel 2).</li>
+<li><strong>Funcionalidad:</strong> Comparar rendimiento comercial entre subfamilias; detectar subfamilias con mayor facturación o con mayor número de unidades vendidas. Permite drilling up/down hacia familias superiores o filtrar otros visuales al seleccionar una subfamilia.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-articulos-en-catalogo">Visual: Número de artículos en catálogo<a class="headerlink" href="#visual-numero-de-articulos-en-catalogo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Cuenta de artículos presentes en el catálogo (artículos activos o registrados).</li>
+<li><strong>Funcionalidad:</strong> Indicador de tamaño del catálogo; útil para medir cobertura de producto y comparar evolución temporal o por segmento (provincia, planta, empresa).</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-planta">Visual: Selector de planta<a class="headerlink" href="#visual-selector-de-planta" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de plantas (centros) disponibles en los datos.</li>
+<li><strong>Funcionalidad:</strong> Filtrar el informe por planta para analizar ventas y catálogo por centro productivo o logístico.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-ano">Visual: Selector de año<a class="headerlink" href="#visual-selector-de-ano" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Años disponibles en el calendario de datos.</li>
+<li><strong>Funcionalidad:</strong> Cambiar el contexto temporal del informe; seleccionar un año para ver facturación, unidades y desgloses correspondientes.</li>
+</ul>
+<hr>
+<h2 id="visual-filtro-por-tipo-de-documento">Visual: Filtro por tipo de documento<a class="headerlink" href="#visual-filtro-por-tipo-de-documento" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Tipos de documento comercial (por ejemplo factura, abono, nota de entrega).</li>
+<li><strong>Funcionalidad:</strong> Incluir o excluir tipos de documento para analizar solo facturas, todas las transacciones o situaciones específicas (devoluciones, abonos).</li>
+</ul>
+<hr>
+<h2 id="visual-top-articulos-por-ventas">Visual: Top artículos por ventas<a class="headerlink" href="#visual-top-articulos-por-ventas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> tabla / gráfico de barras</li>
+<li><strong>Qué muestra:</strong> Listado de artículos con su facturación total y unidades vendidas, ordenado por su contribución a la venta.</li>
+<li><strong>Funcionalidad:</strong> Identificar los artículos más vendidos por valor o unidades; permite seleccionar un artículo para filtrar el resto del informe y profundizar en su comportamiento.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-representante">Visual: Selector de representante<a class="headerlink" href="#visual-selector-de-representante" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de representantes comerciales.</li>
+<li><strong>Funcionalidad:</strong> Filtrar análisis por representante para evaluar cartera, rendimientos y cobertura comercial.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-mes">Visual: Selector de mes<a class="headerlink" href="#visual-selector-de-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Meses del año según el calendario.</li>
+<li><strong>Funcionalidad:</strong> Filtrar visualizaciones por mes concreto o por rango de meses para análisis estacional y comparaciones mensuales.</li>
+</ul>
+<hr>
+<h2 id="visual-jerarquia-de-familias-y-articulos">Visual: Jerarquía de familias y artículos<a class="headerlink" href="#visual-jerarquia-de-familias-y-articulos" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> matriz / gráfico jerárquico</li>
+<li><strong>Qué muestra:</strong> Desglose jerárquico desde <em>familia nivel 1</em> a <em>familia nivel 2</em> y artículo, incluyendo clientes asociados y métricas de facturación y unidades.</li>
+<li><strong>Funcionalidad:</strong> Navegar por la estructura de producto para analizar aportación por niveles de familia; permite identificar qué familias y subfamilias empujan la facturación y cómo se distribuye por clientes.</li>
+</ul>
+<hr>
+<h2 id="visual-facturacion-ano-actual">Visual: Facturación — año actual<a class="headerlink" href="#visual-facturacion-ano-actual" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Total de facturación acumulada del año en curso.</li>
+<li><strong>Funcionalidad:</strong> Medir el rendimiento comercial en el periodo corriente; sirve como referencia frente al año anterior y para cálculos de variación o cumplimiento de objetivos.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes facturados correspondientes al año en curso.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Filtrar las transacciones por el año actual según el calendario.</li>
+<li>Agregar el importe de las transacciones consideradas facturadas.</li>
+<li>Mostrar el resultado como KPI acumulado.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-empresa">Visual: Selector de empresa<a class="headerlink" href="#visual-selector-de-empresa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de empresas o sociedades del grupo.</li>
+<li><strong>Funcionalidad:</strong> Filtrar datos por empresa para análisis por entidad legal o por línea de negocio.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-ytd-ano-a-fecha">Visual: Selector YTD (Año a fecha)<a class="headerlink" href="#visual-selector-ytd-ano-a-fecha" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector / conmutador (slicer)</li>
+<li><strong>Qué muestra:</strong> Opción para limitar los cálculos a <em>Año a Fecha</em> o al periodo completo seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Activar o desactivar la lógica de acumulado hasta la fecha vigente para comparar valores YTD frente a totales de periodos completos.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida-modo-ytd">Cálculo o lógica de la medida (modo YTD)<a class="headerlink" href="#calculo-o-logica-de-la-medida-modo-ytd" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Agregación acumulada desde inicio de año hasta la fecha final seleccionada.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Determinar la fecha final del contexto de filtro.</li>
+<li>Acumular las ventas desde 1 de enero del año hasta esa fecha.</li>
+<li>Aplicar filtros adicionales (cliente, provincia, familia) si proceden.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-cliente">Visual: Selector de cliente<a class="headerlink" href="#visual-selector-de-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> Lista de clientes registrados en el sistema.</li>
+<li><strong>Funcionalidad:</strong> Filtrar el informe por cliente para analizar ventas, artículos comprados y comportamiento por cliente.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-subfamilias-vendidas-nivel-2">Visual: Número de subfamilias vendidas (Nivel 2)<a class="headerlink" href="#visual-numero-de-subfamilias-vendidas-nivel-2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Conteo de familias de nivel 2 con ventas en el contexto seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Indica la amplitud comercial por subfamilias efectivamente vendidas en el periodo; útil para medir diversificación de ventas.</li>
+</ul>
+<hr>
+<h2 id="visual-numero-de-familias-vendidas-nivel-1">Visual: Número de familias vendidas (Nivel 1)<a class="headerlink" href="#visual-numero-de-familias-vendidas-nivel-1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Conteo de familias de nivel 1 con ventas en el contexto seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Medir la cobertura por familias principales en el periodo analizado; sirve para comparaciones de amplitud de catálogo activo.</li>
+</ul>
+<hr>
+<h2 id="visual-facturacion-ano-anterior">Visual: Facturación — año anterior<a class="headerlink" href="#visual-facturacion-ano-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI</li>
+<li><strong>Qué muestra:</strong> Total de facturación del año anterior al seleccionado o al año natural anterior.</li>
+<li><strong>Funcionalidad:</strong> Base de comparación para calcular variaciones año contra año y entender tendencias.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_1">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes facturados correspondientes al año inmediatamente anterior.</li>
+<li><strong>Lógica:</strong> </li>
+<li>Determinar el año anterior al contexto temporal activo.</li>
+<li>Agregar la facturación de ese año aplicando los mismos filtros que en el año actual.</li>
+<li>Presentar como KPI para cálculo de variación.</li>
+</ul>
+<hr>
+<h2 id="visual-ventas-por-familia-nivel-1">Visual: Ventas por familia (Nivel 1)<a class="headerlink" href="#visual-ventas-por-familia-nivel-1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico (barra / dona / treemap)</li>
+<li><strong>Qué muestra:</strong> Facturación y unidades vendidas desglosadas por familia de nivel 1.</li>
+<li><strong>Funcionalidad:</strong> Comparar aportación económica de cada familia principal; identificar familias estratégicas y evaluar la necesidad de acciones comerciales o de producto por familia.</li>
+</ul>
+<hr>
+<h2 id="visual-filtro-de-ventas-facturadas">Visual: Filtro de ventas facturadas<a class="headerlink" href="#visual-filtro-de-ventas-facturadas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / indicador booleano</li>
+<li><strong>Qué muestra:</strong> Estado de facturación de las transacciones (facturada / no facturada).</li>
+<li><strong>Funcionalidad:</strong> Incluir únicamente las ventas realmente facturadas o, alternativamente, analizar también pedidos no facturados; permite limpiar la comparativa de ingresos reales frente a movimientos administrativos.</li>
+</ul>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </article>
+      </div>
+    
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.path", "navigation.sections", "navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": {"provider": "mike"}}</script>
+    
+    
+  
+      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/utils.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-modal.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-copy.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-popover.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-namepropagator.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/flx-navbutton.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-versions.js"></script>
+      
+        <script src="../../../../javascripts/cultures/default_language.js"></script>
+      
+        <script src="../../../../javascripts/cultures/es.js"></script>
+      
+        <script src="../../../../javascripts/cultures/en.js"></script>
+      
+    
+  <dialog id="navigation-dialog" closedby="any">
+    <p class="input-group">
+      <label>Your flexys URL:</label>
+      <input type="text" id="navigation-dialog-flexy-url" value="https://">
+    </p>
+    <div class="button-container">
+      <button class="button" onclick="_nav(document.getElementById('navigation-dialog-flexy-url').value)">Confirm</button>
+    </div>
+  </dialog>
+
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "zoom"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

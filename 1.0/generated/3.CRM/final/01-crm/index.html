@@ -1,0 +1,3395 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../02-crmradiografia/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>CRM - Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/custom-colors.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/base.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/code-highlighting.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/css-class-components.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/404-error.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-modal.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-copy.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-namepropagator.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/fh-structural/components/fh-versions.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flags/flags.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flexygo/utils.css">
+    
+      <link rel="stylesheet" href="../../../../docs_assets/fh-structural/fonts/flexygo/flexygo-icons.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pagina-crm" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../../../../material/chart-bar" alt="logo">
+
+      Docs
+    </a>
+    <fh-versions></fh-versions>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+      </div>
+    </div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="darkmode" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8m0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0M8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0M3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8m13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8m-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13m3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061M2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+    <div class="fh-sidebar md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+      <div class="fh-sidebarheader">
+        <a href="../../../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+          
+  <img src="../../../../material/chart-bar" alt="logo">
+
+          Docs
+        </a>
+        <fh-versions></fh-versions>
+      </div>
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+    
+    <ul class="md-nav__list" data-md-scrollfix="">
+        
+            
+            
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.VENTAS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.VENTAS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/01-ventas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VENTAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/02-vmapa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.MAPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/03-vclientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facturación total
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/04-varticulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.ARTICULOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/05-varticulos-an%C3%A1lisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.ARTICULOS ANÁLISIS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/06-vpedidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.PEDIDOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/07-vrepresentantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/08-vrentabilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.RENTABILIDAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/09-vrentabilidad-gr%C3%A1ficos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.RENTABILIDAD GRÁFICOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../1.VENTAS/final/10-vgenerador-informes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V.GENERADOR INFORMES — Generador de informes (Autoservicio BI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.COMPRAS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.COMPRAS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2">
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/01-compras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COMPRAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/02-cproveedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.PROVEEDORES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/03-carticulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.ARTICULOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/04-cdetalles-pedidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.DETALLES PEDIDOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/05-cfacturaci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.FACTURACIÓN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/06-cstocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.STOCKS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/07-cpendientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.PENDIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../2.COMPRAS/final/08-cgenerador-informes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C.GENERADOR INFORMES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.CRM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3.CRM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#pagina-crm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Página: CRM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-y-importe-ganado-por-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes y importe ganado (por cliente)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes y importe ganado (por cliente)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-operaciones-ganadas-por-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Operaciones ganadas por mes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Operaciones ganadas por mes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-empresa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de empresa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Comparativa — Importe ganado año actual vs año anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Comparativa — Importe ganado año actual vs año anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-indicador-ytd-acumulado-ano-a-la-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Indicador YTD (acumulado año a la fecha)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Indicador YTD (acumulado año a la fecha)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-oportunidades-por-estado-conteo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Oportunidades por estado (conteo)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Oportunidades por estado (conteo)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-activos-periodo-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes activos — periodo anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes activos — periodo anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-tipo-de-oportunidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de tipo de oportunidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-ano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de año
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-indicador-ytd-duplicado-o-filtro-adicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Indicador YTD (duplicado o filtro adicional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de mes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-activos-periodo-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes activos — periodo actual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes activos — periodo actual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importe-ofertado-vs-importe-ganado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importe ofertado vs importe ganado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importe ofertado vs importe ganado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-crecimiento-de-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Crecimiento de clientes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Crecimiento de clientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importe-ganado-por-tipo-de-oportunidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importe ganado por tipo de oportunidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importe ganado por tipo de oportunidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-crmradiografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.RADIOGRAFIA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-crmdetalles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.DETALLES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-crmoportunidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRM.OPORTUNIDADES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.FINANCIERO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.FINANCIERO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/01-financiero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FINANCIERO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/02-finbalance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.BALANCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/03-fincta-resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.CTA RESULTADOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/04-findiario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.DIARIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/05-finagin-clientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.AGIN CLIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/06-finagin-proveedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.AGIN PROVEEDORES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4.FINANCIERO/final/07-finconfiguraci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIN.CONFIGURACIÓN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5.PROYECTOS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen Ejecutivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2">
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Páginas del Informe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Páginas del Informe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/01-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/02-proy-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/03-proy-detalle-proyectos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. DETALLE PROYECTOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/04-proy-clientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. CLIENTES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../5.PROYECTOS/final/05-proy-empleados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROY. EMPLEADOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+    </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+  
+  <div class="fh-maincontainer">
+    
+      <div class="md-content" data-md-component="content">
+        <article class="md-content__inner md-typeset">
+          
+            
+
+
+
+  <h1>CRM</h1>
+
+<h2 id="pagina-crm">Página: CRM<a class="headerlink" href="#pagina-crm" title="Permanent link">¶</a></h2>
+<h2 id="visual-clientes-y-importe-ganado-por-cliente">Visual: Clientes y importe ganado (por cliente)<a class="headerlink" href="#visual-clientes-y-importe-ganado-por-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> tabla / lista</li>
+<li><strong>Qué muestra:</strong> <em>Listado de clientes</em> con el <strong>importe ganado</strong> atribuido a cada cliente a partir de oportunidades cerradas como ganadas en el CRM.</li>
+<li><strong>Funcionalidad:</strong> Permite identificar qué clientes han generado ingresos reales desde el CRM. Sirve para ordenar, filtrar y seleccionar clientes para que el resto del informe se actualice en contexto.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Importe total ganado por cliente en el periodo seleccionado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtra oportunidades marcadas como <em>ganadas</em>.  </li>
+<li>Suma el importe asociado a esas oportunidades por cliente.  </li>
+<li>Respeta los filtros de fecha y otros slicers del informe.</li>
+</ul>
+<hr>
+<h2 id="visual-operaciones-ganadas-por-mes">Visual: Operaciones ganadas por mes<a class="headerlink" href="#visual-operaciones-ganadas-por-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras o línea (series temporales)</li>
+<li><strong>Qué muestra:</strong> Número de operaciones ganadas desglosado por <em>mes</em> del calendario.</li>
+<li><strong>Funcionalidad:</strong> Permite analizar la evolución mensual del cierre de oportunidades. Facilita la detección de estacionalidad, picos o caídas en cierres. Se puede usar para comparar meses dentro del año seleccionado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 2 filtros en el visual (probablemente filtros de año y/o segmento).</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_1">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Conteo de operaciones efectivamente ganadas por mes.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtra oportunidades con estado <em>ganada</em>.  </li>
+<li>Agrupa por mes del calendario mostrado.  </li>
+<li>Cuenta identificadores únicos de oportunidad por cada mes.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-empresa">Visual: Selector de empresa<a class="headerlink" href="#visual-selector-de-empresa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / lista</li>
+<li><strong>Qué muestra:</strong> <em>Listado de empresas</em> disponibles en el modelo para filtrar el informe.</li>
+<li><strong>Funcionalidad:</strong> Permite aplicar el contexto de empresa a todas las visualizaciones del informe. Útil para segmentar análisis por entidad cliente o cuenta corporativa.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior">Visual: Comparativa — Importe ganado año actual vs año anterior<a class="headerlink" href="#visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta comparativa</li>
+<li><strong>Qué muestra:</strong> <em>Importe ganado</em> en el año actual frente al importe ganado en el año anterior.</li>
+<li><strong>Funcionalidad:</strong> Mide el desempeño anual y la variación interanual del importe cerrado como ganado. Indica tendencia de crecimiento o decrecimiento en ingresos generados desde CRM.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_2">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_2" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma del importe ganado en el año seleccionado y suma del importe ganado en el año precedente.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Calcular importe ganado en el año en curso.  </li>
+<li>Calcular importe ganado en el año anterior al año en curso.  </li>
+<li>Mostrar ambos valores y, opcionalmente, su diferencia absoluta o porcentual.</li>
+</ul>
+<hr>
+<h2 id="visual-indicador-ytd-acumulado-ano-a-la-fecha">Visual: Indicador YTD (acumulado año a la fecha)<a class="headerlink" href="#visual-indicador-ytd-acumulado-ano-a-la-fecha" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> indicador / tarjeta</li>
+<li><strong>Qué muestra:</strong> Estado de <em>Year-to-Date</em> (acumulado desde inicio de año hasta la fecha seleccionada).</li>
+<li><strong>Funcionalidad:</strong> Permite ver valores acumulados en lo que va de año para medidas clave (por ejemplo importe ganado). También puede actuar como filtro booleano si está implementado como slicer.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_3">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_3" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Acumulado desde el inicio del año hasta la fecha seleccionada.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Incluye registros cuyo periodo está dentro del año en curso y hasta la fecha de corte.  </li>
+<li>Suma la métrica objetivo respetando ese rango acumulado.</li>
+</ul>
+<hr>
+<h2 id="visual-oportunidades-por-estado-conteo">Visual: Oportunidades por estado (conteo)<a class="headerlink" href="#visual-oportunidades-por-estado-conteo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras / segmentado</li>
+<li><strong>Qué muestra:</strong> Conteo de <em>oportunidades</em> por su <strong>estado</strong> (p. ej. abierto, ganado, perdido).</li>
+<li><strong>Funcionalidad:</strong> Permite conocer la distribución del pipeline según el estado de las oportunidades. Ayuda a priorizar seguimiento y evaluar tasa de conversión por estado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 1 filtro en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_4">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_4" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Número de oportunidades por estado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Agrupa oportunidades por estado.  </li>
+<li>Cuenta identificadores únicos de oportunidad por cada categoría de estado.  </li>
+<li>Respeta filtros aplicados (fecha, cliente, tipo, etc.).</li>
+</ul>
+<hr>
+<h2 id="visual-clientes-activos-periodo-anterior">Visual: Clientes activos — periodo anterior<a class="headerlink" href="#visual-clientes-activos-periodo-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta o métrica</li>
+<li><strong>Qué muestra:</strong> Cantidad de <em>clientes activos</em> en el periodo inmediatamente anterior al seleccionado (por ejemplo año o mes anterior).</li>
+<li><strong>Funcionalidad:</strong> Permite comparar actividad histórica de clientes y evaluar retención o pérdida de clientes entre periodos.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_5">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_5" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Número de clientes con actividad comercial en el periodo pasado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Identifica clientes con transacciones o actividades registradas en el periodo anterior.  </li>
+<li>Cuenta clientes únicos.  </li>
+<li>Comparar con periodo actual para métricas de variación.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-tipo-de-oportunidad">Visual: Selector de tipo de oportunidad<a class="headerlink" href="#visual-selector-de-tipo-de-oportunidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / filtro</li>
+<li><strong>Qué muestra:</strong> <em>Tipos de oportunidad</em> disponibles (p. ej. renovación, nueva venta, cross-sell).</li>
+<li><strong>Funcionalidad:</strong> Filtra el resto del informe por el tipo de oportunidad seleccionado, permitiendo análisis segmentado por naturaleza de la oportunidad.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-ano">Visual: Selector de año<a class="headerlink" href="#visual-selector-de-ano" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> <em>Años</em> disponibles en el calendario del modelo.</li>
+<li><strong>Funcionalidad:</strong> Permite seleccionar el año de análisis y afecta a todas las medidas temporales del informe (importes, conteos, YTD, comparativas).</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-indicador-ytd-duplicado-o-filtro-adicional">Visual: Indicador YTD (duplicado o filtro adicional)<a class="headerlink" href="#visual-indicador-ytd-duplicado-o-filtro-adicional" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> indicador / filtro</li>
+<li><strong>Qué muestra:</strong> Segunda instancia del control YTD para el informe (puede ser un indicador visual o un slicer de tipo YTD).</li>
+<li><strong>Funcionalidad:</strong> Refuerza la posibilidad de activar/desactivar la vista acumulada año a la fecha desde diferentes zonas del informe.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-cliente">Visual: Selector de cliente<a class="headerlink" href="#visual-selector-de-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / búsqueda</li>
+<li><strong>Qué muestra:</strong> Lista de <em>clientes</em> para filtrar el contenido del informe.</li>
+<li><strong>Funcionalidad:</strong> Permite seleccionar uno o varios clientes para centrar el análisis en cuentas concretas; actualiza tablas y gráficos relacionados.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-mes">Visual: Selector de mes<a class="headerlink" href="#visual-selector-de-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / eje temporal</li>
+<li><strong>Qué muestra:</strong> <em>Meses</em> del año (nombre del mes) para filtrar o segmentar las visualizaciones temporales.</li>
+<li><strong>Funcionalidad:</strong> Permite ver datos por mes específico o comparar meses dentro del periodo seleccionado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-clientes-activos-periodo-actual">Visual: Clientes activos — periodo actual<a class="headerlink" href="#visual-clientes-activos-periodo-actual" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta o métrica</li>
+<li><strong>Qué muestra:</strong> Número de <em>clientes activos</em> en el periodo actual seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Mide la actividad de la base de clientes en el periodo en curso y sirve para comparar con el periodo anterior y calcular crecimiento o pérdida.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_6">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_6" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Clientes con actividad en el periodo actual.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Identifica clientes con transacciones o interacciones en el periodo actual.  </li>
+<li>Cuenta clientes únicos.  </li>
+<li>Se usa junto con la métrica del periodo anterior para obtener crecimiento.</li>
+</ul>
+<hr>
+<h2 id="visual-importe-ofertado-vs-importe-ganado">Visual: Importe ofertado vs importe ganado<a class="headerlink" href="#visual-importe-ofertado-vs-importe-ganado" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de columnas apiladas o barras comparativas</li>
+<li><strong>Qué muestra:</strong> Comparación entre el <em>importe total de ofertas</em> y el <em>importe total efectivamente ganado</em> en el CRM.</li>
+<li><strong>Funcionalidad:</strong> Visualiza el grado de conversión del pipeline en ventas reales; ayuda a calcular ratios de conversión económico y a evaluar eficiencia comercial.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_7">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_7" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes ofertados frente a suma de importes ganados.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Sumar importes de todas las ofertas registradas en el periodo.  </li>
+<li>Sumar importes de oportunidades marcadas como ganadas en el mismo periodo.  </li>
+<li>Presentar ambos valores lado a lado para su comparación.</li>
+</ul>
+<hr>
+<h2 id="visual-crecimiento-de-clientes">Visual: Crecimiento de clientes<a class="headerlink" href="#visual-crecimiento-de-clientes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta con variación</li>
+<li><strong>Qué muestra:</strong> Variación en el número de clientes entre dos periodos (crecimiento absoluto y/o porcentual).</li>
+<li><strong>Funcionalidad:</strong> Indica la evolución de la base de clientes y sirve para evaluar campañas de adquisición o retención.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_8">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_8" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Diferencia y/o porcentaje de cambio entre clientes en periodo actual y periodo anterior.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Contar clientes en periodo actual.  </li>
+<li>Contar clientes en periodo anterior.  </li>
+<li>Calcular diferencia absoluta y porcentaje relativo respecto al periodo anterior.</li>
+</ul>
+<hr>
+<h2 id="visual-importe-ganado-por-tipo-de-oportunidad">Visual: Importe ganado por tipo de oportunidad<a class="headerlink" href="#visual-importe-ganado-por-tipo-de-oportunidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras o donut</li>
+<li><strong>Qué muestra:</strong> Distribución del <em>importe ganado</em> segmentado por <em>tipo de oportunidad</em>.</li>
+<li><strong>Funcionalidad:</strong> Permite identificar qué tipos de oportunidad aportan más valor económico y priorizar recursos comerciales.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 1 filtro en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_9">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_9" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Importe total ganado por cada categoría de tipo de oportunidad.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtrar oportunidades ganadas.  </li>
+<li>Agrupar por tipo de oportunidad.  </li>
+<li>Sumar importes por cada tipo.</li>
+</ul>
+<hr>
+<h2 id="visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad">Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad<a class="headerlink" href="#visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de embudo / tarjeta comparativa / panel de pipeline</li>
+<li><strong>Qué muestra:</strong>  </li>
+<li><em>Importe probable</em> de oportunidades no ganadas (pipeline en riesgo o pendiente).  </li>
+<li><em>Importe de oportunidades con probabilidad &gt;50%</em> (potencial alto de cierre).</li>
+<li><strong>Funcionalidad:</strong> Permite evaluar la calidad del pipeline: cuánto importe está pendiente y cuánto de ese pendiente tiene una probabilidad alta de convertirse en venta. Ayuda en priorización y forecast.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_10">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_10" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong>  </li>
+<li><em>Importe probable no ganado:</em> valor acumulado de oportunidades aún abiertas/no ganadas ponderadas por su probabilidad de cierre.  </li>
+<li><em>Importe &gt;50%:</em> suma de importes de oportunidades cuya probabilidad de cierre supera el 50%.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Para importe probable: multiplicar el importe de cada oportunidad abierta por su probabilidad asignada y sumar los resultados.  </li>
+<li>Para importe &gt;50%: filtrar oportunidades con probabilidad superior al 50% y sumar sus importes.  </li>
+<li>Presentar ambos valores para comparar pipeline ponderado vs pipeline de alta probabilidad.</li>
+</ul>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </article>
+      </div>
+    
+    
+      
+      <div class="fh-rightsidebar md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+        <div class="md-sidebar__scrollwrap">
+          <div class="md-sidebar__inner">
+            
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#pagina-crm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Página: CRM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-y-importe-ganado-por-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes y importe ganado (por cliente)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes y importe ganado (por cliente)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-operaciones-ganadas-por-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Operaciones ganadas por mes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Operaciones ganadas por mes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-empresa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de empresa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Comparativa — Importe ganado año actual vs año anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Comparativa — Importe ganado año actual vs año anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-indicador-ytd-acumulado-ano-a-la-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Indicador YTD (acumulado año a la fecha)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Indicador YTD (acumulado año a la fecha)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-oportunidades-por-estado-conteo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Oportunidades por estado (conteo)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Oportunidades por estado (conteo)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-activos-periodo-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes activos — periodo anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes activos — periodo anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-tipo-de-oportunidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de tipo de oportunidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-ano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de año
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-indicador-ytd-duplicado-o-filtro-adicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Indicador YTD (duplicado o filtro adicional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-selector-de-mes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Selector de mes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-clientes-activos-periodo-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Clientes activos — periodo actual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Clientes activos — periodo actual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importe-ofertado-vs-importe-ganado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importe ofertado vs importe ganado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importe ofertado vs importe ganado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-crecimiento-de-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Crecimiento de clientes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Crecimiento de clientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importe-ganado-por-tipo-de-oportunidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importe ganado por tipo de oportunidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importe ganado por tipo de oportunidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calculo-o-logica-de-la-medida_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo o lógica de la medida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+
+          
+      <div class="md-content" data-md-component="content">
+        <article class="md-content__inner md-typeset">
+          
+            
+
+
+
+  <h1>CRM</h1>
+
+<h2 id="pagina-crm">Página: CRM<a class="headerlink" href="#pagina-crm" title="Permanent link">¶</a></h2>
+<h2 id="visual-clientes-y-importe-ganado-por-cliente">Visual: Clientes y importe ganado (por cliente)<a class="headerlink" href="#visual-clientes-y-importe-ganado-por-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> tabla / lista</li>
+<li><strong>Qué muestra:</strong> <em>Listado de clientes</em> con el <strong>importe ganado</strong> atribuido a cada cliente a partir de oportunidades cerradas como ganadas en el CRM.</li>
+<li><strong>Funcionalidad:</strong> Permite identificar qué clientes han generado ingresos reales desde el CRM. Sirve para ordenar, filtrar y seleccionar clientes para que el resto del informe se actualice en contexto.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Importe total ganado por cliente en el periodo seleccionado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtra oportunidades marcadas como <em>ganadas</em>.  </li>
+<li>Suma el importe asociado a esas oportunidades por cliente.  </li>
+<li>Respeta los filtros de fecha y otros slicers del informe.</li>
+</ul>
+<hr>
+<h2 id="visual-operaciones-ganadas-por-mes">Visual: Operaciones ganadas por mes<a class="headerlink" href="#visual-operaciones-ganadas-por-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras o línea (series temporales)</li>
+<li><strong>Qué muestra:</strong> Número de operaciones ganadas desglosado por <em>mes</em> del calendario.</li>
+<li><strong>Funcionalidad:</strong> Permite analizar la evolución mensual del cierre de oportunidades. Facilita la detección de estacionalidad, picos o caídas en cierres. Se puede usar para comparar meses dentro del año seleccionado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 2 filtros en el visual (probablemente filtros de año y/o segmento).</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_1">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Conteo de operaciones efectivamente ganadas por mes.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtra oportunidades con estado <em>ganada</em>.  </li>
+<li>Agrupa por mes del calendario mostrado.  </li>
+<li>Cuenta identificadores únicos de oportunidad por cada mes.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-empresa">Visual: Selector de empresa<a class="headerlink" href="#visual-selector-de-empresa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / lista</li>
+<li><strong>Qué muestra:</strong> <em>Listado de empresas</em> disponibles en el modelo para filtrar el informe.</li>
+<li><strong>Funcionalidad:</strong> Permite aplicar el contexto de empresa a todas las visualizaciones del informe. Útil para segmentar análisis por entidad cliente o cuenta corporativa.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior">Visual: Comparativa — Importe ganado año actual vs año anterior<a class="headerlink" href="#visual-comparativa-importe-ganado-ano-actual-vs-ano-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta comparativa</li>
+<li><strong>Qué muestra:</strong> <em>Importe ganado</em> en el año actual frente al importe ganado en el año anterior.</li>
+<li><strong>Funcionalidad:</strong> Mide el desempeño anual y la variación interanual del importe cerrado como ganado. Indica tendencia de crecimiento o decrecimiento en ingresos generados desde CRM.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_2">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_2" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma del importe ganado en el año seleccionado y suma del importe ganado en el año precedente.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Calcular importe ganado en el año en curso.  </li>
+<li>Calcular importe ganado en el año anterior al año en curso.  </li>
+<li>Mostrar ambos valores y, opcionalmente, su diferencia absoluta o porcentual.</li>
+</ul>
+<hr>
+<h2 id="visual-indicador-ytd-acumulado-ano-a-la-fecha">Visual: Indicador YTD (acumulado año a la fecha)<a class="headerlink" href="#visual-indicador-ytd-acumulado-ano-a-la-fecha" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> indicador / tarjeta</li>
+<li><strong>Qué muestra:</strong> Estado de <em>Year-to-Date</em> (acumulado desde inicio de año hasta la fecha seleccionada).</li>
+<li><strong>Funcionalidad:</strong> Permite ver valores acumulados en lo que va de año para medidas clave (por ejemplo importe ganado). También puede actuar como filtro booleano si está implementado como slicer.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_3">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_3" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Acumulado desde el inicio del año hasta la fecha seleccionada.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Incluye registros cuyo periodo está dentro del año en curso y hasta la fecha de corte.  </li>
+<li>Suma la métrica objetivo respetando ese rango acumulado.</li>
+</ul>
+<hr>
+<h2 id="visual-oportunidades-por-estado-conteo">Visual: Oportunidades por estado (conteo)<a class="headerlink" href="#visual-oportunidades-por-estado-conteo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras / segmentado</li>
+<li><strong>Qué muestra:</strong> Conteo de <em>oportunidades</em> por su <strong>estado</strong> (p. ej. abierto, ganado, perdido).</li>
+<li><strong>Funcionalidad:</strong> Permite conocer la distribución del pipeline según el estado de las oportunidades. Ayuda a priorizar seguimiento y evaluar tasa de conversión por estado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 1 filtro en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_4">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_4" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Número de oportunidades por estado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Agrupa oportunidades por estado.  </li>
+<li>Cuenta identificadores únicos de oportunidad por cada categoría de estado.  </li>
+<li>Respeta filtros aplicados (fecha, cliente, tipo, etc.).</li>
+</ul>
+<hr>
+<h2 id="visual-clientes-activos-periodo-anterior">Visual: Clientes activos — periodo anterior<a class="headerlink" href="#visual-clientes-activos-periodo-anterior" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta o métrica</li>
+<li><strong>Qué muestra:</strong> Cantidad de <em>clientes activos</em> en el periodo inmediatamente anterior al seleccionado (por ejemplo año o mes anterior).</li>
+<li><strong>Funcionalidad:</strong> Permite comparar actividad histórica de clientes y evaluar retención o pérdida de clientes entre periodos.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_5">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_5" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Número de clientes con actividad comercial en el periodo pasado.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Identifica clientes con transacciones o actividades registradas en el periodo anterior.  </li>
+<li>Cuenta clientes únicos.  </li>
+<li>Comparar con periodo actual para métricas de variación.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-tipo-de-oportunidad">Visual: Selector de tipo de oportunidad<a class="headerlink" href="#visual-selector-de-tipo-de-oportunidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / filtro</li>
+<li><strong>Qué muestra:</strong> <em>Tipos de oportunidad</em> disponibles (p. ej. renovación, nueva venta, cross-sell).</li>
+<li><strong>Funcionalidad:</strong> Filtra el resto del informe por el tipo de oportunidad seleccionado, permitiendo análisis segmentado por naturaleza de la oportunidad.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-ano">Visual: Selector de año<a class="headerlink" href="#visual-selector-de-ano" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer)</li>
+<li><strong>Qué muestra:</strong> <em>Años</em> disponibles en el calendario del modelo.</li>
+<li><strong>Funcionalidad:</strong> Permite seleccionar el año de análisis y afecta a todas las medidas temporales del informe (importes, conteos, YTD, comparativas).</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-indicador-ytd-duplicado-o-filtro-adicional">Visual: Indicador YTD (duplicado o filtro adicional)<a class="headerlink" href="#visual-indicador-ytd-duplicado-o-filtro-adicional" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> indicador / filtro</li>
+<li><strong>Qué muestra:</strong> Segunda instancia del control YTD para el informe (puede ser un indicador visual o un slicer de tipo YTD).</li>
+<li><strong>Funcionalidad:</strong> Refuerza la posibilidad de activar/desactivar la vista acumulada año a la fecha desde diferentes zonas del informe.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-cliente">Visual: Selector de cliente<a class="headerlink" href="#visual-selector-de-cliente" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / búsqueda</li>
+<li><strong>Qué muestra:</strong> Lista de <em>clientes</em> para filtrar el contenido del informe.</li>
+<li><strong>Funcionalidad:</strong> Permite seleccionar uno o varios clientes para centrar el análisis en cuentas concretas; actualiza tablas y gráficos relacionados.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-selector-de-mes">Visual: Selector de mes<a class="headerlink" href="#visual-selector-de-mes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> selector (slicer) / eje temporal</li>
+<li><strong>Qué muestra:</strong> <em>Meses</em> del año (nombre del mes) para filtrar o segmentar las visualizaciones temporales.</li>
+<li><strong>Funcionalidad:</strong> Permite ver datos por mes específico o comparar meses dentro del periodo seleccionado.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<hr>
+<h2 id="visual-clientes-activos-periodo-actual">Visual: Clientes activos — periodo actual<a class="headerlink" href="#visual-clientes-activos-periodo-actual" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta o métrica</li>
+<li><strong>Qué muestra:</strong> Número de <em>clientes activos</em> en el periodo actual seleccionado.</li>
+<li><strong>Funcionalidad:</strong> Mide la actividad de la base de clientes en el periodo en curso y sirve para comparar con el periodo anterior y calcular crecimiento o pérdida.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_6">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_6" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Clientes con actividad en el periodo actual.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Identifica clientes con transacciones o interacciones en el periodo actual.  </li>
+<li>Cuenta clientes únicos.  </li>
+<li>Se usa junto con la métrica del periodo anterior para obtener crecimiento.</li>
+</ul>
+<hr>
+<h2 id="visual-importe-ofertado-vs-importe-ganado">Visual: Importe ofertado vs importe ganado<a class="headerlink" href="#visual-importe-ofertado-vs-importe-ganado" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de columnas apiladas o barras comparativas</li>
+<li><strong>Qué muestra:</strong> Comparación entre el <em>importe total de ofertas</em> y el <em>importe total efectivamente ganado</em> en el CRM.</li>
+<li><strong>Funcionalidad:</strong> Visualiza el grado de conversión del pipeline en ventas reales; ayuda a calcular ratios de conversión económico y a evaluar eficiencia comercial.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_7">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_7" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Suma de importes ofertados frente a suma de importes ganados.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Sumar importes de todas las ofertas registradas en el periodo.  </li>
+<li>Sumar importes de oportunidades marcadas como ganadas en el mismo periodo.  </li>
+<li>Presentar ambos valores lado a lado para su comparación.</li>
+</ul>
+<hr>
+<h2 id="visual-crecimiento-de-clientes">Visual: Crecimiento de clientes<a class="headerlink" href="#visual-crecimiento-de-clientes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> KPI / tarjeta con variación</li>
+<li><strong>Qué muestra:</strong> Variación en el número de clientes entre dos periodos (crecimiento absoluto y/o porcentual).</li>
+<li><strong>Funcionalidad:</strong> Indica la evolución de la base de clientes y sirve para evaluar campañas de adquisición o retención.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_8">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_8" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Diferencia y/o porcentaje de cambio entre clientes en periodo actual y periodo anterior.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Contar clientes en periodo actual.  </li>
+<li>Contar clientes en periodo anterior.  </li>
+<li>Calcular diferencia absoluta y porcentaje relativo respecto al periodo anterior.</li>
+</ul>
+<hr>
+<h2 id="visual-importe-ganado-por-tipo-de-oportunidad">Visual: Importe ganado por tipo de oportunidad<a class="headerlink" href="#visual-importe-ganado-por-tipo-de-oportunidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de barras o donut</li>
+<li><strong>Qué muestra:</strong> Distribución del <em>importe ganado</em> segmentado por <em>tipo de oportunidad</em>.</li>
+<li><strong>Funcionalidad:</strong> Permite identificar qué tipos de oportunidad aportan más valor económico y priorizar recursos comerciales.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 1 filtro en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_9">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_9" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong> Importe total ganado por cada categoría de tipo de oportunidad.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Filtrar oportunidades ganadas.  </li>
+<li>Agrupar por tipo de oportunidad.  </li>
+<li>Sumar importes por cada tipo.</li>
+</ul>
+<hr>
+<h2 id="visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad">Visual: Importes probables no ganados y oportunidades &gt;50% probabilidad<a class="headerlink" href="#visual-importes-probables-no-ganados-y-oportunidades-50-probabilidad" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Tipo:</strong> gráfico de embudo / tarjeta comparativa / panel de pipeline</li>
+<li><strong>Qué muestra:</strong>  </li>
+<li><em>Importe probable</em> de oportunidades no ganadas (pipeline en riesgo o pendiente).  </li>
+<li><em>Importe de oportunidades con probabilidad &gt;50%</em> (potencial alto de cierre).</li>
+<li><strong>Funcionalidad:</strong> Permite evaluar la calidad del pipeline: cuánto importe está pendiente y cuánto de ese pendiente tiene una probabilidad alta de convertirse en venta. Ayuda en priorización y forecast.</li>
+<li><strong>Interacción / filtros aplicados:</strong> 0 filtros en el visual.</li>
+</ul>
+<h3 id="calculo-o-logica-de-la-medida_10">Cálculo o lógica de la medida<a class="headerlink" href="#calculo-o-logica-de-la-medida_10" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Qué expresa:</strong>  </li>
+<li><em>Importe probable no ganado:</em> valor acumulado de oportunidades aún abiertas/no ganadas ponderadas por su probabilidad de cierre.  </li>
+<li><em>Importe &gt;50%:</em> suma de importes de oportunidades cuya probabilidad de cierre supera el 50%.</li>
+<li><strong>Lógica:</strong>  </li>
+<li>Para importe probable: multiplicar el importe de cada oportunidad abierta por su probabilidad asignada y sumar los resultados.  </li>
+<li>Para importe &gt;50%: filtrar oportunidades con probabilidad superior al 50% y sumar sus importes.  </li>
+<li>Presentar ambos valores para comparar pipeline ponderado vs pipeline de alta probabilidad.</li>
+</ul>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </article>
+      </div>
+    
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.path", "navigation.sections", "navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": {"provider": "mike"}}</script>
+    
+    
+  
+      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/utils.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-modal.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-copy.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-popover.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-namepropagator.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/flx-navbutton.js"></script>
+      
+        <script src="../../../../javascripts/fh-structural/components/fh-versions.js"></script>
+      
+        <script src="../../../../javascripts/cultures/default_language.js"></script>
+      
+        <script src="../../../../javascripts/cultures/es.js"></script>
+      
+        <script src="../../../../javascripts/cultures/en.js"></script>
+      
+    
+  <dialog id="navigation-dialog" closedby="any">
+    <p class="input-group">
+      <label>Your flexys URL:</label>
+      <input type="text" id="navigation-dialog-flexy-url" value="https://">
+    </p>
+    <div class="button-container">
+      <button class="button" onclick="_nav(document.getElementById('navigation-dialog-flexy-url').value)">Confirm</button>
+    </div>
+  </dialog>
+
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "zoom"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
