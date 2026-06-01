@@ -14,7 +14,6 @@ Histórico:
 """
 
 from __future__ import annotations
-import unicodedata
 import importlib.util
 import json
 import os
@@ -23,26 +22,19 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-
-# Global para rastreo de consumo (tokens)
-USAGE_STATS = {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "total_tokens": 0,
-    "models": set()
-}
-
-def print_usage_summary():
-    """Imprime un resumen del consumo de tokens y modelos usados."""
-    if USAGE_STATS["total_tokens"] > 0:
-        print("\n" + "="*40)
-        print("RESUMEN DE CONSUMO LLM (TOTAL ACUMULADO)")
-        print("="*40)
-        print(f"Modelo(s) usado(s): {', '.join(sorted(USAGE_STATS['models']))}")
-        print(f"Tokens de entrada (prompt):   {USAGE_STATS['prompt_tokens']}")
-        print(f"Tokens de salida (completion): {USAGE_STATS['completion_tokens']}")
-        print(f"Total tokens gastados:         {USAGE_STATS['total_tokens']}")
-        print("="*40 + "\n")
+# Cargar .env si existe para evitar exponer claves en settings.py
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    dotenv_path = Path(".env")
+    if dotenv_path.exists():
+        with dotenv_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ[k.strip()] = v.strip().strip("'\"")
 
 # =============================
 # Utilidades
@@ -61,10 +53,7 @@ def md_escape(s: str) -> str:
     return (s or "").replace("|", "\\|")
 
 def slugify(name: str) -> str:
-    # Normaliza a NFD y elimina diacríticos (acentos) para URLs limpias
-    s = unicodedata.normalize("NFD", (name or ""))
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    s = s.lower()
+    s = (name or "").lower()
     s = re.sub(r"[^\w\s-]", "", s, flags=re.U)
     s = re.sub(r"\s+", "-", s, flags=re.U).strip("-")
     s = re.sub(r"-{2,}", "-", s)
@@ -777,7 +766,13 @@ def summarize_pages_markdown(rs: Optional[ReportSummary],
                              exclude_visual_types: List[str],
                              skip_visuals_without_fields: bool,
                              include_slicers: bool) -> str:
-    out: List[str] = ["# Resumen por páginas (para contexto de LLM)"]
+    out: List[str] = [
+        "---",
+        "search:",
+        "  exclude: true",
+        "---",
+        "# Resumen por páginas (para contexto de LLM)"
+    ]
     if not rs:
         out.append("\n(No se encontró report.json ni PBIR/definition)")
         return "\n".join(out)
@@ -829,7 +824,13 @@ def summarize_pages_markdown(rs: Optional[ReportSummary],
     return "\n".join(out)
 
 def summarize_measures_markdown(ms: Optional[ModelSummary]) -> str:
-    out: List[str] = ["# Medidas (DAX) — Contexto para LLM"]
+    out: List[str] = [
+        "---",
+        "search:",
+        "  exclude: true",
+        "---",
+        "# Medidas (DAX) — Contexto para LLM"
+    ]
     if not ms or not ms.measures:
         out.append("\n(No se han encontrado medidas)")
         return "\n".join(out)
@@ -911,9 +912,6 @@ CONFIG = {
             "include_roles": True,
         },
         "partial_update": { "enabled": False, "pages": [] },
-        "page_hints": {
-            "Generador de informes": "Esta página es un motor de informes dinámicos...",
-        },
     },
 }
 '''
@@ -957,13 +955,17 @@ def _call_llm_chat(base_url: Optional[str],
                    user_prompt: str,
                    temperature: float,
                    max_tokens: int,
-                   timeout: int) -> str:
-    USAGE_STATS["models"].add(model)
+                   timeout: int,
+                   openai_client: Optional[Any] = None,
+                   requests_session: Optional[Any] = None) -> str:
     use_responses = model.lower().startswith("gpt-5")
     input_text = (f"[SYSTEM]\n{system_prompt}\n\n" if system_prompt else "") + f"[USER]\n{user_prompt}"
     try:
-        from openai import OpenAI
-        client = OpenAI(api_key=api_key, base_url=base_url or None)
+        if openai_client is not None:
+            client = openai_client
+        else:
+            from openai import OpenAI
+            client = OpenAI(api_key=api_key, base_url=base_url or None)
 
         if use_responses:
             try:
@@ -973,12 +975,6 @@ def _call_llm_chat(base_url: Optional[str],
                     max_completion_tokens=int(max_tokens),
                     timeout=timeout,
                 )
-                # Intento extraer usage si existe
-                if hasattr(resp, "usage") and resp.usage:
-                    USAGE_STATS["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0)
-                    USAGE_STATS["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0)
-                    USAGE_STATS["total_tokens"] += getattr(resp.usage, "total_tokens", 0)
-
                 text = (getattr(resp, "output_text", None) or "").strip()
                 if not text:
                     try:
@@ -993,11 +989,6 @@ def _call_llm_chat(base_url: Optional[str],
                     max_output_tokens=int(max_tokens),
                     timeout=timeout,
                 )
-                if hasattr(resp, "usage") and resp.usage:
-                    USAGE_STATS["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0)
-                    USAGE_STATS["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0)
-                    USAGE_STATS["total_tokens"] += getattr(resp.usage, "total_tokens", 0)
-
                 text = (getattr(resp, "output_text", None) or "").strip()
                 if not text:
                     try:
@@ -1018,11 +1009,6 @@ def _call_llm_chat(base_url: Optional[str],
                 max_tokens=int(max_tokens),
                 timeout=timeout,
             )
-            if resp.usage:
-                USAGE_STATS["prompt_tokens"] += resp.usage.prompt_tokens
-                USAGE_STATS["completion_tokens"] += resp.usage.completion_tokens
-                USAGE_STATS["total_tokens"] += resp.usage.total_tokens
-
             return (resp.choices[0].message.content or "").strip()
     except Exception:
         pass
@@ -1034,6 +1020,8 @@ def _call_llm_chat(base_url: Optional[str],
     except ImportError:
         raise RuntimeError("No se pudo llamar al LLM: instala 'openai' o 'requests'.")
 
+    session = requests_session if requests_session is not None else requests
+
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -1042,22 +1030,16 @@ def _call_llm_chat(base_url: Optional[str],
     if use_responses:
         endpoint = (base_url or "https://api.openai.com/v1").rstrip("/") + "/responses"
         payload = {"model": model, "input": input_text, "max_completion_tokens": int(max_tokens)}
-        r = requests.post(endpoint, headers=headers, data=_json.dumps(payload), timeout=timeout)
+        r = session.post(endpoint, headers=headers, data=_json.dumps(payload), timeout=timeout)
         try:
             r.raise_for_status()
         except HTTPError as e1:
             body = r.text if hasattr(r, "text") else ""
             if "max_output_tokens" in (body or "").lower():
                 payload2 = {"model": model, "input": input_text, "max_output_tokens": int(max_tokens)}
-                r2 = requests.post(endpoint, headers=headers, data=_json.dumps(payload2), timeout=timeout)
+                r2 = session.post(endpoint, headers=headers, data=_json.dumps(payload2), timeout=timeout)
                 r2.raise_for_status()
                 data = r2.json()
-
-                usage = data.get("usage", {})
-                USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
-                USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
-                USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
-
                 text = (data.get("output_text") or "").strip()
                 if not text:
                     try:
@@ -1068,12 +1050,6 @@ def _call_llm_chat(base_url: Optional[str],
             err_text = (body or "")[:2000]
             raise RuntimeError(f"Responses 400: {e1}\n{err_text}") from e1
         data = r.json()
-
-        usage = data.get("usage", {})
-        USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
-        USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
-        USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
-
         text = (data.get("output_text") or "").strip()
         if not text:
             try:
@@ -1088,15 +1064,9 @@ def _call_llm_chat(base_url: Optional[str],
             msgs.append({"role": "system", "content": system_prompt})
         msgs.append({"role": "user", "content": user_prompt})
         payload = {"model": model, "messages": msgs, "temperature": float(temperature), "max_tokens": int(max_tokens)}
-        r = requests.post(endpoint, headers=headers, data=_json.dumps(payload), timeout=timeout)
+        r = session.post(endpoint, headers=headers, data=_json.dumps(payload), timeout=timeout)
         r.raise_for_status()
         data = r.json()
-
-        usage = data.get("usage", {})
-        USAGE_STATS["prompt_tokens"] += usage.get("prompt_tokens", 0)
-        USAGE_STATS["completion_tokens"] += usage.get("completion_tokens", 0)
-        USAGE_STATS["total_tokens"] += usage.get("total_tokens", 0)
-
         return (data["choices"][0]["message"]["content"] or "").strip()
 
 # =============================
@@ -1178,7 +1148,13 @@ def _split_summary_text_by_pages(summary_text: str) -> Dict[str, str]:
 def _write_final_index_from_dir(out_final_root: Path) -> None:
     files = sorted([p for p in out_final_root.glob("*.md") if p.name.lower() != "index.md"],
                    key=lambda x: x.name.lower())
-    lines = ["# Documentación del informe (por páginas)\n"]
+    lines = [
+        "---",
+        "search:",
+        "  exclude: true",
+        "---",
+        "# Documentación del informe (por páginas)\n"
+    ]
     for p in files:
         lines.append(f"- [{p.stem}]({p.name})")
     write_text(out_final_root / "index.md", "\n".join(lines))
@@ -1224,8 +1200,7 @@ def _resolve_partial_selection(cfg: Dict[str, Any],
         else:
             s_slug = slugify(s)
             for p in page_names_sorted:
-                p_slug = slug_by_name[p]
-                if p_slug == s_slug or s_slug in p_slug:
+                if slug_by_name[p] == s_slug:
                     want.append(p)
                     break
             else:
@@ -1453,9 +1428,38 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
             return "".join(f"![{alt}]({rel})\n" for rel, alt in imgs) + "\n"
         return ""
 
+    import hashlib
+    import concurrent.futures
+    import threading
+
+    # Cargar caché existente
+    cache_path = out_final_root / ".docparser_cache.json"
+    cache = {}
+    if cache_path.exists():
+        try:
+            cache = json.loads(read_text(cache_path))
+        except Exception:
+            cache = {}
+
+    new_cache = dict(cache)
+    lock = threading.Lock()
     generated_any = False
 
-    for page_name in target_pages:
+    # Inicializar cliente o sesión reutilizable
+    openai_client = None
+    requests_session = None
+    try:
+        from openai import OpenAI
+        openai_client = OpenAI(api_key=api_key, base_url=base_url or None)
+    except Exception:
+        try:
+            import requests
+            requests_session = requests.Session()
+        except ImportError:
+            pass
+
+    def process_page(page_name: str) -> None:
+        nonlocal generated_any
         page_chunk = page_blocks[page_name]
         i = page_index_map.get(page_name, page_names_sorted.index(page_name) + 1)
 
@@ -1476,22 +1480,64 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
                 for rel, alt in imgs:
                     print(f"      - {rel}  (alt: {alt})")
 
-        page_hints = llm_cfg.get("page_hints", {}) or {}
-        specific_hint = ""
-        # Búsqueda por nombre exacto o contenido (case-insensitive)
-        for k, v in page_hints.items():
-            if k.lower() in page_name.lower():
-                specific_hint = v
-                break
-        
-        hint_block = f"\n### CONTEXTO ADICIONAL / INSTRUCCIONES ESPECÍFICAS\n{specific_hint}\n" if specific_hint else ""
+        slug = slugify(page_name)
+        fname = f"{str(i).zfill(idx_width)}-{slug}.md"
+        out_file = out_final_root / fname
+
+        # Personalizar contexto y prompt según la página
+        page_chunk_custom = page_chunk
+        user_prompt_custom = user_prompt_base
+
+        if "generador" in page_name.lower():
+            page_chunk_custom = (
+                f"### DESCRIPCIÓN DEL GENERADOR DE INFORMES (AUTOSERVICIO BI)\n"
+                f"Esta página es una potente herramienta de autoservicio de Business Intelligence que permite a los usuarios diseñar y montar dinámicamente sus propias consultas y tablas de datos en tiempo real.\n\n"
+                f"#### Funcionamiento de los Componentes Clave:\n"
+                f"- **Selectores Laterales (Derecha):** Controlan de forma directa e interactiva el contenido de la tabla mediante dos selectores de filtrado y agregación:\n"
+                f"  - **Selector de Dimensiones:** Permite al usuario marcar una o varias dimensiones cruzadas (por ejemplo: Cliente, Artículo, Planta, Familia de artículo, Representante, etc.) que desea colocar como filas/agrupaciones en la tabla.\n"
+                f"  - **Selector de Medidas:** Permite al usuario seleccionar qué KPIs o métricas numéricas (por ejemplo: Importe facturado, Unidades vendidas, Coste momentáneo, Margen, Rentabilidad, etc.) desea calcular y visualizar en las columnas de la tabla.\n"
+                f"  - **Comportamiento dinámico:** Al marcar o desmarcar campos de estos selectores, la matriz principal del generador se reconstruye y monta de manera inmediata con la estructura y métricas seleccionadas.\n"
+                f"- **Selector Visual Superior (Tipo de Gráfico):** Permite al usuario alternar instantáneamente la representación visual del conjunto de datos generado entre múltiples formatos gráficos:\n"
+                f"  - **Gráfico de tarta (pie chart):** Para visualizar la distribución porcentual de los datos.\n"
+                f"  - **Matriz (matrix):** Para presentar los datos en una tabla cruzada detallada y estructurada.\n"
+                f"  - **Gráfico de barras (bar chart):** Para realizar comparaciones directas de volumen.\n"
+                f"  - Así como otros tipos de gráficos interactivos disponibles en la barra superior.\n\n"
+                f"Redacta una explicación técnica y funcional sumamente limpia y profesional centrada exclusivamente en describir esta potencia de autogeneración y estructuración dinámica de informes, explicando cada uno de los componentes indicados de forma exhaustiva."
+            )
+        elif "configuracion" in slug or "configuración" in slug or "configuracion" in page_name.lower():
+            page_chunk_custom = page_chunk + (
+                f"\n\n### INSTRUCCIONES ESPECÍFICAS PARA LA EXPLICACIÓN DE ESTA PÁGINA DE CONFIGURACIÓN FINANCIERA:\n"
+                f"- Esta página es la central de configuración de variables para todo el ámbito y módulo Financiero.\n"
+                f"- Para cada elemento, parámetro, conmutador, toggle, variable de simulación o visualizador que expliques, debes recalcar y enfatizar explícitamente en su descripción que se trata de un elemento orientado a la **configuración**, o a **controlar qué información se muestra u oculta** (conmutación de visualización, toggles de visualización, parámetros de cálculo, etc.) en los paneles principales del informe financiero."
+            )
+
+        # Calcular hash de las entradas de la página
+        inputs_str = (
+            page_name +
+            page_chunk_custom +
+            measures_chunk +
+            str(imgs) +
+            user_prompt_custom +
+            (system_prompt or "") +
+            model +
+            str(temperature) +
+            str(max_tokens) +
+            insert_mode
+        )
+        page_hash = hashlib.sha256(inputs_str.encode('utf-8')).hexdigest()
+
+        # Comprobar si la página no ha cambiado y ya está en caché
+        if out_file.exists() and cache.get(page_name, {}).get("hash") == page_hash:
+            print(f"Página '{page_name}' no ha cambiado (caché). Se omite llamada al LLM.")
+            with lock:
+                generated_any = True
+            return
 
         full_user_prompt = (
-            f"{user_prompt_base}\n\n"
+            f"{user_prompt_custom}\n\n"
             f"---\n"
             f"### CONTEXTO — Página: {page_name}\n"
-            f"{page_chunk}\n\n"
-            f"{hint_block}"
+            f"{page_chunk_custom}\n\n"
             f"---\n"
             f"### MEDIDAS DAX (para contexto)\n"
             f"{measures_chunk}\n"
@@ -1505,27 +1551,23 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
 
         try:
             llm_output = _call_llm_chat(
-                base_url=None,
-                api_key=_get_api_key(cfg.get("llm", {}) or {}) or "",
-                model=_get_str_safe(cfg.get("llm", {}) or {}, "model", "gpt-4o-mini"),
-                system_prompt=_get_str_safe(cfg.get("llm", {}) or {}, "system_prompt", "") or None,
+                base_url=base_url,
+                api_key=api_key,
+                model=model,
+                system_prompt=system_prompt,
                 user_prompt=full_user_prompt,
-                temperature=float((cfg.get("llm", {}) or {}).get("temperature", 0.2)),
-                max_tokens=int((cfg.get("llm", {}) or {}).get("max_tokens", 3000)),
-                timeout=int((cfg.get("llm", {}) or {}).get("timeout", 120)),
+                temperature=temperature,
+                max_tokens=max_tokens,
+                timeout=timeout,
+                openai_client=openai_client,
+                requests_session=requests_session,
             )
         except Exception as e:
             print(f"ERROR LLM en página '{page_name}': {e}")
-            continue
+            return
 
         doc_top = _build_md_images(imgs, insert_mode)
         body = llm_output or ""
-
-        # Eliminar líneas "Página: <nombre>" que el LLM a veces incluye
-        _pagina_re = re.compile(r"^#{0,6}\s*[Pp][áa]gina\s*:\s*.+$", re.MULTILINE)
-        body = _pagina_re.sub("", body)
-        # Limpiar líneas en blanco duplicadas que puedan quedar tras la eliminación
-        body = re.sub(r"\n{3,}", "\n\n", body).strip()
 
         if insert_mode == "auto" and imgs and not any(_has_md_img_for(rel, body) for rel, _ in imgs):
             if img_debug:
@@ -1541,13 +1583,7 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
 
         final_md = (doc_top + body).strip()
 
-        slug = slugify(page_name)
-        idx_width = int((cfg.get("llm", {}) or {}).get("prefix_index_width", 2))
-        fname = f"{str(i).zfill(idx_width)}-{slug}.md"
-        out_file = out_final_root / fname
-
-        partial_enabled = bool((cfg.get("llm", {}) or {}).get("partial_update", {}).get("enabled", False))
-        if partial_enabled and out_file.exists():
+        if out_file.exists():
             try:
                 out_file.unlink()
             except Exception:
@@ -1555,7 +1591,23 @@ def generate_final_docs_with_llm(cfg: Dict[str, Any],
 
         write_text(out_file, final_md)
         print(f"Doc final (LLM) para página '{page_name}': {out_file}")
-        generated_any = True
+        
+        with lock:
+            generated_any = True
+            new_cache[page_name] = {
+                "hash": page_hash,
+                "output_file": fname
+            }
+
+    # Procesar las páginas en paralelo usando un ThreadPoolExecutor (max_workers=5)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        executor.map(process_page, target_pages)
+
+    # Guardar caché actualizada
+    try:
+        write_text(cache_path, json.dumps(new_cache, indent=2, ensure_ascii=False))
+    except Exception as e:
+        print(f"ADVERTENCIA: No se pudo guardar el archivo de caché: {e}")
 
     _write_final_index_from_dir(out_final_root)
 
@@ -1681,119 +1733,12 @@ def generate_site_index_with_llm(cfg: Dict[str, Any],
     print(f"Portada generada por LLM: {target_path}")
 
 # =============================
-# Auto-actualización de mkdocs.yml nav
-# =============================
-
-def _infer_report_name(project_path: Path) -> str:
-    """Extrae el nombre del informe desde la ruta del proyecto.
-    Ej: '1.VENTAS.Report' -> 'VENTAS',  '2.COMPRAS.Report' -> 'COMPRAS'
-    """
-    stem = project_path.name  # e.g. '1.VENTAS.Report'
-    # Eliminar prefijo numérico y sufijo '.Report' (case-insensitive)
-    name = re.sub(r'^\d+\.', '', stem)       # '1.VENTAS.Report' -> 'VENTAS.Report'
-    name = re.sub(r'\.report$', '', name, flags=re.IGNORECASE)  # -> 'VENTAS'
-    return name.strip() or stem
-
-
-def update_mkdocs_nav(mkdocs_yml_path: Path,
-                      out_final_root: Path,
-                      project_path: Path,
-                      page_names_ordered: Optional[List[str]],
-                      cfg: Dict[str, Any]) -> None:
-    """
-    Actualiza dinámicamente la sección `nav` de mkdocs.yml.
-    - Mantiene la entrada `Inicio: index.md` fija.
-    - Reemplaza el grupo del informe actual con los archivos generados.
-    - Usa el nombre del proyecto como título de sección.
-    """
-    if not mkdocs_yml_path.exists():
-        print(f"AVISO: No se encontró mkdocs.yml en {mkdocs_yml_path}")
-        return
-
-    report_name = _infer_report_name(project_path)
-    idx_width = int((cfg.get("llm", {}) or {}).get("prefix_index_width", 2))
-
-    # Recoger archivos generados en orden
-    md_files = sorted(
-        [p for p in out_final_root.glob("*.md") if p.name.lower() != "index.md"],
-        key=lambda x: x.name.lower()
-    )
-
-    # Construir entradas del nav para este informe
-    nav_entries = [f"    - Portada: generated/final/index.md"]
-
-    # Mapear slug -> nombre de página legible
-    slug_to_page: Dict[str, str] = {}
-    if page_names_ordered:
-        for i, pname in enumerate(page_names_ordered, 1):
-            sl = slugify(pname)
-            fname = f"{str(i).zfill(idx_width)}-{sl}.md"
-            slug_to_page[fname] = pname
-
-    for md in md_files:
-        # Nombre legible: usar el nombre de página original si está disponible
-        label = slug_to_page.get(md.name)
-        if not label:
-            # Fallback: convertir el stem del archivo a título legible
-            stem = re.sub(r"^\d+-(?:[cv]-)?", "", md.stem)  # quitar prefijo numérico y 'v-'/'c-'
-            stem = stem.replace('-', ' ').replace('_', ' ')
-            # Restaurar acentos básicos no es posible fácilmente; usar título capitalizado
-            label = stem.title()
-        rel_path = f"generated/final/{md.name}"
-        nav_entries.append(f"    - {label}: {rel_path}")
-
-    # Leer el yaml como texto plano para preservar comentarios y formato
-    raw = mkdocs_yml_path.read_text(encoding='utf-8')
-    lines = raw.splitlines()
-
-    # Localizar el bloque nav existente y reemplazarlo
-    nav_start = None
-    nav_end = None
-    in_nav = False
-    nav_indent = 0
-
-    for idx, line in enumerate(lines):
-        stripped = line.strip()
-        if re.match(r'^nav\s*:', line):
-            nav_start = idx
-            in_nav = True
-            nav_indent = len(line) - len(line.lstrip())
-            continue
-        if in_nav:
-            if stripped == '' or (line and not line[0].isspace() and not stripped.startswith('#')):
-                # Llegamos al final del bloque nav (línea sin indentación que no es comentario)
-                nav_end = idx
-                break
-
-    if nav_start is None:
-        print("AVISO: No se encontró la sección 'nav:' en mkdocs.yml. El nav no se actualizó.")
-        return
-
-    if nav_end is None:
-        nav_end = len(lines)
-
-    # Construir nuevo bloque nav
-    new_nav_lines = [
-        "nav:",
-        "  - Inicio: index.md",
-        f"  - {report_name}:",
-    ] + nav_entries
-
-    # Reemplazar en el texto
-    new_lines = lines[:nav_start] + new_nav_lines + lines[nav_end:]
-    mkdocs_yml_path.write_text('\n'.join(new_lines) + '\n', encoding='utf-8')
-    print(f"mkdocs.yml nav actualizado: sección '{report_name}' con {len(md_files)} páginas.")
-
-
-# =============================
 # Orquestador
 # =============================
 
-def main(cfg_override: Optional[Dict[str, Any]] = None, show_usage: bool = True) -> None:
+def main(cfg: Optional[Dict[str, Any]] = None) -> None:
     here = Path(__file__).resolve().parent
-    if cfg_override is not None:
-        cfg = cfg_override
-    else:
+    if cfg is None:
         settings_path = here / 'settings.py'
         cfg = load_settings(settings_path)
 
@@ -1927,29 +1872,6 @@ def main(cfg_override: Optional[Dict[str, Any]] = None, show_usage: bool = True)
         )
     except Exception as e:
         print(f"ADVERTENCIA: error al generar portada LLM: {e}")
-
-    # --- Actualizar mkdocs.yml nav (solo cuando NO lo gestiona un orquestador externo)
-    if not cfg.get("_skip_nav_update", False):
-        try:
-            mkdocs_yml_path = here / "mkdocs.yml"
-            page_names_ordered: Optional[List[str]] = None
-            if rs:
-                skip_pages_global_set = {norm_page(p).lower() for p in (cfg.get("skip_pages_global") or [])}
-                candidates = [p for p in rs.pages if norm_page(p).lower() not in skip_pages_global_set]
-                page_names_ordered = get_ordered_pages(cfg, rs, candidates)
-            update_mkdocs_nav(
-                mkdocs_yml_path=mkdocs_yml_path,
-                out_final_root=out_final,
-                project_path=project,
-                page_names_ordered=page_names_ordered,
-                cfg=cfg,
-            )
-        except Exception as e:
-            print(f"ADVERTENCIA: error al actualizar mkdocs.yml nav: {e}")
-
-    # --- Resumen final de consumo ---
-    if show_usage:
-        print_usage_summary()
 
 if __name__ == "__main__":
     main()

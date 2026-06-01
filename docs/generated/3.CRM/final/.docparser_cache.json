@@ -1,0 +1,18 @@
+{
+  "CRM.RADIOGRAFIA": {
+    "hash": "8bb3c3bd1f4d60d27aa858197d40ae64f79cab4da692ae6179eed2332254d7fe",
+    "output_file": "02-crmradiografia.md"
+  },
+  "CRM.DETALLES": {
+    "hash": "0b11cfba797066467c6c2a4771d892ceb0c1fb98575c6a7c98ba4280e91350b2",
+    "output_file": "03-crmdetalles.md"
+  },
+  "CRM.OPORTUNIDADES": {
+    "hash": "83769c46469a7e25b3cd1063fb36fa2f300fee249b975797a5e47d522d54abef",
+    "output_file": "04-crmoportunidades.md"
+  },
+  "CRM": {
+    "hash": "1b4f49b8afa3e9fef867881e9b27da7a287fd2d477e64db6df4258789d525849",
+    "output_file": "01-crm.md"
+  }
+}

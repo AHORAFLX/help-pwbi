@@ -1,0 +1,30 @@
+{
+  "FIN.DIARIO": {
+    "hash": "5b2d08d810cd46f98de09d290a03dd324349496319c3361a15faa7474058e5ef",
+    "output_file": "04-findiario.md"
+  },
+  "FIN.AGIN CLIENTES": {
+    "hash": "f04a8c28bc2f2fc332d55c938ddec344a680f7c166ade0baba86b70ed5c66de0",
+    "output_file": "05-finagin-clientes.md"
+  },
+  "FINANCIERO": {
+    "hash": "4b6c5d0d491c7c35e2f1e921a2b1fd656b9de7b22661d03a8b5cf6daf7416da6",
+    "output_file": "01-financiero.md"
+  },
+  "FIN.BALANCE": {
+    "hash": "0dfeb17312b190ff618f64363f42b0dcabaa2d7c217e29c86d6fbe6a8af7d895",
+    "output_file": "02-finbalance.md"
+  },
+  "FIN.CTA RESULTADOS": {
+    "hash": "81a2c3f0064f490e707832e604bde94f439d1a23acad3ffbb4184df00ba71413",
+    "output_file": "03-fincta-resultados.md"
+  },
+  "FIN.AGIN PROVEEDORES": {
+    "hash": "4ca8a8f8e078a25cf514979233526a39c9db26766ed9008dd78d14da72f92e4e",
+    "output_file": "06-finagin-proveedores.md"
+  },
+  "FIN.CONFIGURACIÓN": {
+    "hash": "34c0868870b143bce7445a4d449ef2af85d6592a515d86ef7f2dca423071add6",
+    "output_file": "07-finconfiguración.md"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "V.MAPA": {
+    "hash": "b92dffe925917f3a455da9e027efcf940de1c17f54834cc24af4d2be983762a1",
+    "output_file": "02-vmapa.md"
+  },
+  "V.ARTICULOS": {
+    "hash": "9f5b36b678cb54360e0a7d7e10f66964d56443258e56eb87ce5e271d7d138e13",
+    "output_file": "04-varticulos.md"
+  },
+  "V.CLIENTES": {
+    "hash": "ea8a470191d0e8aa767a60c4f4ba5d346d4ff7384f926037a838448e05021708",
+    "output_file": "03-vclientes.md"
+  },
+  "V.ARTICULOS ANÁLISIS": {
+    "hash": "9c1c21f3401874e0fda260febf5f1226dc398175a1d6bbf0db17a147df95944f",
+    "output_file": "05-varticulos-análisis.md"
+  },
+  "VENTAS": {
+    "hash": "7e8b8c85a64572dd1bc86497a0394ed781d251296da8db8331f2d58ee72406a7",
+    "output_file": "01-ventas.md"
+  },
+  "V.PEDIDOS": {
+    "hash": "1631744cc407c7754535c0d05acc144f6fa47304c12e4da6ffdbbf677399c87f",
+    "output_file": "06-vpedidos.md"
+  },
+  "V.RENTABILIDAD": {
+    "hash": "0bd414955e1421f0fba77c3e55876c15dc5626835e0b6ffc961f5454297504ba",
+    "output_file": "08-vrentabilidad.md"
+  },
+  "V.GENERADOR INFORMES": {
+    "hash": "59e56a68f1f3ea980417a295a434b3f5204ee676c118499eb8f5f45ea48f7889",
+    "output_file": "10-vgenerador-informes.md"
+  },
+  "V.REPRESENTANTES": {
+    "hash": "a55f53f0ad29475bab9625acc34acf95e376f9c4d2d77954391aa489c4acaebe",
+    "output_file": "07-vrepresentantes.md"
+  },
+  "V.RENTABILIDAD GRÁFICOS": {
+    "hash": "c38cfec4f2120ff60ba099acc3447c9870914e6ed341a8dd690a81294924f9b9",
+    "output_file": "09-vrentabilidad-gráficos.md"
+  }
+}

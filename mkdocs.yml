@@ -2,8 +2,7 @@ site_name: Docs  # ← Your site name here
 theme:
   name: material
   custom_dir: ./overrides/
-  logo: docs_assets/images/logos/AHORA-white.svg # ← Your project logo here
-  favicon: docs_assets/images/logos/fl-favicon.ico # ← Your project favicon here
+  logo: material/chart-bar
   palette:
     - scheme: default
       toggle:
@@ -16,7 +15,6 @@ theme:
   language: es
   features:
     - navigation.path
-    - navigation.expand
     - navigation.sections
     - navigation.instant
     - navigation.tracking
@@ -25,52 +23,11 @@ theme:
     - search.suggest
     - content.code.copy
 use_directory_urls: true
-nav:
-  - Inicio: index.md
-  - VENTAS:
-    - Portada: generated/ventas/final/index.md
-    - Ventas: generated/ventas/final/01-ventas.md
-    - Vmapa: generated/ventas/final/02-vmapa.md
-    - Vclientes: generated/ventas/final/03-vclientes.md
-    - Varticulos: generated/ventas/final/04-varticulos.md
-    - Varticulos Analisis: generated/ventas/final/05-varticulos-analisis.md
-    - Vpedidos: generated/ventas/final/06-vpedidos.md
-    - Vrepresentantes: generated/ventas/final/07-vrepresentantes.md
-    - Vrentabilidad: generated/ventas/final/08-vrentabilidad.md
-    - Vrentabilidad Graficos: generated/ventas/final/09-vrentabilidad-graficos.md
-    - Vgenerador Informes: generated/ventas/final/10-vgenerador-informes.md
-  - COMPRAS:
-    - Portada: generated/compras/final/index.md
-    - Compras: generated/compras/final/01-compras.md
-    - Cproveedores: generated/compras/final/02-cproveedores.md
-    - Carticulos: generated/compras/final/03-carticulos.md
-    - Cdetalles Pedidos: generated/compras/final/04-cdetalles-pedidos.md
-    - Cfacturacion: generated/compras/final/05-cfacturacion.md
-    - Cstocks: generated/compras/final/06-cstocks.md
-    - Cpendientes: generated/compras/final/07-cpendientes.md
-    - Cgenerador Informes: generated/compras/final/08-cgenerador-informes.md
-  - CRM:
-    - Portada: generated/crm/final/index.md
-    - Crm: generated/crm/final/01-crm.md
-    - Crmradiografia: generated/crm/final/02-crmradiografia.md
-    - Crmdetalles: generated/crm/final/03-crmdetalles.md
-    - Crmoportunidades: generated/crm/final/04-crmoportunidades.md
-  - FINANCIERO:
-    - Portada: generated/financiero/final/index.md
-    - Financiero: generated/financiero/final/01-financiero.md
-    - Finbalance: generated/financiero/final/02-finbalance.md
-    - Fincta Resultados: generated/financiero/final/03-fincta-resultados.md
-    - Findiario: generated/financiero/final/04-findiario.md
-    - Finagin Clientes: generated/financiero/final/05-finagin-clientes.md
-    - Finagin Proveedores: generated/financiero/final/06-finagin-proveedores.md
-    - Finconfiguracion: generated/financiero/final/07-finconfiguracion.md
-  - PROYECTOS:
-    - Portada: generated/proyectos/final/index.md
-    - Proyectos: generated/proyectos/final/01-proyectos.md
-    - Proy Proyectos: generated/proyectos/final/02-proy-proyectos.md
-    - Proy Detalle Proyectos: generated/proyectos/final/03-proy-detalle-proyectos.md
-    - Proy Clientes: generated/proyectos/final/04-proy-clientes.md
-    - Proy Empleados: generated/proyectos/final/05-proy-empleados.md
+# Your project navigation structure here ↓
+# nav:
+#   - Home: index.md
+#   - GettingStarted:
+#     - QuickStart: GettingStarted/QuickStart.md
 extra:
   version:
     provider: mike
@@ -145,7 +102,6 @@ markdown_extensions:
   - md_in_html
 plugins:
   - search
-
   - glightbox:
       touchNavigation: true
       loop: false
@@ -158,3 +114,54 @@ plugins:
       skip_classes:
         - not-zoomable
         - fh-image-of-title
+nav:
+  - Inicio: index.md
+  - 1.VENTAS:
+      - Resumen Ejecutivo: generated/1.VENTAS/index.md
+      - Páginas del Informe:
+          - "VENTAS": generated/1.VENTAS/final/01-ventas.md
+          - "V.MAPA": generated/1.VENTAS/final/02-vmapa.md
+          - "Facturación total": generated/1.VENTAS/final/03-vclientes.md
+          - "V.ARTICULOS": generated/1.VENTAS/final/04-varticulos.md
+          - "V.ARTICULOS ANÁLISIS": generated/1.VENTAS/final/05-varticulos-análisis.md
+          - "V.PEDIDOS": generated/1.VENTAS/final/06-vpedidos.md
+          - "Representantes": generated/1.VENTAS/final/07-vrepresentantes.md
+          - "V.RENTABILIDAD": generated/1.VENTAS/final/08-vrentabilidad.md
+          - "V.RENTABILIDAD GRÁFICOS": generated/1.VENTAS/final/09-vrentabilidad-gráficos.md
+          - "V.GENERADOR INFORMES — Generador de informes (Autoservicio BI)": generated/1.VENTAS/final/10-vgenerador-informes.md
+  - 2.COMPRAS:
+      - Resumen Ejecutivo: generated/2.COMPRAS/index.md
+      - Páginas del Informe:
+          - "COMPRAS": generated/2.COMPRAS/final/01-compras.md
+          - "C.PROVEEDORES": generated/2.COMPRAS/final/02-cproveedores.md
+          - "C.ARTICULOS": generated/2.COMPRAS/final/03-carticulos.md
+          - "C.DETALLES PEDIDOS": generated/2.COMPRAS/final/04-cdetalles-pedidos.md
+          - "C.FACTURACIÓN": generated/2.COMPRAS/final/05-cfacturación.md
+          - "C.STOCKS": generated/2.COMPRAS/final/06-cstocks.md
+          - "C.PENDIENTES": generated/2.COMPRAS/final/07-cpendientes.md
+          - "C.GENERADOR INFORMES": generated/2.COMPRAS/final/08-cgenerador-informes.md
+  - 3.CRM:
+      - Resumen Ejecutivo: generated/3.CRM/index.md
+      - Páginas del Informe:
+          - "CRM": generated/3.CRM/final/01-crm.md
+          - "CRM.RADIOGRAFIA": generated/3.CRM/final/02-crmradiografia.md
+          - "CRM.DETALLES": generated/3.CRM/final/03-crmdetalles.md
+          - "CRM.OPORTUNIDADES": generated/3.CRM/final/04-crmoportunidades.md
+  - 4.FINANCIERO:
+      - Resumen Ejecutivo: generated/4.FINANCIERO/index.md
+      - Páginas del Informe:
+          - "FINANCIERO": generated/4.FINANCIERO/final/01-financiero.md
+          - "FIN.BALANCE": generated/4.FINANCIERO/final/02-finbalance.md
+          - "FIN.CTA RESULTADOS": generated/4.FINANCIERO/final/03-fincta-resultados.md
+          - "FIN.DIARIO": generated/4.FINANCIERO/final/04-findiario.md
+          - "FIN.AGIN CLIENTES": generated/4.FINANCIERO/final/05-finagin-clientes.md
+          - "FIN.AGIN PROVEEDORES": generated/4.FINANCIERO/final/06-finagin-proveedores.md
+          - "FIN.CONFIGURACIÓN": generated/4.FINANCIERO/final/07-finconfiguración.md
+  - 5.PROYECTOS:
+      - Resumen Ejecutivo: generated/5.PROYECTOS/index.md
+      - Páginas del Informe:
+          - "PROYECTOS": generated/5.PROYECTOS/final/01-proyectos.md
+          - "PROY. PROYECTOS": generated/5.PROYECTOS/final/02-proy-proyectos.md
+          - "PROY. DETALLE PROYECTOS": generated/5.PROYECTOS/final/03-proy-detalle-proyectos.md
+          - "PROY. CLIENTES": generated/5.PROYECTOS/final/04-proy-clientes.md
+          - "PROY. EMPLEADOS": generated/5.PROYECTOS/final/05-proy-empleados.md

@@ -1,0 +1,22 @@
+{
+  "PROY. EMPLEADOS": {
+    "hash": "a1fc82a6eebc0c868af8f33ac03d9e7e2b50cf3c0662dc6cb6a964ee77d38079",
+    "output_file": "05-proy-empleados.md"
+  },
+  "PROY. PROYECTOS": {
+    "hash": "6101b33a2a63461c1806dcb8d64a377f37405c81951be36ebfeccd98c3410701",
+    "output_file": "02-proy-proyectos.md"
+  },
+  "PROY. DETALLE PROYECTOS": {
+    "hash": "cad73f955da6935175711da28b7e25980251eb84b380199b8f6729063683b216",
+    "output_file": "03-proy-detalle-proyectos.md"
+  },
+  "PROY. CLIENTES": {
+    "hash": "2ee9f61f7f779954fbece5617d571beac3d6ecea76a31d5399463cd1c50baae3",
+    "output_file": "04-proy-clientes.md"
+  },
+  "PROYECTOS": {
+    "hash": "7df22ea485b9d594eeffbc20a416f776804faad0dd6c8b690acab19be99e1fd7",
+    "output_file": "01-proyectos.md"
+  }
+}

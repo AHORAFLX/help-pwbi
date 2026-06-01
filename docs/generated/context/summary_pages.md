@@ -1,45 +1,66 @@
+---
+search:
+  exclude: true
+---
 # Resumen por páginas (para contexto de LLM)
 
-## Página: COMPRAS
+## Página: VENTAS
 
-### visual — Calendario.YTD
+### visual — VENTAS.TipoFactura
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `Calendario.YTD`
+  - `VENTAS.TipoFactura`
 - **Nº de filtros en el visual:** 0
 
-### visual — EMPLEADOS.Empleado
+### visual — VENTAS.FactAñoAnteriorKPI
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
+  - `VENTAS.FactAñoAnteriorKPI`
 - **Nº de filtros en el visual:** 0
 
-### visual — Calendario.Año
+### visual — VENTAS.Facturada
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `Calendario.Año`
+  - `VENTAS.Facturada`
 - **Nº de filtros en el visual:** 0
 
-### visual — ARTICULOS.Articulo, COMPRAS.FactAñoActualCompr
+### visual — REPRESENTANTES.Representante
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 2
-
-### visual — COMPRAS.NºProveedoresAñoAnterior, COMPRAS.NºProveedoresAñoActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.NºProveedoresAñoAnterior`
-  - `COMPRAS.NºProveedoresAñoActual`
+  - `REPRESENTANTES.Representante`
 - **Nº de filtros en el visual:** 0
 
-### visual — ARTICULOS.FamiliaNivel1, COMPRAS.FactAñoActualCompr
+### visual — PLANTAS.Planta
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ARTICULOS.FamiliaNivel1`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 2
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Z.MEDIDAS.CrecimientoFacturacion
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Z.MEDIDAS.CrecimientoFacturacion`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.FactAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.FactAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.ClientesActivosKPI
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.ClientesActivosKPI`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes, VENTAS.RentabAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+  - `VENTAS.RentabAñoActual`
+  - `VENTAS.RentabAñoAnterior`
+- **Nº de filtros en el visual:** 1
 
 ### visual — EMPRESAS.Empresa
 - **Tipo:** `visual`
@@ -47,121 +68,18 @@
   - `EMPRESAS.Empresa`
 - **Nº de filtros en el visual:** 0
 
-### visual — COMPRAS.MediaCompraUdsArticuloActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraUdsArticuloActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes, COMPRAS.FactAñoActualCompr
+### visual — Calendario.NombreMes, VENTAS.FactAñoActual
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
   - `Calendario.NombreMes`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.FactAñoAnteriorCompr`
+  - `VENTAS.FactAñoActual`
+  - `VENTAS.FactAñoAnterior`
 - **Nº de filtros en el visual:** 1
 
-### visual — COMPRAS.UdsCompradasAnterior, COMPRAS.UdsCompradasActual
+### visual — CLIENTES_FECHAS.ClientesNuevosAñoActual
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `COMPRAS.UdsCompradasAnterior`
-  - `COMPRAS.UdsCompradasActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.MediaCompraFactArticuloActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraFactArticuloActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — [PROVEEDORES].Proveedor, COMPRAS.FactAñoActualCompr
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `[PROVEEDORES].Proveedor`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 1
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.PedidosPendientes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.PedidosPendientes`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FactAñoAnteriorCompr, COMPRAS.FactAñoActualCompr
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FactAñoAnteriorCompr`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.PROVEEDORES
-
-### visual — [PROVEEDORES].Proveedor, COMPRAS.FactAñoActualCompr
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `[PROVEEDORES].Proveedor`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 2
-
-### visual — [PROVEEDORES].Proveedor, PROVEEDORES.TopNProveedoresCompras
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `[PROVEEDORES].Proveedor`
-  - `PROVEEDORES.TopNProveedoresCompras`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPLEADOS.Empleado
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.CompraMediaProveedorUds
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.CompraMediaProveedorUds`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
+  - `CLIENTES_FECHAS.ClientesNuevosAñoActual`
 - **Nº de filtros en el visual:** 0
 
 ### visual — Calendario.YTD
@@ -170,17 +88,117 @@
   - `Calendario.YTD`
 - **Nº de filtros en el visual:** 0
 
-### visual — [PROVEEDORES].Proveedor, CountNonNull(COMPRAS.IdArticulo)
+### visual — Calendario.Año
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `[PROVEEDORES].Proveedor`
-  - `CountNonNull(COMPRAS.IdArticulo)`
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.PedidosTotalesUltimo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.PedidosTotalesUltimo`
 - **Nº de filtros en el visual:** 1
 
-### visual — PROVEEDORES.Proveedor
+### visual — CLIENTES.Cliente, VENTAS.FactAñoActual
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
+  - `CLIENTES.Cliente`
+  - `VENTAS.FactAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.NFacturasEsteAño
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.NFacturasEsteAño`
+- **Nº de filtros en el visual:** 1
+
+### visual — Z.MEDIDAS.CrecimientoClientesEsc
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Z.MEDIDAS.CrecimientoClientesEsc`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.ClientesActivosPasadoKPI
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.ClientesActivosPasadoKPI`
+- **Nº de filtros en el visual:** 1
+
+## Página: V.MAPA
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta, PLANTAS.ProvinciaPlanta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+  - `PLANTAS.ProvinciaPlanta`
+  - `CLIENTES.Cliente`
+  - `PLANTAS.PaisPlanta`
+  - `XZ.MEDIDAS.Importe Facturado (Filtro Planta Total)`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.ProvinciaCliente, VENTAS.Importe Total Facturado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.ProvinciaCliente`
+  - `VENTAS.Importe Total Facturado`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente, CLIENTES.PaisCliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `CLIENTES.PaisCliente`
+  - `CLIENTES.ProvinciaCliente`
+  - `VENTAS.Importe Total Facturado`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
 - **Nº de filtros en el visual:** 0
 
 ### visual — ARTICULOS.Articulo
@@ -189,33 +207,374 @@
   - `ARTICULOS.Articulo`
 - **Nº de filtros en el visual:** 0
 
-### visual — ARTICULOS.FamiliaNivel1, ARTICULOS.Articulo
+### visual — PLANTAS.ProvinciaPlanta, VENTAS.Importe Total Facturado
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ARTICULOS.FamiliaNivel1`
-  - `ARTICULOS.Articulo`
-  - `Min(PROVEEDORES.Proveedor)`
-- **Nº de filtros en el visual:** 2
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
+  - `PLANTAS.ProvinciaPlanta`
+  - `VENTAS.Importe Total Facturado`
 - **Nº de filtros en el visual:** 0
 
-### visual — ALMACENES.Almacen
+### visual — PLANTAS.Planta
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
+  - `PLANTAS.Planta`
 - **Nº de filtros en el visual:** 0
 
-### visual — Calendario.NombreMes, COMPRAS.FactAñoActualCompr
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — PAISES.Pais
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PAISES.Pais`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.CLIENTES
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 1
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente, PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `PLANTAS.Planta`
+  - `Min(CLIENTES_FECHAS.FechaUltimaCompraCliente)`
+  - `VENTAS.FactAñoActual`
+  - `VENTAS.FactAñoAnterior`
+  - `VENTAS.DiferenciaFacturación`
+  - `VENTAS.Crecimiento`
+- **Nº de filtros en el visual:** 8
+
+### visual — Calendario.NombreMes
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
   - `Calendario.NombreMes`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.FactAñoAnteriorCompr`
 - **Nº de filtros en el visual:** 1
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES_FECHAS.FechaUltimaCompraCliente.Variación.Jerarquía de fechas.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES_FECHAS.FechaUltimaCompraCliente.Variación.Jerarquía de fechas.Año`
+- **Nº de filtros en el visual:** 1
+
+### visual — CLIENTES.Cliente, VENTAS.RankCliente1
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `VENTAS.RankCliente1`
+  - `CLIENTES.% Clientes Acumulado`
+  - `VENTAS.Importe Total Facturado`
+  - `Z.MEDIDAS.Facturado Acumulado`
+  - `ALMACENES.% Facturado Acumulado`
+  - `VENTAS.ClasificacionABC`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 1
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.ARTICULOS
+
+### visual — VENTAS.CompVentArti
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CompVentArti`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.FamiliaNivel2, VENTAS.Importe Total Facturado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.FamiliaNivel2`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CantidadTotal`
+- **Nº de filtros en el visual:** 1
+
+### visual — VENTAS.NºArticulosCatalogo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.NºArticulosCatalogo`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.Articulo, VENTAS.Importe Total Facturado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.Articulo`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CantidadTotal`
+- **Nº de filtros en el visual:** 1
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.FamiliaNivel1, ARTICULOS.FamiliaNivel2
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.FamiliaNivel1`
+  - `ARTICULOS.FamiliaNivel2`
+  - `ARTICULOS.Articulo`
+  - `CLIENTES.Cliente`
+  - `VENTAS.CantidadTotal`
+  - `VENTAS.Importe Total Facturado`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.FactAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.FactAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.NºFamiliasN2
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.NºFamiliasN2`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.NºFamiliasN1
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.NºFamiliasN1`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.FactAñoAnterior
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.FactAñoAnterior`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.FamiliaNivel1, VENTAS.Importe Total Facturado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.FamiliaNivel1`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CantidadTotal`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.ARTICULOS ANÁLISIS
+
+### visual — CLIENTES.Cliente, CLIENTES.Flag_Compran_A_NO_B
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `CLIENTES.Flag_Compran_A_NO_B`
+  - `CLIENTES.Flag_Compran_B_NO_A`
+  - `CLIENTES.Flag_Compran_A_y_B`
+- **Nº de filtros en el visual:** 1
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — Filtro_A.FamiliaNivel1, Filtro_A.FamiliaNivel2
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Filtro_A.FamiliaNivel1`
+  - `Filtro_A.FamiliaNivel2`
+  - `Filtro_A.FamiliaNivel3`
+  - `Filtro_A.FamiliaNivel4`
+  - `Filtro_A.FamiliaNivel5`
+- **Nº de filtros en el visual:** 0
+
+### visual — Filtro_A.Articulo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Filtro_A.Articulo`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — Filtro_B.FamiliaNivel1, Filtro_B.FamiliaNivel2
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Filtro_B.FamiliaNivel1`
+  - `Filtro_B.FamiliaNivel2`
+  - `Filtro_B.FamiliaNivel3`
+  - `Filtro_B.FamiliaNivel4`
+  - `Filtro_B.FamiliaNivel5`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Filtro_B.Articulo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Filtro_B.Articulo`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.FamiliaNivel1, VENTAS.Importe Total Facturado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.FamiliaNivel1`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CantidadTotal`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.PEDIDOS
+
+### visual — VENTAS.NºPedidosRetrasadosAñoPasado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.NºPedidosRetrasadosAñoPasado`
+- **Nº de filtros en el visual:** 0
 
 ### visual — Calendario.NombreMes
 - **Tipo:** `visual`
@@ -229,62 +588,48 @@
   - `Calendario.Año`
 - **Nº de filtros en el visual:** 0
 
-### visual — COMPRAS.CompraMediaProveedorUdsPasado
+### visual — VENTAS.NºPedidosRetrasados
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `COMPRAS.CompraMediaProveedorUdsPasado`
+  - `VENTAS.NºPedidosRetrasados`
 - **Nº de filtros en el visual:** 0
 
-### visual — [PROVEEDORES].Proveedor, PROVEEDORES.TopNProveedoresCantidad
+### visual — PROVINCIAS.Provincia
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `[PROVEEDORES].Proveedor`
-  - `PROVEEDORES.TopNProveedoresCantidad`
+  - `PROVINCIAS.Provincia`
 - **Nº de filtros en el visual:** 0
 
-### visual — COMPRAS.CompraMediaProveedorFact
+### visual — Sum(VENTAS.IdPedido), Sum(VENTAS.SeriePedido)
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `COMPRAS.CompraMediaProveedorFact`
+  - `Sum(VENTAS.IdPedido)`
+  - `Sum(VENTAS.SeriePedido)`
+  - `VENTAS.FechaPedido`
+  - `CLIENTES.Cliente`
+  - `PLANTAS.Planta`
+  - `Sum(VENTAS.ImporteLineaCalculado)`
+  - `VENTAS.DescripPedido`
+  - `REPRESENTANTES.Representante`
+  - `COMPRAS.DiasRetrasoLinea`
+- **Nº de filtros en el visual:** 2
+
+### visual — VENTAS.PedidosTotalesUltimo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.PedidosTotalesUltimo`
 - **Nº de filtros en el visual:** 0
 
-### visual — COMPRAS.CompraMediaProveedorFactPasado
+### visual — VENTAS.Facturada
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `COMPRAS.CompraMediaProveedorFactPasado`
+  - `VENTAS.Facturada`
 - **Nº de filtros en el visual:** 0
 
-### visual — COMPRAS.EstadoCabecera
+### visual — PREPARACION_PEDIDOS.MediaDiasPreparacionPedidos
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.ARTICULOS
-
-### visual — PROVEEDORES.Proveedor, ARTICULOS.IdArticulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `ARTICULOS.IdArticulo`
-  - `ARTICULOS.Articulo`
-  - `ARTICULOS.FechaUltimaCompraArticulo`
-  - `COMPRAS.Comprado Ultimo Año`
-  - `Sum(COMPRAS.Cantidad)`
-  - `Sum(COMPRAS.Cantidad)1`
-  - `Sum(COMPRAS.Cantidad)2`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.Año
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.Año`
+  - `PREPARACION_PEDIDOS.MediaDiasPreparacionPedidos`
 - **Nº de filtros en el visual:** 0
 
 ### visual — EMPRESAS.Empresa
@@ -293,629 +638,592 @@
   - `EMPRESAS.Empresa`
 - **Nº de filtros en el visual:** 0
 
-### visual — ARTICULOS.IdArticulo, ARTICULOS.Articulo
+### visual — VENTAS.TipoFactura
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ARTICULOS.IdArticulo`
-  - `ARTICULOS.Articulo`
-  - `VENTAS.FacturadoAcumuladoArticulo`
-  - `COMPRAS.% FacturadoAcumuladoArticulo`
-  - `COMPRAS.ClasificacionABCarticulos`
+  - `VENTAS.TipoFactura`
 - **Nº de filtros en el visual:** 0
 
-### visual — ARTICULOS.IdArticulo, ARTICULOS.Articulo
+### visual — CLIENTES.Cliente
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `ARTICULOS.IdArticulo`
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.PedidosTotalesPasado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.PedidosTotalesPasado`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente, VENTAS.NºPedidosRetrasados
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `VENTAS.NºPedidosRetrasados`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente, VENTAS.NumeroPedidosCliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `VENTAS.NumeroPedidosCliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaDiasPreparacionLineas
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaDiasPreparacionLineas`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.REPRESENTANTES
+
+### visual — Calendario.NombreMes, REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.ClientesActivosActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.CrecimientoCantRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CrecimientoCantRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes, REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.CantidadAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.CrecimientoPedidosRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CrecimientoPedidosRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaClientesRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaClientesRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, VENTAS.NºPedidosFact
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.NºPedidosFact`
+- **Nº de filtros en el visual:** 1
+
+### visual — VENTAS.MediaCantRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaCantRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, VENTAS.CantidadAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.CantidadAñoActual`
+- **Nº de filtros en el visual:** 1
+
+### visual — VENTAS.MediaCantRepresentanteAñoAnteriorKPI
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaCantRepresentanteAñoAnteriorKPI`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaFactRepresentanteAñoAnteriorKPI
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaFactRepresentanteAñoAnteriorKPI`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, VENTAS.FactAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.FactAñoActual`
+- **Nº de filtros en el visual:** 1
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes, REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.FactAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.CrecimientoRepresent
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CrecimientoRepresent`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaClientesRepresentantePasado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaClientesRepresentantePasado`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaPedidosRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaPedidosRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes, REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.NºPedidosFact`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaPedidosRepresentanteAñoPasado
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaPedidosRepresentanteAñoPasado`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.MediaFactRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.MediaFactRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.CrecimientoClientesRepresentante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CrecimientoClientesRepresentante`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, VENTAS.ClientesActivos
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.ClientesActivos`
+- **Nº de filtros en el visual:** 1
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.RENTABILIDAD
+
+### visual — VENTAS.CrecimientoRentabilidad
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.CrecimientoRentabilidad`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año, CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+  - `CLIENTES.Cliente`
+  - `PLANTAS.Planta`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CosteMomento`
+  - `Sum(VENTAS.Rentabilidad)`
+  - `VENTAS.MargenMomento`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.RentabAñoAnterior
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.RentabAñoAnterior`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.RentabAñoActual
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.RentabAñoActual`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa, VENTAS.IdPedido
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+  - `VENTAS.IdPedido`
+  - `VENTAS.DescripPedido`
+  - `VENTAS.FechaPedido.Variación.Jerarquía de fechas.Año`
+  - `CLIENTES.Cliente`
+  - `PLANTAS.Planta`
+  - `Sum(VENTAS.ImporteLineaCalculado)`
+  - `VENTAS.CosteMomento`
+  - `Sum(VENTAS.Rentabilidad)`
+  - `VENTAS.MargenMomento`
+  - `REPRESENTANTES.Representante`
+  - `ARTICULOS.Articulo`
+  - `Sum(VENTAS.IdLinea)`
+  - `VENTAS.DescripLinea`
+  - `VENTAS.EstadoPedidoLinea`
+  - `VENTAS.EstadoCabeceraPedido`
+  - `VENTAS.FechaAlbaran.Variación.Jerarquía de fechas.Año`
+  - `VENTAS.FechaActualizacionAlbaran.Variación.Jerarquía de fechas.Año`
+  - `Sum(VENTAS.IdFactura)`
+  - `Sum(VENTAS.NumFactCliente)`
+  - `VENTAS.Fecha.Variación.Jerarquía de fechas.Año`
+  - `VENTAS.FechaActualizacionFactura.Variación.Jerarquía de fechas.Año`
+  - `Sum(VENTAS.Cantidad)`
+  - `Sum(VENTAS.ImporteUnitarioLinea)`
+  - `Sum(VENTAS.DescuentoPedidoLinea)`
+  - `Sum(VENTAS.DescuentoCabeceraPedido)`
+  - `Sum(VENTAS.DescuentoCabeceraFactura)`
+- **Nº de filtros en el visual:** 28
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, Sum(VENTAS.ImporteLineaCalculado)
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `Sum(VENTAS.ImporteLineaCalculado)`
+  - `VENTAS.CosteMomentoTotal`
+  - `Sum(VENTAS.Rentabilidad)`
+  - `VENTAS.MargenMomento`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año, ARTICULOS.FamiliaNivel1
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+  - `ARTICULOS.FamiliaNivel1`
+  - `ARTICULOS.FamiliaNivel2`
+  - `ARTICULOS.Articulo`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CosteMomento`
+  - `Sum(VENTAS.Rentabilidad)`
+  - `VENTAS.MargenMomento`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año, ARTICULOS.Articulo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
   - `ARTICULOS.Articulo`
   - `ARTICULOS.FamiliaNivel1`
   - `ARTICULOS.FamiliaNivel2`
-  - `COMPRAS.Comprado Ultimo Año`
-  - `ARTICULOS.FechaUltimaCompraArticulo`
-  - `Sum(COMPRAS.Cantidad)`
-  - `Sum(COMPRAS.Cantidad)1`
-  - `Sum(COMPRAS.Cantidad)2`
-  - `ARTICULOS.ClaveAlmacen`
-  - `Sum(ARTICULOS.Stock)`
+  - `VENTAS.Importe Total Facturado`
+  - `VENTAS.CosteMomento`
+  - `Sum(VENTAS.Rentabilidad)`
+  - `VENTAS.MargenMomento`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.TipoRegistro
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoRegistro`
+- **Nº de filtros en el visual:** 0
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+## Página: V.RENTABILIDAD GRÁFICOS
+
+### visual — PROVINCIAS.Provincia
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PROVINCIAS.Provincia`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.TipoFactura
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.TipoFactura`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante, VENTAS.RentabilidadCliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+  - `VENTAS.RentabilidadCliente`
+- **Nº de filtros en el visual:** 1
+
+### visual — ARTICULOS.FamiliaNivel1, VENTAS.RentabilidadArticulo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.FamiliaNivel1`
+  - `VENTAS.RentabilidadArticulo`
+- **Nº de filtros en el visual:** 1
+
+### visual — PLANTAS.Planta
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `PLANTAS.Planta`
+- **Nº de filtros en el visual:** 0
+
+### visual — VENTAS.Facturada
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `VENTAS.Facturada`
+- **Nº de filtros en el visual:** 0
+
+### visual — REPRESENTANTES.Representante
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `REPRESENTANTES.Representante`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.YTD
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.YTD`
+- **Nº de filtros en el visual:** 0
+
+### visual — EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `EMPRESAS.Empresa`
+- **Nº de filtros en el visual:** 0
+
+### visual — CLIENTES.Cliente, VENTAS.RentabilidadCliente
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `VENTAS.RentabilidadCliente`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año, Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+  - `Calendario.NombreMes`
+  - `VENTAS.MargenCostoMomento`
+  - `VENTAS.VendidoTotal`
+  - `VENTAS.CosteMomentoTotal`
+- **Nº de filtros en el visual:** 1
+
+### visual — Calendario.NombreMes
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.NombreMes`
+- **Nº de filtros en el visual:** 0
+
+### visual — Calendario.Año
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `Calendario.Año`
+- **Nº de filtros en el visual:** 0
+
+### visual — ARTICULOS.Articulo, VENTAS.RentabilidadArticulo
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `ARTICULOS.Articulo`
+  - `VENTAS.RentabilidadArticulo`
+- **Nº de filtros en el visual:** 1
+
+## Página: V.GENERADOR INFORMES
+
+### visual — CLIENTES.Cliente, EMPRESAS.Empresa
+- **Tipo:** `visual`
+- **Referencias desconocidas:**
+  - `CLIENTES.Cliente`
+  - `EMPRESAS.Empresa`
+  - `VENTAS.IdCliente`
+  - `CLIENTES.PaisCliente`
+  - `PLANTAS.Planta`
+  - `CLIENTES.AutonomiaCliente`
+  - `CLIENTES.ProvinciaCliente`
+  - `CLIENTES.CodPostalCliente`
+  - `CLIENTES.DireccionCliente`
+  - `CLIENTES.TipoCliente`
+  - `CLIENTES.TipoOtroCliente`
+  - `CLIENTES.BloqueadoCliente`
+  - `ALMACENES.Almacen`
+  - `ARTICULOS.Articulo`
+  - `ARTICULOS.IdArticulo`
+  - `REPRESENTANTES.Representante`
+  - `ARTICULOS.FamiliaNivel1`
+  - `ARTICULOS.FamiliaNivel2`
+  - `ARTICULOS.FamiliaNivel3`
+  - `ARTICULOS.FamiliaNivel4`
+  - `ARTICULOS.FamiliaNivel5`
+  - `Calendario.Año`
+  - `Calendario.NombreMes`
+  - `Calendario.Trimestre`
+  - `VENTAS.EstadoCabeceraPedido`
   - `ARTICULOS.Marca`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.MediaCompraFactArticuloAnterior
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraFactArticuloAnterior`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.MediaCompraFactArticuloActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraFactArticuloActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.YTD
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.YTD`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.MediaCompraUdsArticuloAnterior
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraUdsArticuloAnterior`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPLEADOS.Empleado
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo, COMPRAS.FactAñoActualCompr
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-  - `COMPRAS.FactAñoActualCompr`
-- **Nº de filtros en el visual:** 2
-
-### visual — COMPRAS.MediaCompraUdsArticuloActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.MediaCompraUdsArticuloActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.IdArticulo, COMPRAS.CompraUdsActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.IdArticulo`
-  - `COMPRAS.CompraUdsActual`
+  - `VENTAS.MargenMomento`
 - **Nº de filtros en el visual:** 1
 
-## Página: C.DETALLES PEDIDOS
-
-### visual — EMPLEADOS.Empleado
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
+### visual — Calendario.NombreMes, VENTAS.Importe Total Facturado
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
   - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa, COMPRAS.IdPedido
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
-  - `COMPRAS.IdPedido`
-  - `COMPRAS.NumPedido`
-  - `COMPRAS.EstadoCabecera`
-  - `Sum(COMPRAS.PrecioUnitario)`
-  - `Sum(COMPRAS.Cantidad)`
-  - `Sum(COMPRAS.Descuento)`
-  - `Sum(COMPRAS.ImporteLinea)`
-  - `COMPRAS.FechaPedido`
-  - `COMPRAS.Fecha`
-  - `COMPRAS.FechaAlbaran`
-  - `COMPRAS.FechaActualizacionAlbaran`
-  - `[PROVEEDORES].Proveedor`
-  - `Sum(COMPRAS.IdLinea)`
-  - `COMPRAS.DescripLinea`
-  - `COMPRAS.EstadoLinea`
-  - `ARTICULOS.Articulo`
-  - `ALMACENES.Almacen`
-  - `Sum(COMPRAS.IdAlbaran)`
-  - `Sum(COMPRAS.NumAlbaran)`
-  - `COMPRAS.NumAlbProv`
-  - `Sum(COMPRAS.NumFactura)`
-  - `COMPRAS.NumFactProv`
-  - `COMPRAS.SerieFactura`
-  - `COMPRAS.EsCAP`
-  - `Sum(COMPRAS.IdFactura)`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.Año
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.Año`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.YTD
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.YTD`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.FACTURACIÓN
-
-### visual — Calendario.Año
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.Año`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoRectificativaActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoRectificativaActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoRectificativaAnterior
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoRectificativaAnterior`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-### visual — Sum(COMPRAS.IdFactura), Sum(COMPRAS.NumFactura)
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Sum(COMPRAS.IdFactura)`
-  - `Sum(COMPRAS.NumFactura)`
-  - `COMPRAS.NumFactProv`
-  - `COMPRAS.Fecha`
-  - `COMPRAS.FechaActualizacionFactura`
-  - `COMPRAS.DescripFactura`
-  - `[PROVEEDORES].Proveedor`
-  - `COMPRAS.SerieFactura`
-  - `COMPRAS.TipoFactura`
-  - `COMPRAS.ObservacionesFactura`
-  - `COMPRAS.FactTotal`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.YTD
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.YTD`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoAcreedorAnterior
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoAcreedorAnterior`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoAcreedorActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoAcreedorActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPLEADOS.Empleado
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoNormalActual
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoNormalActual`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.FacturadoNormalAnterior
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.FacturadoNormalAnterior`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.STOCKS
-
-### visual — Calendario.NombreMes, HISTORICO_ENTRADAS_SALIDAS_STOCK.SalidaStock
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-  - `HISTORICO_ENTRADAS_SALIDAS_STOCK.SalidaStock`
+  - `VENTAS.Importe Total Facturado`
 - **Nº de filtros en el visual:** 1
 
-### visual — PROVEEDORES.Proveedor
+### visual — PLANTAS.Planta, VENTAS.Importe Total Facturado
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes, HISTORICO_ENTRADAS_SALIDAS_STOCK.EntradaStock
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-  - `HISTORICO_ENTRADAS_SALIDAS_STOCK.EntradaStock`
+  - `PLANTAS.Planta`
+  - `VENTAS.Importe Total Facturado`
 - **Nº de filtros en el visual:** 1
 
-### visual — EMPLEADOS.Empleado
+### visual — PLANTAS.Planta, VENTAS.Importe Total Facturado
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.Año
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.Año`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.YTD
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.YTD`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen, ARTICULOS.IdArticulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-  - `ARTICULOS.IdArticulo`
-  - `ARTICULOS.Articulo`
-  - `ARTICULOS.FechaUltEnt`
-  - `ARTICULOS.FechaUltSal`
-  - `Sum(ARTICULOS.Stock)`
-  - `Sum(ARTICULOS.StockReservado)`
-  - `Sum(ARTICULOS.StockPedido)`
-  - `Sum(ARTICULOS.Stock Disponible)`
-  - `Sum(ARTICULOS.ValoracionStockCosteActual)`
-  - `Sum(ARTICULOS.ValoracionStockCosteMedio)`
-  - `Sum(ARTICULOS.ValoracionStockPrecioActual)`
-  - `Sum(ARTICULOS.ValoracionStockPrecioMedio)`
-- **Nº de filtros en el visual:** 0
-
-### visual — ALMACENES.Almacen, ARTICULOS.IdArticulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-  - `ARTICULOS.IdArticulo`
-  - `ARTICULOS.Articulo`
-  - `HISTORICO_ENTRADAS_SALIDAS_STOCK.FechaMovimiento`
-  - `HISTORICO_ENTRADAS_SALIDAS_STOCK.Movimiento`
-  - `HISTORICO_ENTRADAS_SALIDAS_STOCK.Efecto`
-  - `Sum(COMPRAS.Cantidad)`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.PENDIENTES
-
-### visual — PROVEEDORES.Proveedor, COMPRAS.IdPedido
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `COMPRAS.IdPedido`
-  - `ARTICULOS.Articulo`
-  - `Sum(COMPRAS.Cantidad)`
-  - `XZ.MEDIDAS.Lineas Pendientes`
-  - `XZ.MEDIDAS.Lineas Retrasadas`
-- **Nº de filtros en el visual:** 1
-
-### visual — Tabla Selector.Opcion
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Tabla Selector.Opcion`
-- **Nº de filtros en el visual:** 1
-
-### visual — XZ.MEDIDAS.Lineas Pendientes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `XZ.MEDIDAS.Lineas Pendientes`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.PedidosRetrasados
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.PedidosRetrasados`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPRESAS.Empresa`
-- **Nº de filtros en el visual:** 0
-
-### visual — EMPLEADOS.Empleado
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `EMPLEADOS.Empleado`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.Año
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.Año`
-- **Nº de filtros en el visual:** 0
-
-### visual — ARTICULOS.Articulo
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ARTICULOS.Articulo`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.PedidosPendientes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.PedidosPendientes`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.NombreMes, COMPRAS.PedidosPendientes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-  - `COMPRAS.PedidosPendientes`
-- **Nº de filtros en el visual:** 3
-
-### visual — ALMACENES.Almacen
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `ALMACENES.Almacen`
-- **Nº de filtros en el visual:** 0
-
-### visual — Calendario.YTD
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Calendario.YTD`
-- **Nº de filtros en el visual:** 0
-
-### visual — Sum(COMPRAS.IdPedido), Sum(COMPRAS.IdLinea)
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Sum(COMPRAS.IdPedido)`
-  - `Sum(COMPRAS.IdLinea)`
-  - `COMPRAS.DescripLinea`
-  - `COMPRAS.DiasRetrasoLinea`
-  - `Sum(COMPRAS.ImporteLinea)`
-  - `COMPRAS.EstadoCabecera`
-  - `PROVEEDORES.Proveedor`
-  - `Sum(COMPRAS.Cantidad)`
-  - `XZ.MEDIDAS.Lineas Pendientes`
-  - `XZ.MEDIDAS.Lineas Retrasadas`
-- **Nº de filtros en el visual:** 36
-
-### visual — PROVEEDORES.Proveedor, COMPRAS.PedidosPendientes
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `COMPRAS.PedidosPendientes`
-- **Nº de filtros en el visual:** 38
-
-### visual — COMPRAS.EstadoCabecera
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoCabecera`
-- **Nº de filtros en el visual:** 0
-
-### visual — COMPRAS.EstadoLinea
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `COMPRAS.EstadoLinea`
-- **Nº de filtros en el visual:** 0
-
-### visual — XZ.MEDIDAS.Lineas Retrasadas
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `XZ.MEDIDAS.Lineas Retrasadas`
-- **Nº de filtros en el visual:** 0
-
-## Página: C.GENERADOR INFORMES
-
-### visual — Columnas Dinámicas Compras.Columnas Dinámicas Compras
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Columnas Dinámicas Compras.Columnas Dinámicas Compras`
-- **Nº de filtros en el visual:** 0
-
-### visual — PROVEEDORES.Proveedor, EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `EMPRESAS.Empresa`
-  - `COMPRAS.FactTotal`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.LineasPendientesFact`
+  - `PLANTAS.Planta`
+  - `VENTAS.Importe Total Facturado`
 - **Nº de filtros en el visual:** 28
 
-### visual — PROVEEDORES.Proveedor, EMPRESAS.Empresa
+### visual — PLANTAS.Planta, VENTAS.Importe Total Facturado
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `EMPRESAS.Empresa`
-  - `COMPRAS.FactTotal`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.LineasPendientesFact`
-- **Nº de filtros en el visual:** 1
+  - `PLANTAS.Planta`
+  - `VENTAS.Importe Total Facturado`
+- **Nº de filtros en el visual:** 38
 
-### visual — PROVEEDORES.Proveedor, EMPRESAS.Empresa
+### visual — Filas Dinámicas.Filas Dinámicas
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `EMPRESAS.Empresa`
-  - `COMPRAS.FactTotal`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.LineasPendientesFact`
-- **Nº de filtros en el visual:** 1
-
-### visual — Filas Dinámicas Compras.Filas Dinámicas Compras
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `Filas Dinámicas Compras.Filas Dinámicas Compras`
+  - `Filas Dinámicas.Filas Dinámicas`
 - **Nº de filtros en el visual:** 0
 
-### visual — Calendario.NombreMes, COMPRAS.FactTotal
+### visual — Columnas Dinámicas.Columnas Dinámicas
 - **Tipo:** `visual`
 - **Referencias desconocidas:**
-  - `Calendario.NombreMes`
-  - `COMPRAS.FactTotal`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.FactAñoAnteriorCompr`
-  - `COMPRAS.FacturadoAcreedorActual`
-  - `COMPRAS.FacturadoNormalActual`
-  - `COMPRAS.CompraUdsActual`
-  - `COMPRAS.CompraUdsAnterior`
-  - `COMPRAS.CompraMediaProveedorFact`
-  - `COMPRAS.CompraMediaProveedorUds`
-  - `COMPRAS.MediaCompraFactArticuloActual`
-  - `COMPRAS.LineasPendientesFact`
-  - `COMPRAS.LineasPendientesUds`
-  - `COMPRAS.LineasRetrasadasFact`
-  - `COMPRAS.LineasRetrasadasUDS`
-  - `COMPRAS.NºProveedoresAñoActual`
-- **Nº de filtros en el visual:** 1
-
-### visual — PROVEEDORES.Proveedor, EMPRESAS.Empresa
-- **Tipo:** `visual`
-- **Referencias desconocidas:**
-  - `PROVEEDORES.Proveedor`
-  - `EMPRESAS.Empresa`
-  - `COMPRAS.FactTotal`
-  - `COMPRAS.FactAñoActualCompr`
-  - `COMPRAS.LineasPendientesFact`
-- **Nº de filtros en el visual:** 38
+  - `Columnas Dinámicas.Columnas Dinámicas`
+- **Nº de filtros en el visual:** 0

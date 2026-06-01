@@ -1,0 +1,34 @@
+{
+  "C.DETALLES PEDIDOS": {
+    "hash": "a81c5d0a72d59e283f96cbe8ff9c5a0fefc9f16140a93b5117a0dbbf0d46cb31",
+    "output_file": "04-cdetalles-pedidos.md"
+  },
+  "C.FACTURACIÓN": {
+    "hash": "ec7bb8720e220c89cd4bcffbb0da5940d2d7204394c9725a5544ed812353a740",
+    "output_file": "05-cfacturación.md"
+  },
+  "C.ARTICULOS": {
+    "hash": "afe46708ede20e11f1d24626ef546afeb8877382def0b44233d6f75f947f09bc",
+    "output_file": "03-carticulos.md"
+  },
+  "COMPRAS": {
+    "hash": "e4e5b00bbdca02cb1cb744b69ccc46b42e0fbee34478b3e7fd160aad3b4ba677",
+    "output_file": "01-compras.md"
+  },
+  "C.STOCKS": {
+    "hash": "413dd9940ba264a42b8483e11cf7c552ee2f8aee3c9de58e600af07441202004",
+    "output_file": "06-cstocks.md"
+  },
+  "C.PROVEEDORES": {
+    "hash": "fe391b745cede35473ec1288d6b8756727852e12a06ed0651ee38093ce702a69",
+    "output_file": "02-cproveedores.md"
+  },
+  "C.PENDIENTES": {
+    "hash": "7e07f1de3db0cfa2b4649ed1480d0d5b9258ffc0fbfce70007bcd004bf3b0bb3",
+    "output_file": "07-cpendientes.md"
+  },
+  "C.GENERADOR INFORMES": {
+    "hash": "c81709a93edc892abf7d3c112641e6a006ddcbc046d8019470a03a0f537344b4",
+    "output_file": "08-cgenerador-informes.md"
+  }
+}
