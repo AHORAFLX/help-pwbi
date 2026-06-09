@@ -2,7 +2,7 @@ site_name: Docs  # ← Your site name here
 theme:
   name: material
   custom_dir: ./overrides/
-  logo: material/chart-bar
+  logo: docs_assets/images/AHORA-white.svg
   palette:
     - scheme: default
       toggle:
